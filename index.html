@@ -113,7 +113,7 @@ footer a {color:white}
     <a href="#home">Home</a>
     <a href="#directory">Find Services</a>
     <a href="#categories">Categories</a>
-    <a href="#business">List Your Business</a>
+    <a href="#business">List Your Business</a><a href="#account">My Account</a>
   </nav>
 </header>
 
@@ -126,7 +126,7 @@ footer a {color:white}
   <a class="btn" href="#business">List Your Business</a>
 </section>
 
-<section id="directory">
+<section id="account"><h2>My Account</h2><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><p><button type="submit">Log in</button> <button type="button" id="register">Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><form id="profileForm" hidden><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
   <h2>Find Local Businesses</h2>
   <p class="subtitle">
     Choose an Ontario city and discover businesses around you.
@@ -249,9 +249,11 @@ footer a {color:white}
   <p>© 2026 Found Around Here</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 
+let savedLocation = null;
 const filters = {
   all: [
     '["shop"]','["amenity"~"restaurant|cafe|fast_food"]',
@@ -297,7 +299,7 @@ async function searchBusinesses() {
     const geo = await getJSON(
       'https://nominatim.openstreetmap.org/search?' +
       new URLSearchParams({
-        q: city + ', Ontario, Canada',
+        q: (savedLocation && savedLocation.city.toLowerCase() === city.toLowerCase() ? savedLocation.postal_code + ', ' : '') + city + ', Ontario, Canada',
         format: 'json',
         limit: '1',
         addressdetails: '1'
@@ -323,12 +325,12 @@ async function searchBusinesses() {
     const bounds = [south,west,north,east].join(',');
 
     const clauses = filters[category].map(f =>
-      `nwr${f}(${bounds});`
+      `nwr${f}(around:20000,${lat},${lon});`
     ).join('');
 
     const query =
       '[out:json][timeout:25];(' + clauses +
-      ');out center 150;';
+      ');out center 500;';
 
     const data = await getJSON(
       'https://overpass.kumi.systems/api/interpreter',
@@ -341,11 +343,13 @@ async function searchBusinesses() {
       }
     );
 
+    const distance = b => { const a = Number(b.lat ?? b.center?.lat), o = Number(b.lon ?? b.center?.lon); const rad = Math.PI/180; const h = Math.sin((a-lat)*rad/2)**2 + Math.cos(lat*rad)*Math.cos(a*rad)*Math.sin((o-lon)*rad/2)**2; return 6371*2*Math.asin(Math.sqrt(Math.min(1,h))); }; 
     const seen = new Set();
     const businesses = (data.elements || [])
-      .filter(x => x.tags && x.tags.name)
+      .filter(x => x.tags && x.tags.name && distance(x) <= 20)
+      .sort((a,b)=>distance(a)-distance(b))
       .filter(x => {
-        const key = x.tags.name.toLowerCase();
+        const key = x.tags.name.toLowerCase() + ':' + (x.lat ?? x.center?.lat) + ':' + (x.lon ?? x.center?.lon);
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
@@ -403,7 +407,7 @@ async function searchBusinesses() {
 
       card.innerHTML =
         '<h3>' + name + '</h3>' +
-        '<p>' + type + '</p>' +
+        '<p>' + type + ' · ' + distance(b).toFixed(1) + ' km</p>' +
         (address ? '<p>' + escapeHTML(address) + '</p>' : '') +
         '<p><a target="_blank" rel="noopener noreferrer" href="' +
         mapURL + '">View on Google Maps</a></p>' +
@@ -434,6 +438,29 @@ document.querySelectorAll('.category').forEach(card => {
     searchBusinesses();
   });
 });
+</script>
+<script>
+if (window.supabase) {
+const db = window.supabase.createClient('https://wxnjqniztgynoqqsrdzb.supabase.co','sb_publishable_z81LBSjnS-OT3Lbwb3OkMA_ZUJCEnmW');
+const msg = t => $('accountStatus').textContent=t;
+const redirect = location.origin + location.pathname;
+let recovery = false;
+async function loadProfile(session) {
+ $('authForm').hidden=!!session; $('profileForm').hidden=!session || recovery;
+ if (!session) {savedLocation=null; $('profileForm').reset(); $('city').value='Toronto'; return;}
+ const {data,error}=await db.from('customer_profiles').select('display_name,address_line1,city,postal_code').eq('user_id',session.user.id).maybeSingle();
+ if(error){msg(error.message);return;}
+ if(data){$('displayName').value=data.display_name||'';$('street').value=data.address_line1||'';$('profileCity').value=data.city||'';$('postal').value=data.postal_code||'';if(data.city && data.postal_code){savedLocation=data;$('city').value=data.city;}}
+ msg('Signed in as '+session.user.email+'. Save your location to personalize searches.');
+}
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;$('recoveryForm').hidden=false;$('profileForm').hidden=true;$('authForm').hidden=true;return;}setTimeout(()=>{if(!recovery)loadProfile(session);},0);});
+$('authForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg(error?error.message:'Signed in.');$('password').value='';};
+$('register').onclick=async()=>{if(!$('authForm').reportValidity())return;const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect}});msg(error?error.message:data.session?'Account created.':'Check your email to confirm your account.');$('password').value='';};
+$('reset').onclick=async()=>{if(!$('email').reportValidity())return;const {error}=await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect});msg(error?error.message:'If the account exists, check your email for a reset link.');};
+$('recoveryForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$('newPassword').value});if(error){msg(error.message);return;}recovery=false;$('recoveryForm').hidden=true;$('newPassword').value='';const {data}=await db.auth.getSession();await loadProfile(data.session);msg('Password updated.');};
+$('profileForm').onsubmit=async e=>{e.preventDefault();const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){msg('Please log in again.');return;}const postal=$('postal').value.toUpperCase().replace(/\s/g,'');const profile={user_id:user.id,display_name:$('displayName').value.trim(),address_line1:$('street').value.trim(),city:$('profileCity').value.trim(),postal_code:postal.slice(0,3)+' '+postal.slice(3),search_radius_km:20};const {error}=await db.from('customer_profiles').upsert(profile);if(error){msg(error.message);return;}savedLocation=profile;$('city').value=profile.city;msg('Profile saved. Your next search uses your saved location.');};
+$('logout').onclick=async()=>{const {error}=await db.auth.signOut();msg(error?error.message:'Logged out.');};
+} else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 </body>
 </html>
