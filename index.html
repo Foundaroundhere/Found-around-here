@@ -547,69 +547,7 @@ $('listingForm').onsubmit=async e=>{e.preventDefault();if(!seller)return;const f
  try{const fields=Object.fromEntries(new FormData(form));fields.title=fields.title.trim();fields.description=fields.description.trim();if(fields.title.length<5)throw Error('Title must contain at least 5 characters.');if(fields.description.length<20)throw Error('Description must contain at least 20 characters.');if(!['service','product'].includes(fields.kind))throw Error('Choose a listing type.');if(fields.pricing_mode==='fixed'&&fields.price_cad==='')throw Error('Enter a price or select Request a quote.');if(fields.pricing_mode==='quote'&&fields.price_cad!=='')throw Error('Clear the price when requesting a quote.');fields.price_cad=fields.price_cad===''?null:Number(fields.price_cad);
  const dealFields=['deal_price','deal_start','deal_end','deal_code'];const any=dealFields.some(k=>fields[k]!=='');
  if(any){if(dealFields.some(k=>!fields[k]))throw Error('Complete all four offer fields.');fields.deal_price=Number(fields.deal_price);if(fields.price_cad===null||fields.deal_price>=fields.price_cad)throw Error('Sale price must be below the regular price.');fields.deal_start=new Date(fields.deal_start).toISOString();fields.deal_end=new Date(fields.deal_end).toISOString();if(fields.deal_end<=fields.deal_start)throw Error('Expiry must be after start.');fields.deal_code=fields.deal_code.toUpperCase();}else{for(const k of dealFields)fields[k]=null;}
- if(!window.confirm('Preview your listing\n\n'+fields.title+'\n'+fields.kind+'\n'+fields.description+'\n'+(fields.price_cad===null?'Request a quote':'CAD {result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=Array.from({length:20},(_,i)=>i+1).find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('All 20 slots are used.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
- if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();await browseDeals();
- }catch(error){$('sellerStatus').textContent=error.message;}finally{button.disabled=false;}};
-$('marketSearch').onclick=browseMarket;
-db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++sellerGeneration;seller=null;$('sellerPanel').hidden=true;return;}setTimeout(()=>loadSeller(session),0);});
-browseMarket();
-let dealGeneration=0;
-async function browseDeals(){
- const generation=++dealGeneration;$('dealResults').replaceChildren();$('dealStatus').textContent='Loading offers…';
- let q=db.from('active_local_deals').select('*').order('deal_end').limit(100);
- const city=$('dealCity').value.trim();if(city)q=q.ilike('city',city.replace(/[%_]/g,''));
- const {data,error}=await q;if(generation!==dealGeneration)return;if(error){$('dealStatus').textContent=error.message;return;}
- $('dealStatus').textContent=data.length?data.length+' active offers':'No active offers yet.';
- for(const row of data){const card=listingCard(row);const savings=Math.floor(100*(Number(row.price_cad)-Number(row.deal_price))/Number(row.price_cad));const p=document.createElement('p');p.style.fontWeight='bold';p.textContent='Offer: '+Number(row.deal_price).toLocaleString('en-CA',{style:'currency',currency:'CAD'})+' • Save '+savings+'%';card.append(p);
- const expiry=document.createElement('p');expiry.textContent='Expires '+new Date(row.deal_end).toLocaleString('en-CA',{timeZone:'America/Toronto'})+' ET';card.append(expiry);
- const code=document.createElement('p');code.textContent='Promo code: '+row.deal_code;card.append(code);
- const a=document.createElement('a');a.textContent='Contact business to redeem';a.href='mailto:'+encodeURIComponent(row.contact_email);card.append(a);$('dealResults').append(card);}
-}
-$('dealSearch').onclick=browseDeals;
-browseDeals();
-setInterval(()=>{if(!document.hidden)browseDeals();},60000);
-let msgUser=null,msgRows=[],msgTargets=[],msgGen=0;
-function renderThread(){const t=msgTargets.find(x=>x.key===$('msgTarget').value);$('msgHistory').replaceChildren();$('msgForm').hidden=!t;if(!t)return;for(const m of msgRows.filter(x=>x.customer_id===t.c&&x.business_id===t.b).reverse()){const p=document.createElement('p');p.textContent=(m.sender_id===msgUser.id?'You: ':'Other participant: ')+m.body;$('msgHistory').append(p);}}
-async function loadMessages(session){const g=++msgGen;msgUser=null;$('msgPanel').hidden=true;$('msgHistory').replaceChildren();$('msgBody').value='';if(!session){$('msgStatus').textContent='Sign in to message businesses.';return;}const [d,m]=await Promise.all([db.from('subscriber_directory').select('owner_id,business_name,city').limit(200),db.from('private_messages').select('*').order('created_at',{ascending:false}).limit(500)]);if(g!==msgGen)return;if(d.error||m.error){$('msgStatus').textContent='Unable to load inbox.';return;}msgUser=session.user;msgRows=m.data;const targets=new Map();for(const b of d.data){if(b.owner_id===msgUser.id)continue;const key=msgUser.id+':'+b.owner_id;targets.set(key,{key,c:msgUser.id,b:b.owner_id,label:b.business_name+' — '+b.city});}for(const x of msgRows){const key=x.customer_id+':'+x.business_id;if(!targets.has(key))targets.set(key,{key,c:x.customer_id,b:x.business_id,label:'Conversation '+key.slice(-8)});}msgTargets=[...targets.values()];const old=$('msgTarget').value;$('msgTarget').replaceChildren();for(const t of msgTargets){const o=document.createElement('option');o.value=t.key;o.textContent=t.label;$('msgTarget').append(o);}if(targets.has(old))$('msgTarget').value=old;$('msgPanel').hidden=false;$('msgStatus').textContent=msgTargets.length?'Private inbox':'No available businesses yet.';renderThread();}
-$('msgTarget').onchange=renderThread;$('msgRefresh').onclick=async()=>{const {data}=await db.auth.getSession();await loadMessages(data.session);};
-$('msgForm').onsubmit=async e=>{e.preventDefault();const t=msgTargets.find(x=>x.key===$('msgTarget').value);if(!t||!msgUser)return;const b=e.currentTarget.querySelector('button');b.disabled=true;try{const {error}=await db.from('private_messages').insert({customer_id:t.c,business_id:t.b,sender_id:msgUser.id,body:$('msgBody').value.trim()});if(error){$('msgStatus').textContent=error.message;return;}const {data}=await db.auth.getSession();await loadMessages(data.session);}finally{b.disabled=false;}};
-db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++msgGen;msgUser=null;$('msgPanel').hidden=true;return;}setTimeout(()=>loadMessages(session),0);});
-} else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
-</script>
-</body>
-</html>
-+fields.price_cad)+(fields.deal_price!==null?'\nOffer: CAD {result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=Array.from({length:20},(_,i)=>i+1).find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('All 20 slots are used.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
- if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();await browseDeals();
- }catch(error){$('sellerStatus').textContent=error.message;}finally{button.disabled=false;}};
-$('marketSearch').onclick=browseMarket;
-db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++sellerGeneration;seller=null;$('sellerPanel').hidden=true;return;}setTimeout(()=>loadSeller(session),0);});
-browseMarket();
-let dealGeneration=0;
-async function browseDeals(){
- const generation=++dealGeneration;$('dealResults').replaceChildren();$('dealStatus').textContent='Loading offers…';
- let q=db.from('active_local_deals').select('*').order('deal_end').limit(100);
- const city=$('dealCity').value.trim();if(city)q=q.ilike('city',city.replace(/[%_]/g,''));
- const {data,error}=await q;if(generation!==dealGeneration)return;if(error){$('dealStatus').textContent=error.message;return;}
- $('dealStatus').textContent=data.length?data.length+' active offers':'No active offers yet.';
- for(const row of data){const card=listingCard(row);const savings=Math.floor(100*(Number(row.price_cad)-Number(row.deal_price))/Number(row.price_cad));const p=document.createElement('p');p.style.fontWeight='bold';p.textContent='Offer: '+Number(row.deal_price).toLocaleString('en-CA',{style:'currency',currency:'CAD'})+' • Save '+savings+'%';card.append(p);
- const expiry=document.createElement('p');expiry.textContent='Expires '+new Date(row.deal_end).toLocaleString('en-CA',{timeZone:'America/Toronto'})+' ET';card.append(expiry);
- const code=document.createElement('p');code.textContent='Promo code: '+row.deal_code;card.append(code);
- const a=document.createElement('a');a.textContent='Contact business to redeem';a.href='mailto:'+encodeURIComponent(row.contact_email);card.append(a);$('dealResults').append(card);}
-}
-$('dealSearch').onclick=browseDeals;
-browseDeals();
-setInterval(()=>{if(!document.hidden)browseDeals();},60000);
-let msgUser=null,msgRows=[],msgTargets=[],msgGen=0;
-function renderThread(){const t=msgTargets.find(x=>x.key===$('msgTarget').value);$('msgHistory').replaceChildren();$('msgForm').hidden=!t;if(!t)return;for(const m of msgRows.filter(x=>x.customer_id===t.c&&x.business_id===t.b).reverse()){const p=document.createElement('p');p.textContent=(m.sender_id===msgUser.id?'You: ':'Other participant: ')+m.body;$('msgHistory').append(p);}}
-async function loadMessages(session){const g=++msgGen;msgUser=null;$('msgPanel').hidden=true;$('msgHistory').replaceChildren();$('msgBody').value='';if(!session){$('msgStatus').textContent='Sign in to message businesses.';return;}const [d,m]=await Promise.all([db.from('subscriber_directory').select('owner_id,business_name,city').limit(200),db.from('private_messages').select('*').order('created_at',{ascending:false}).limit(500)]);if(g!==msgGen)return;if(d.error||m.error){$('msgStatus').textContent='Unable to load inbox.';return;}msgUser=session.user;msgRows=m.data;const targets=new Map();for(const b of d.data){if(b.owner_id===msgUser.id)continue;const key=msgUser.id+':'+b.owner_id;targets.set(key,{key,c:msgUser.id,b:b.owner_id,label:b.business_name+' — '+b.city});}for(const x of msgRows){const key=x.customer_id+':'+x.business_id;if(!targets.has(key))targets.set(key,{key,c:x.customer_id,b:x.business_id,label:'Conversation '+key.slice(-8)});}msgTargets=[...targets.values()];const old=$('msgTarget').value;$('msgTarget').replaceChildren();for(const t of msgTargets){const o=document.createElement('option');o.value=t.key;o.textContent=t.label;$('msgTarget').append(o);}if(targets.has(old))$('msgTarget').value=old;$('msgPanel').hidden=false;$('msgStatus').textContent=msgTargets.length?'Private inbox':'No available businesses yet.';renderThread();}
-$('msgTarget').onchange=renderThread;$('msgRefresh').onclick=async()=>{const {data}=await db.auth.getSession();await loadMessages(data.session);};
-$('msgForm').onsubmit=async e=>{e.preventDefault();const t=msgTargets.find(x=>x.key===$('msgTarget').value);if(!t||!msgUser)return;const b=e.currentTarget.querySelector('button');b.disabled=true;try{const {error}=await db.from('private_messages').insert({customer_id:t.c,business_id:t.b,sender_id:msgUser.id,body:$('msgBody').value.trim()});if(error){$('msgStatus').textContent=error.message;return;}const {data}=await db.auth.getSession();await loadMessages(data.session);}finally{b.disabled=false;}};
-db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++msgGen;msgUser=null;$('msgPanel').hidden=true;return;}setTimeout(()=>loadMessages(session),0);});
-} else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
-</script>
-</body>
-</html>
-+fields.deal_price:'')+'\n\nConfirm to save.'))return;let result;if(editing){result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=Array.from({length:20},(_,i)=>i+1).find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('All 20 slots are used.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
+ if(!window.confirm(['Preview your listing',fields.title,fields.kind,fields.description,fields.price_cad===null?'Request a quote':'CAD '+fields.price_cad,fields.deal_price===null?'':'Offer: CAD '+fields.deal_price,'Confirm to save.'].join('\n')))return;let result;if(editing){result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=Array.from({length:20},(_,i)=>i+1).find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('All 20 slots are used.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
  if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();await browseDeals();
  }catch(error){$('sellerStatus').textContent=error.message;}finally{button.disabled=false;}};
 $('marketSearch').onclick=browseMarket;
