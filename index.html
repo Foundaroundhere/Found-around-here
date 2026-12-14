@@ -113,7 +113,7 @@ footer a {color:white}
     <a href="#home">Home</a>
     <a href="#directory">Find Services</a>
     <a href="#categories">Categories</a>
-    <a href="#business">List Your Business</a><a href="#account">My Account</a>
+    <a href="#business">List Your Business</a><a href="#account">My Account</a><a id="adminNav" href="#verification" hidden>Admin</a>
   </nav>
 </header>
 
@@ -239,7 +239,7 @@ footer a {color:white}
     </a>
   </div>
 </section>
-</main>
+<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section></main>
 
 <footer>
   <h3>FOUND Around Here</h3>
@@ -465,10 +465,10 @@ async function loadBusiness(session){
  $('bizLogin').hidden=!!session; $('bizForm').hidden=true; $('bizSummary').hidden=true; $('bizSummary').textContent=''; $('bizForm').reset();
  if(!session){$('bizStatus').textContent='Sign in to register your business.';return;}
  $('bizStatus').textContent='Loading business account…';
- const {data,error}=await db.from('business_owner_profiles').select('business_name,category,city,verification_status').eq('owner_id',session.user.id).maybeSingle();
+ const {data,error}=await db.from('business_owner_profiles').select('business_name,category,city,verification_status,review_note').eq('owner_id',session.user.id).maybeSingle();
  if(generation!==bizGeneration)return;
  if(error){$('bizStatus').textContent='Unable to load business account. Please reload.';return;}
- if(data){$('bizStatus').textContent='Application status: '+data.verification_status; $('bizSummary').hidden=false; $('bizSummary').textContent=data.business_name+' • '+data.category+' • '+data.city+', Ontario. Contact us to request changes to your application.';}
+ if(data){$('bizStatus').textContent='Application status: '+data.verification_status; $('bizSummary').hidden=false; $('bizSummary').textContent=data.business_name+' • '+data.category+' • '+data.city+', Ontario. '+(data.review_note?'Review note: '+data.review_note+'. ':'')+'Contact us to request changes to your application.';}
  else {$('bizStatus').textContent='Register your established Ontario business.';$('bizForm').hidden=false;}
 }
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++bizGeneration;$('bizForm').hidden=true;return;}setTimeout(()=>loadBusiness(session),0);});
@@ -481,6 +481,35 @@ $('bizForm').onsubmit=async e=>{
  await loadBusiness({user});$('bizStatus').textContent='Application submitted. Verification pending.';
  }catch(error){$('bizStatus').textContent=error.message||'Unable to submit application.';}finally{button.disabled=false;}
 };
+let reviewGeneration=0;
+async function loadReviews(session){
+ const generation=++reviewGeneration;
+ $('adminNav').hidden=true;$('verification').hidden=true;$('reviewList').replaceChildren();
+ if(!session)return;
+ const {data:admin,error:adminError}=await db.from('verification_admins').select('user_id').eq('user_id',session.user.id).maybeSingle();
+ if(generation!==reviewGeneration||adminError||!admin)return;
+ $('adminNav').hidden=false;$('verification').hidden=false;$('reviewStatus').textContent='Loading applications…';
+ const {data,error}=await db.from('business_owner_profiles').select('*').order('created_at',{ascending:false}).limit(100);
+ if(generation!==reviewGeneration)return;
+ if(error){$('reviewStatus').textContent=error.message;return;}
+ $('reviewStatus').textContent=data.length+' applications (up to 100 most recent).';
+ for(const application of data){
+ const card=document.createElement('article');card.className='card';
+ const heading=document.createElement('h3');heading.textContent=application.business_name+' — '+application.verification_status;card.append(heading);
+ for(const [label,key] of [['Category','category'],['Contact','contact_name'],['Email','contact_email'],['Phone','phone'],['Address','street_address'],['City','city'],['Postal code','postal_code'],['Website','website'],['Description','description'],['Previous note','review_note']]){
+ const p=document.createElement('p');p.textContent=label+': '+(application[key]||'—');card.append(p);}
+ const note=document.createElement('textarea');note.placeholder='Review note visible to applicant';note.maxLength=2000;note.style.width='100%';note.value=application.review_note||'';card.append(note);
+ const checked=document.createElement('input');checked.type='checkbox';checked.style.minWidth='0';const label=document.createElement('label');label.append(checked,document.createTextNode(' I have independently checked this business.'));card.append(label);
+ for(const [status,title] of [['approved','Approve'],['rejected','Reject'],['pending','Return to pending']]){
+ const button=document.createElement('button');button.type='button';button.textContent=title;button.style.margin='6px';
+ button.onclick=async()=>{if(status==='approved'&&!checked.checked){$('reviewStatus').textContent='Confirm independent verification first.';return;}if(status==='rejected'&&!note.value.trim()){$('reviewStatus').textContent='Enter a rejection reason.';return;}if(!confirm(title+' '+application.business_name+'?'))return;button.disabled=true;
+ const {data:changed,error}=await db.from('business_owner_profiles').update({verification_status:status,review_note:note.value.trim(),reviewed_by:session.user.id,reviewed_at:new Date().toISOString()}).eq('owner_id',application.owner_id).eq('verification_status',application.verification_status).select('owner_id').maybeSingle();
+ if(error||!changed){$('reviewStatus').textContent=error?error.message:'Application changed or access denied. Refresh and retry.';button.disabled=false;return;}await loadReviews(session);};card.append(button);}
+ $('reviewList').append(card);
+ }
+}
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++reviewGeneration;$('verification').hidden=true;$('adminNav').hidden=true;$('reviewList').replaceChildren();return;}setTimeout(()=>loadReviews(session),0);});
+$('reviewRefresh').onclick=async()=>{const {data}=await db.auth.getSession();await loadReviews(data.session);};
 } else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 </body>
