@@ -113,7 +113,7 @@ footer a {color:white}
     <a href="#home">Home</a>
     <a href="#directory">Find Services</a>
     <a href="#categories">Categories</a>
-    <a href="#business">List Your Business</a><a href="#account">My Account</a><a id="adminNav" href="#verification" hidden>Admin</a>
+    <a href="#business">List Your Business</a><a href="#marketplace">Marketplace</a><a href="#account">My Account</a><a id="adminNav" href="#verification" hidden>Admin</a>
   </nav>
 </header>
 
@@ -239,7 +239,7 @@ footer a {color:white}
     </a>
   </div>
 </section>
-<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section></main>
+<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Local Marketplace</h2><div class="search-box"><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><p id="marketStatus" role="status"></p><div id="marketResults" class="grid"></div></div><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><p>Two free listing slots. Paid listings are not available yet. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm"><div class="controls"><input name="title" placeholder="Listing title" required minlength="3" maxlength="150"><select name="kind"><option value="service">Service</option><option value="product">Product</option></select><input name="price_cad" type="number" min="0" max="9999999999" step=".01" placeholder="Price CAD (blank = request quote)"></div><p><textarea name="description" required minlength="5" maxlength="3000" rows="4" style="width:100%" placeholder="Description"></textarea></p><button>Publish listing</button><button type="button" id="cancelListing" hidden>Cancel edit</button></form><div id="sellerResults"></div></div></section></main>
 
 <footer>
   <h3>FOUND Around Here</h3>
@@ -510,6 +510,45 @@ async function loadReviews(session){
 }
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++reviewGeneration;$('verification').hidden=true;$('adminNav').hidden=true;$('reviewList').replaceChildren();return;}setTimeout(()=>loadReviews(session),0);});
 $('reviewRefresh').onclick=async()=>{const {data}=await db.auth.getSession();await loadReviews(data.session);};
+let seller=null, sellerRows=[], editing=null, sellerGeneration=0;
+function listingCard(row){
+ const card=document.createElement('article');card.className='card';
+ const h=document.createElement('h3');h.textContent=row.title;card.append(h);
+ for(const value of [row.kind+' • '+row.business_name+' • '+row.city, row.price_cad===null?'Request a quote':Number(row.price_cad).toLocaleString('en-CA',{style:'currency',currency:'CAD'}),row.description]){
+ const p=document.createElement('p');p.textContent=value;card.append(p);}
+ return card;
+}
+async function browseMarket(){
+ $('marketResults').replaceChildren();$('marketStatus').textContent='Loading listings…';
+ let q=db.from('marketplace_listings').select('title,kind,description,price_cad,business_name,city,contact_email').eq('active',true).eq('seller_approved',true).order('created_at',{ascending:false}).limit(100);
+ const city=$('marketCity').value.trim();if(city)q=q.ilike('city',city.replace(/[%_]/g,''));if($('marketKind').value)q=q.eq('kind',$('marketKind').value);
+ const {data,error}=await q;if(error){$('marketStatus').textContent=error.message;return;}
+ $('marketStatus').textContent=data.length?data.length+' listings':'No matching listings yet.';
+ for(const row of data){const card=listingCard(row);const a=document.createElement('a');a.textContent='Contact business';a.href='mailto:'+encodeURIComponent(row.contact_email);card.append(a);$('marketResults').append(card);}
+}
+function resetListing(){editing=null;$('listingForm').reset();$('listingForm').querySelector('button').textContent='Publish listing';$('cancelListing').hidden=true;}
+async function loadSeller(session){
+ const generation=++sellerGeneration;seller=null;sellerRows=[];resetListing();$('sellerPanel').hidden=true;$('sellerResults').replaceChildren();
+ if(!session)return;
+ const {data:b,error}=await db.from('business_owner_profiles').select('owner_id,business_name,city,contact_email,verification_status').eq('owner_id',session.user.id).maybeSingle();
+ if(generation!==sellerGeneration||error||!b||b.verification_status!=='approved')return;
+ const {data:rows,error:err}=await db.from('marketplace_listings').select('*').eq('owner_id',session.user.id).order('free_slot');
+ if(generation!==sellerGeneration)return;
+ $('sellerPanel').hidden=false;if(err){$('sellerStatus').textContent=err.message;return;}
+ seller=b;sellerRows=rows;$('sellerStatus').textContent=rows.length+' of 2 free slots used. Edit or hide an existing listing to manage your slots.';
+ for(const row of rows){const card=listingCard(row);const p=document.createElement('p');p.textContent=row.active?'Published':'Hidden';card.append(p);
+ const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editing=row.id;for(const key of ['title','kind','description','price_cad'])$('listingForm').elements[key].value=row[key]??'';$('listingForm').querySelector('button').textContent='Save changes';$('cancelListing').hidden=false;};card.append(edit);
+ const toggle=document.createElement('button');toggle.textContent=row.active?'Hide':'Publish again';toggle.onclick=async()=>{const {error}=await db.from('marketplace_listings').update({active:!row.active}).eq('id',row.id).eq('owner_id',seller.owner_id);if(error){$('sellerStatus').textContent=error.message;return;}await loadSeller(session);await browseMarket();};card.append(toggle);$('sellerResults').append(card);}
+}
+$('cancelListing').onclick=resetListing;
+$('listingForm').onsubmit=async e=>{e.preventDefault();if(!seller)return;const form=e.currentTarget;const button=form.querySelector('button');button.disabled=true;
+ try{const fields=Object.fromEntries(new FormData(form));fields.price_cad=fields.price_cad===''?null:Number(fields.price_cad);
+ let result;if(editing){result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=[1,2].find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('Both free slots are used. Edit an existing listing.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
+ if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();
+ }catch(error){$('sellerStatus').textContent=error.message;}finally{button.disabled=false;}};
+$('marketSearch').onclick=browseMarket;
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++sellerGeneration;seller=null;$('sellerPanel').hidden=true;return;}setTimeout(()=>loadSeller(session),0);});
+browseMarket();
 } else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 </body>
