@@ -1,87 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Found Around Here | Discover Local Ontario</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f8f5eb;color:#193f30}
-header{background:#193f30;color:white;padding:24px;text-align:center}
-.logo{font-size:28px;font-weight:bold}
-.tagline{font-size:13px;margin-top:8px}
-nav{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-top:20px}
-nav a{color:white;text-decoration:none}
-.hero{text-align:center;padding:65px 20px;background:#e9eddf}
-.hero h1{font-size:clamp(30px,6vw,48px)}
-.hero p{font-size:18px;line-height:1.5}
-.search{display:flex;max-width:650px;margin:30px auto;gap:8px}
-.search input{flex:1;min-width:0;padding:15px;border:1px solid #bbb;border-radius:8px;font-size:16px}
-button,.button{background:#193f30;color:white;border:0;border-radius:8px;padding:15px 20px;cursor:pointer;text-decoration:none;display:inline-block}
-section{padding:45px 20px;max-width:1100px;margin:auto}
-h2{text-align:center;font-size:28px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:25px}
-.card{background:white;border-radius:12px;padding:28px 20px;text-align:center;box-shadow:0 3px 12px #00000012;text-decoration:none;color:#193f30}
-.emoji{font-size:42px}
-.card h3{margin:15px 0 8px}
-.card p{font-size:14px;line-height:1.5}
-.feature{background:#e9eddf;text-align:center;border-radius:14px;padding:35px 20px}
-footer{text-align:center;background:#193f30;color:white;padding:30px 15px}
-@media(max-width:480px){.search{flex-direction:column}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Found Around Here helps you discover Ontario businesses, local services, and special deals.">
+  <title>Found Around Here | Discover Local Ontario</title>
+  <style>
+    :root { --green:#193f30; --cream:#f8f5eb; --light:#e9eddf; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Arial,sans-serif; background:var(--cream); color:var(--green); }
+    header { background:var(--green); color:white; padding:24px 16px; text-align:center; }
+    .logo { font-size:28px; font-weight:bold; }
+    .tagline { font-size:13px; margin-top:8px; letter-spacing:1px; }
+    nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 18px; margin-top:20px; }
+    nav a { color:white; text-decoration:none; padding:7px 3px; }
+    nav a:hover, nav a:focus-visible { text-decoration:underline; }
+    .hero { background:var(--light); text-align:center; padding:65px 20px; }
+    .hero h1 { font-size:clamp(30px,6vw,48px); margin:0 0 16px; }
+    .hero p { font-size:18px; line-height:1.5; max-width:680px; margin:0 auto 20px; }
+    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:22px 0; }
+    .button, button { display:inline-block; background:var(--green); color:white; border:2px solid var(--green); border-radius:9px; padding:13px 18px; text-decoration:none; font:inherit; font-weight:bold; cursor:pointer; }
+    .button:hover, button:hover { opacity:.88; }
+    .button.secondary { background:transparent; color:var(--green); }
+    .search { max-width:660px; display:flex; gap:8px; margin:30px auto 10px; }
+    .search input { flex:1; min-width:0; font-size:16px; border:1px solid #9ca69b; border-radius:8px; padding:15px; }
+    .small { font-size:14px !important; }
+    section { padding:48px 20px; max-width:1100px; margin:auto; scroll-margin-top:16px; }
+    h2 { text-align:center; font-size:clamp(24px,4vw,30px); margin:0 0 14px; }
+    .intro { text-align:center; line-height:1.6; max-width:720px; margin:0 auto 22px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:28px; }
+    .card { background:white; border-radius:12px; padding:25px 18px; text-align:center; box-shadow:0 3px 12px #00000012; }
+    .card .emoji { font-size:40px; }
+    .card h3 { margin:12px 0 7px; }
+    .card p { margin:0; line-height:1.5; font-size:14px; }
+    .feature { background:var(--light); border-radius:14px; padding:35px 22px; text-align:center; }
+    .feature p { line-height:1.6; }
+    .feature .button { margin-top:12px; }
+    #searchStatus { text-align:center; font-size:14px; min-height:20px; }
+    footer { background:var(--green); color:white; text-align:center; padding:34px 15px; }
+    footer a { color:white; }
+    [hidden] { display:none !important; }
+    @media(max-width:530px) { .search { flex-direction:column; } .search button { width:100%; } .actions .button { width:100%; max-width:360px; } }
+  </style>
 </head>
 <body>
-<header>
-<div class="logo">📍 FOUND Around Here</div>
-<div class="tagline">SUPPORT LOCAL • BUY LOCAL</div>
-<nav>
-<a href="#marketplace">Marketplace</a>
-<a href="#deals">Local Deals</a>
-<a href="#services">Services</a>
-<a href="#businesses">Businesses</a>
-</nav>
-</header>
-<div class="hero">
-<h1>Discover What's Around You</h1>
-<p>Ontario's place to find local treasures, great deals, helpful services and hidden gems.</p>
-<form class="search" onsubmit="searchSite(event)">
-<input id="searchInput" placeholder="What are you looking for?" aria-label="Search">
-<button type="submit">Search</button>
-</form>
-<p>Explore local. Support your community.</p>
-</div>
-<section>
-<h2>Explore Found Around Here</h2>
-<div class="cards">
-<a class="card" id="marketplace" href="#coming-soon"><div class="emoji">🛍️</div><h3>Marketplace</h3><p>Secondhand items, handmade creations and local finds.</p></a>
-<a class="card" id="deals" href="#coming-soon"><div class="emoji">🏷️</div><h3>Local Deals</h3><p>Special offers, discounts and experiences close to home.</p></a>
-<a class="card" id="services" href="#coming-soon"><div class="emoji">🛠️</div><h3>Services</h3><p>Connect with people offering useful local services.</p></a>
-<a class="card" id="businesses" href="#coming-soon"><div class="emoji">🏪</div><h3>Businesses</h3><p>Discover independent shops and established local businesses.</p></a>
-</div>
-</section>
-<section>
-<div class="feature">
-<h2>💎 Hidden Gems</h2>
-<p>Great local businesses and talented people deserve to be discovered.</p>
-<p>We're building a better way to find them throughout Ontario.</p>
-</div>
-</section>
-<section id="coming-soon" style="text-align:center">
-<h2>Something Local Is Coming</h2>
-<p>Found Around Here is currently in development.</p>
-<p>Our marketplace, listings, messaging and local deals are coming soon.</p>
-</section>
-<footer>
-<strong>FOUND AROUND HERE</strong>
-<p>Support Local • Buy Local • Discover More</p>
-<small>Ontario, Canada • © 2026 Found Around Here</small>
-</footer>
-<script>
-function searchSite(event){
-event.preventDefault();
-const query=document.getElementById('searchInput').value.trim();
-if(query){alert('Search for "'+query+'" is coming soon!');}
-}
-</script>
+  <header id="home">
+    <div class="logo">📍 FOUND Around Here</div>
+    <div class="tagline">SUPPORT LOCAL • BUY LOCAL</div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#services">Find Services</a>
+      <a href="#deals">Local Deals</a>
+      <a href="#marketplace">Marketplace</a>
+      <a href="#businesses">Businesses</a>
+      <a href="#list-business">List Your Business</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Discover What's Around You</h1>
+      <p>Discover Ontario's local businesses, helpful services, great deals, and hidden gems.</p>
+      <div class="actions">
+        <a class="button" href="#services">Find Services</a>
+        <a class="button secondary" href="#list-business">List Your Business</a>
+      </div>
+      <form class="search" id="searchForm">
+        <input id="searchInput" type="search" placeholder="Try landscaping, cleaning, or automotive" aria-label="Search service categories">
+        <button type="submit">Search</button>
+      </form>
+      <p class="small">Search service categories for now. Individual business listings are coming soon.</p>
+    </div>
+
+    <section id="services">
+      <h2>🛠️ Find Local Services</h2>
+      <p class="intro">Explore the kinds of services you'll be able to discover from established Ontario businesses.</p>
+      <p id="searchStatus" role="status" aria-live="polite">Showing all service categories.</p>
+      <div class="cards" id="serviceCards">
+        <article class="card" data-keywords="home repairs handyman plumbing electrical renovation construction">
+          <div class="emoji">🏠</div><h3>Home & Repairs</h3><p>Renovations, plumbing, electrical, and home maintenance.</p>
+        </article>
+        <article class="card" data-keywords="landscaping lawn care gardening snow removal outdoor property">
+          <div class="emoji">🌿</div><h3>Landscaping & Outdoors</h3><p>Lawn care, gardens, outdoor projects, and property upkeep.</p>
+        </article>
+        <article class="card" data-keywords="automotive mechanic car detailing tires vehicle auto">
+          <div class="emoji">🚗</div><h3>Automotive</h3><p>Vehicle repairs, detailing, tires, and automotive services.</p>
+        </article>
+        <article class="card" data-keywords="cleaning house office commercial residential cleaners">
+          <div class="emoji">🧹</div><h3>Cleaning</h3><p>Residential, office, and commercial cleaning services.</p>
+        </article>
+        <article class="card" data-keywords="beauty salon barber hair nails spa personal care">
+          <div class="emoji">💇</div><h3>Beauty & Personal Care</h3><p>Salons, barbers, spas, and personal care services.</p>
+        </article>
+        <article class="card" data-keywords="professional accountant bookkeeping marketing photography consulting business">
+          <div class="emoji">💼</div><h3>Professional Services</h3><p>Accounting, marketing, photography, and business support.</p>
+        </article>
+      </div>
+      <div class="actions"><button type="button" id="clearSearch" class="button secondary" hidden>Show All Services</button></div>
+    </section>
+
+    <section id="deals">
+      <div class="feature">
+        <h2>🏷️ Local Deals</h2>
+        <p>Special offers and discounts from participating local businesses will be featured here.</p>
+        <p><strong>Deals are coming soon.</strong></p>
+      </div>
+    </section>
+
+    <section id="marketplace">
+      <div class="feature">
+        <h2>🛍️ Marketplace</h2>
+        <p>We're planning a place to discover more local finds and offerings.</p>
+        <p><strong>Marketplace features are coming soon.</strong></p>
+      </div>
+    </section>
+
+    <section id="businesses">
+      <div class="feature">
+        <h2>🏪 Explore Local Businesses</h2>
+        <p>We're building a directory of established Ontario businesses, with services, locations, and offers.</p>
+        <p><strong>Verified business profiles have not been added yet.</strong></p>
+        <a class="button" href="#list-business">Information for Business Owners</a>
+      </div>
+    </section>
+
+    <section id="list-business">
+      <div class="feature">
+        <h2>📋 List Your Business</h2>
+        <p>Found Around Here plans to feature <strong>established businesses</strong>, with opportunities to showcase services, pricing, and special discounts.</p>
+        <p>Business applications and paid listings are not open yet. This section will become the signup area when we're ready.</p>
+        <a class="button" href="#home">Back to Home</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="feature">
+        <h2>💎 Hidden Gems</h2>
+        <p>Great local businesses deserve to be discovered. Explore local. Support your community.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>FOUND AROUND HERE</strong>
+    <p>Support Local • Buy Local • Discover More</p>
+    <small>Ontario, Canada • © 2026 Found Around Here</small>
+  </footer>
+
+  <script>
+    const form = document.getElementById('searchForm');
+    const input = document.getElementById('searchInput');
+    const cards = Array.from(document.querySelectorAll('#serviceCards .card'));
+    const status = document.getElementById('searchStatus');
+    const clear = document.getElementById('clearSearch');
+
+    function filterServices() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      cards.forEach(card => {
+        const searchable = (card.textContent + ' ' + card.dataset.keywords).toLowerCase();
+        const show = !query || searchable.includes(query);
+        card.hidden = !show;
+        if (show) count++;
+      });
+      status.textContent = !query ? 'Showing all service categories.' :
+        count ? `Found ${count} matching service ${count === 1 ? 'category' : 'categories'} for "${input.value.trim()}".` :
+        'No matching categories yet. Try landscaping, cleaning, or automotive.';
+      clear.hidden = !query;
+      document.getElementById('services').scrollIntoView({behavior:'smooth'});
+    }
+
+    form.addEventListener('submit', event => { event.preventDefault(); filterServices(); });
+    clear.addEventListener('click', () => { input.value = ''; filterServices(); });
+  </script>
 </body>
 </html>
