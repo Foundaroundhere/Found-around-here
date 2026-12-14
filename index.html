@@ -1,178 +1,439 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Found Around Here helps you discover Ontario businesses, local services, and special deals.">
-  <title>Found Around Here | Discover Local Ontario</title>
-  <style>
-    :root { --green:#193f30; --cream:#f8f5eb; --light:#e9eddf; }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; font-family:Arial,sans-serif; background:var(--cream); color:var(--green); }
-    header { background:var(--green); color:white; padding:24px 16px; text-align:center; }
-    .logo { font-size:28px; font-weight:bold; }
-    .tagline { font-size:13px; margin-top:8px; letter-spacing:1px; }
-    nav { display:flex; justify-content:center; flex-wrap:wrap; gap:10px 18px; margin-top:20px; }
-    nav a { color:white; text-decoration:none; padding:7px 3px; }
-    nav a:hover, nav a:focus-visible { text-decoration:underline; }
-    .hero { background:var(--light); text-align:center; padding:65px 20px; }
-    .hero h1 { font-size:clamp(30px,6vw,48px); margin:0 0 16px; }
-    .hero p { font-size:18px; line-height:1.5; max-width:680px; margin:0 auto 20px; }
-    .actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:22px 0; }
-    .button, button { display:inline-block; background:var(--green); color:white; border:2px solid var(--green); border-radius:9px; padding:13px 18px; text-decoration:none; font:inherit; font-weight:bold; cursor:pointer; }
-    .button:hover, button:hover { opacity:.88; }
-    .button.secondary { background:transparent; color:var(--green); }
-    .search { max-width:660px; display:flex; gap:8px; margin:30px auto 10px; }
-    .search input { flex:1; min-width:0; font-size:16px; border:1px solid #9ca69b; border-radius:8px; padding:15px; }
-    .small { font-size:14px !important; }
-    section { padding:48px 20px; max-width:1100px; margin:auto; scroll-margin-top:16px; }
-    h2 { text-align:center; font-size:clamp(24px,4vw,30px); margin:0 0 14px; }
-    .intro { text-align:center; line-height:1.6; max-width:720px; margin:0 auto 22px; }
-    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px; margin-top:28px; }
-    .card { background:white; border-radius:12px; padding:25px 18px; text-align:center; box-shadow:0 3px 12px #00000012; }
-    .card .emoji { font-size:40px; }
-    .card h3 { margin:12px 0 7px; }
-    .card p { margin:0; line-height:1.5; font-size:14px; }
-    .feature { background:var(--light); border-radius:14px; padding:35px 22px; text-align:center; }
-    .feature p { line-height:1.6; }
-    .feature .button { margin-top:12px; }
-    #searchStatus { text-align:center; font-size:14px; min-height:20px; }
-    footer { background:var(--green); color:white; text-align:center; padding:34px 15px; }
-    footer a { color:white; }
-    [hidden] { display:none !important; }
-    @media(max-width:530px) { .search { flex-direction:column; } .search button { width:100%; } .actions .button { width:100%; max-width:360px; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Found Around Here | Support Local</title>
+<style>
+:root {
+  --green:#173e30;
+  --olive:#71854a;
+  --cream:#faf7ed;
+  --white:#fff;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--cream);
+  color:var(--green);
+}
+header {
+  background:var(--green);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+.brand {font-size:23px;font-weight:bold}
+nav {display:flex;gap:18px;flex-wrap:wrap}
+nav a {color:white;text-decoration:none}
+.hero {
+  text-align:center;
+  padding:85px 20px;
+  background:linear-gradient(145deg,#e9efdc,#faf7ed);
+}
+.hero h1 {font-size:clamp(32px,6vw,55px);margin:0}
+.hero p {font-size:19px;line-height:1.6}
+button,.btn {
+  background:var(--green);
+  color:white;
+  border:0;
+  border-radius:9px;
+  padding:14px 22px;
+  cursor:pointer;
+  font-size:15px;
+  text-decoration:none;
+  display:inline-block;
+}
+button:hover,.btn:hover {background:var(--olive)}
+section {padding:55px 6%}
+h2 {text-align:center;font-size:30px}
+.subtitle {text-align:center;line-height:1.6}
+.search-box {
+  background:white;
+  border-radius:15px;
+  padding:25px;
+  max-width:950px;
+  margin:25px auto;
+  box-shadow:0 4px 18px #0001;
+}
+.controls {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+}
+input,select {
+  padding:14px;
+  border:1px solid #bbb;
+  border-radius:8px;
+  font-size:16px;
+  flex:1;
+  min-width:170px;
+}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:20px;
+  max-width:1150px;
+  margin:25px auto;
+}
+.card {
+  background:white;
+  border-radius:13px;
+  padding:24px;
+  box-shadow:0 3px 14px #0001;
+}
+.card h3 {margin-top:0}
+.card p {line-height:1.6;overflow-wrap:anywhere}
+.card a {color:var(--green);font-weight:bold}
+.category {text-align:center;cursor:pointer}
+.category:hover {outline:2px solid var(--olive)}
+.category .emoji {font-size:35px}
+#status {text-align:center;line-height:1.6}
+footer {
+  background:var(--green);
+  color:white;
+  text-align:center;
+  padding:35px 20px;
+}
+footer a {color:white}
+</style>
 </head>
 <body>
-  <header id="home">
-    <div class="logo">📍 FOUND Around Here</div>
-    <div class="tagline">SUPPORT LOCAL • BUY LOCAL</div>
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#services">Find Services</a>
-      <a href="#deals">Local Deals</a>
-      <a href="#marketplace">Marketplace</a>
-      <a href="#businesses">Businesses</a>
-      <a href="#list-business">List Your Business</a>
-    </nav>
-  </header>
 
-  <main>
-    <div class="hero">
-      <h1>Discover What's Around You</h1>
-      <p>Discover Ontario's local businesses, helpful services, great deals, and hidden gems.</p>
-      <div class="actions">
-        <a class="button" href="#services">Find Services</a>
-        <a class="button secondary" href="#list-business">List Your Business</a>
-      </div>
-      <form class="search" id="searchForm">
-        <input id="searchInput" type="search" placeholder="Try landscaping, cleaning, or automotive" aria-label="Search service categories">
-        <button type="submit">Search</button>
-      </form>
-      <p class="small">Search service categories for now. Individual business listings are coming soon.</p>
+<header>
+  <div class="brand">📍 FOUND Around Here</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#directory">Find Services</a>
+    <a href="#categories">Categories</a>
+    <a href="#business">List Your Business</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1>Discover What's Around Here</h1>
+  <p>Find local businesses, trusted services and hidden gems across Ontario.</p>
+  <p>Support Local • Buy Local • Grow Together</p>
+  <a class="btn" href="#directory">Find Services</a>
+  <a class="btn" href="#business">List Your Business</a>
+</section>
+
+<section id="directory">
+  <h2>Find Local Businesses</h2>
+  <p class="subtitle">
+    Choose an Ontario city and discover businesses around you.
+  </p>
+
+  <div class="search-box">
+    <div class="controls">
+      <input id="city" list="cities"
+        placeholder="Enter Ontario city or town"
+        value="Toronto">
+      <datalist id="cities">
+        <option value="Toronto">
+        <option value="Mississauga">
+        <option value="Brampton">
+        <option value="Vaughan">
+        <option value="Markham">
+        <option value="Richmond Hill">
+        <option value="Oakville">
+        <option value="Burlington">
+        <option value="Milton">
+        <option value="Caledon">
+        <option value="Bolton">
+        <option value="Whitby">
+        <option value="Oshawa">
+        <option value="Ajax">
+        <option value="Pickering">
+        <option value="Newmarket">
+        <option value="Barrie">
+        <option value="Hamilton">
+        <option value="Kitchener">
+        <option value="Waterloo">
+        <option value="Cambridge">
+        <option value="Guelph">
+        <option value="London">
+        <option value="Ottawa">
+        <option value="Kingston">
+        <option value="Niagara Falls">
+        <option value="St. Catharines">
+        <option value="Windsor">
+        <option value="Peterborough">
+        <option value="Orillia">
+        <option value="Innisfil">
+        <option value="Orangeville">
+      </datalist>
+
+      <select id="category">
+        <option value="all">All Businesses</option>
+        <option value="restaurants">Restaurants & Cafes</option>
+        <option value="shopping">Shopping & Retail</option>
+        <option value="construction">Construction & Trades</option>
+        <option value="beauty">Beauty & Wellness</option>
+        <option value="automotive">Automotive</option>
+        <option value="home">Home Services</option>
+        <option value="professional">Professional Services</option>
+      </select>
+      <button id="searchBtn">Search Businesses</button>
     </div>
+  </div>
 
-    <section id="services">
-      <h2>🛠️ Find Local Services</h2>
-      <p class="intro">Explore the kinds of services you'll be able to discover from established Ontario businesses.</p>
-      <p id="searchStatus" role="status" aria-live="polite">Showing all service categories.</p>
-      <div class="cards" id="serviceCards">
-        <article class="card" data-keywords="home repairs handyman plumbing electrical renovation construction">
-          <div class="emoji">🏠</div><h3>Home & Repairs</h3><p>Renovations, plumbing, electrical, and home maintenance.</p>
-        </article>
-        <article class="card" data-keywords="landscaping lawn care gardening snow removal outdoor property">
-          <div class="emoji">🌿</div><h3>Landscaping & Outdoors</h3><p>Lawn care, gardens, outdoor projects, and property upkeep.</p>
-        </article>
-        <article class="card" data-keywords="automotive mechanic car detailing tires vehicle auto">
-          <div class="emoji">🚗</div><h3>Automotive</h3><p>Vehicle repairs, detailing, tires, and automotive services.</p>
-        </article>
-        <article class="card" data-keywords="cleaning house office commercial residential cleaners">
-          <div class="emoji">🧹</div><h3>Cleaning</h3><p>Residential, office, and commercial cleaning services.</p>
-        </article>
-        <article class="card" data-keywords="beauty salon barber hair nails spa personal care">
-          <div class="emoji">💇</div><h3>Beauty & Personal Care</h3><p>Salons, barbers, spas, and personal care services.</p>
-        </article>
-        <article class="card" data-keywords="professional accountant bookkeeping marketing photography consulting business">
-          <div class="emoji">💼</div><h3>Professional Services</h3><p>Accounting, marketing, photography, and business support.</p>
-        </article>
-      </div>
-      <div class="actions"><button type="button" id="clearSearch" class="button secondary" hidden>Show All Services</button></div>
-    </section>
+  <p id="status" role="status" aria-live="polite">
+    Enter a city and press Search Businesses.
+  </p>
+  <div id="results" class="grid"></div>
+</section>
 
-    <section id="deals">
-      <div class="feature">
-        <h2>🏷️ Local Deals</h2>
-        <p>Special offers and discounts from participating local businesses will be featured here.</p>
-        <p><strong>Deals are coming soon.</strong></p>
-      </div>
-    </section>
+<section id="categories">
+  <h2>Explore Categories</h2>
+  <div class="grid">
+    <div class="card category" data-cat="restaurants">
+      <div class="emoji">🍽️</div>
+      <h3>Restaurants & Cafes</h3>
+    </div>
+    <div class="card category" data-cat="shopping">
+      <div class="emoji">🛍️</div>
+      <h3>Shopping & Retail</h3>
+    </div>
+    <div class="card category" data-cat="construction">
+      <div class="emoji">🔨</div>
+      <h3>Construction & Trades</h3>
+    </div>
+    <div class="card category" data-cat="beauty">
+      <div class="emoji">💇</div>
+      <h3>Beauty & Wellness</h3>
+    </div>
+    <div class="card category" data-cat="automotive">
+      <div class="emoji">🚗</div>
+      <h3>Automotive</h3>
+    </div>
+    <div class="card category" data-cat="home">
+      <div class="emoji">🏡</div>
+      <h3>Home Services</h3>
+    </div>
+    <div class="card category" data-cat="professional">
+      <div class="emoji">💼</div>
+      <h3>Professional Services</h3>
+    </div>
+  </div>
+</section>
 
-    <section id="marketplace">
-      <div class="feature">
-        <h2>🛍️ Marketplace</h2>
-        <p>We're planning a place to discover more local finds and offerings.</p>
-        <p><strong>Marketplace features are coming soon.</strong></p>
-      </div>
-    </section>
+<section id="business">
+  <h2>Grow Your Business With Us</h2>
+  <p class="subtitle">
+    Found Around Here is building a community that
+    connects Ontario residents with local businesses.
+    Business registration and promotional listings are
+    coming soon.
+  </p>
+  <div style="text-align:center">
+    <a class="btn" href="mailto:hello@foundaroundhere.ca?subject=Business%20Listing%20Inquiry">
+      Contact Us About a Listing
+    </a>
+  </div>
+</section>
+</main>
 
-    <section id="businesses">
-      <div class="feature">
-        <h2>🏪 Explore Local Businesses</h2>
-        <p>We're building a directory of established Ontario businesses, with services, locations, and offers.</p>
-        <p><strong>Verified business profiles have not been added yet.</strong></p>
-        <a class="button" href="#list-business">Information for Business Owners</a>
-      </div>
-    </section>
+<footer>
+  <h3>FOUND Around Here</h3>
+  <p>Support Local • Buy Local</p>
+  <p>Made for Ontario communities 🇨🇦</p>
+  <p>© 2026 Found Around Here</p>
+</footer>
 
-    <section id="list-business">
-      <div class="feature">
-        <h2>📋 List Your Business</h2>
-        <p>Found Around Here plans to feature <strong>established businesses</strong>, with opportunities to showcase services, pricing, and special discounts.</p>
-        <p>Business applications and paid listings are not open yet. This section will become the signup area when we're ready.</p>
-        <a class="button" href="#home">Back to Home</a>
-      </div>
-    </section>
+<script>
+const $ = id => document.getElementById(id);
 
-    <section>
-      <div class="feature">
-        <h2>💎 Hidden Gems</h2>
-        <p>Great local businesses deserve to be discovered. Explore local. Support your community.</p>
-      </div>
-    </section>
-  </main>
+const filters = {
+  all: [
+    '["shop"]','["amenity"~"restaurant|cafe|fast_food"]',
+    '["craft"]','["office"]'
+  ],
+  restaurants: ['["amenity"~"restaurant|cafe|fast_food"]'],
+  shopping: ['["shop"]'],
+  construction: ['["craft"~"builder|carpenter|electrician|plumber|painter|roofer"]'],
+  beauty: ['["shop"~"hairdresser|beauty|massage|cosmetics"]'],
+  automotive: ['["shop"~"car|car_repair|tyres|car_parts"]'],
+  home: ['["craft"~"gardener|cleaning|plumber|electrician"]'],
+  professional: ['["office"~"lawyer|accountant|insurance|estate_agent"]']
+};
 
-  <footer>
-    <strong>FOUND AROUND HERE</strong>
-    <p>Support Local • Buy Local • Discover More</p>
-    <small>Ontario, Canada • © 2026 Found Around Here</small>
-  </footer>
+function escapeHTML(s) {
+  return String(s).replace(/[&<>"']/g, c =>
+    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])
+  );
+}
 
-  <script>
-    const form = document.getElementById('searchForm');
-    const input = document.getElementById('searchInput');
-    const cards = Array.from(document.querySelectorAll('#serviceCards .card'));
-    const status = document.getElementById('searchStatus');
-    const clear = document.getElementById('clearSearch');
+async function getJSON(url, options = {}) {
+  const response = await fetch(url, options);
+  if (!response.ok) throw Error("Service unavailable");
+  return response.json();
+}
 
-    function filterServices() {
-      const query = input.value.trim().toLowerCase();
-      let count = 0;
-      cards.forEach(card => {
-        const searchable = (card.textContent + ' ' + card.dataset.keywords).toLowerCase();
-        const show = !query || searchable.includes(query);
-        card.hidden = !show;
-        if (show) count++;
-      });
-      status.textContent = !query ? 'Showing all service categories.' :
-        count ? `Found ${count} matching service ${count === 1 ? 'category' : 'categories'} for "${input.value.trim()}".` :
-        'No matching categories yet. Try landscaping, cleaning, or automotive.';
-      clear.hidden = !query;
-      document.getElementById('services').scrollIntoView({behavior:'smooth'});
+async function searchBusinesses() {
+  const city = $('city').value.trim();
+  const category = $('category').value;
+  const results = $('results');
+  const status = $('status');
+  results.innerHTML = '';
+
+  if (!city) {
+    status.textContent = 'Please enter an Ontario city.';
+    return;
+  }
+
+  $('searchBtn').disabled = true;
+  status.textContent = 'Finding businesses in ' + city + '...';
+
+  try {
+    const geo = await getJSON(
+      'https://nominatim.openstreetmap.org/search?' +
+      new URLSearchParams({
+        q: city + ', Ontario, Canada',
+        format: 'json',
+        limit: '1',
+        addressdetails: '1'
+      })
+    );
+
+    if (!geo.length ||
+        geo[0].address?.country_code !== 'ca' ||
+        geo[0].address?.state !== 'Ontario') {
+      throw Error('Ontario city not found. Try another city or town.');
     }
 
-    form.addEventListener('submit', event => { event.preventDefault(); filterServices(); });
-    clear.addEventListener('click', () => { input.value = ''; filterServices(); });
-  </script>
+    const place = geo[0];
+    const bbox = place.boundingbox.map(Number);
+    const lat = Number(place.lat);
+    const lon = Number(place.lon);
+
+    // Limit large municipalities to a practical search area.
+    const south = Math.max(bbox[0], lat - 0.09);
+    const north = Math.min(bbox[1], lat + 0.09);
+    const west = Math.max(bbox[2], lon - 0.12);
+    const east = Math.min(bbox[3], lon + 0.12);
+    const bounds = [south,west,north,east].join(',');
+
+    const clauses = filters[category].map(f =>
+      `nwr${f}(${bounds});`
+    ).join('');
+
+    const query =
+      '[out:json][timeout:25];(' + clauses +
+      ');out center 150;';
+
+    const data = await getJSON(
+      'https://overpass.kumi.systems/api/interpreter',
+      {
+        method:'POST',
+        headers:{
+          'Content-Type':'application/x-www-form-urlencoded'
+        },
+        body:new URLSearchParams({data:query})
+      }
+    );
+
+    const seen = new Set();
+    const businesses = (data.elements || [])
+      .filter(x => x.tags && x.tags.name)
+      .filter(x => {
+        const key = x.tags.name.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .slice(0,100);
+
+    if (!businesses.length) {
+      status.textContent =
+        'No listings found in this search. Try another category.';
+      return;
+    }
+
+    status.textContent =
+      'Showing ' + businesses.length +
+      ' available listings near ' + city +
+      '. This is not a complete business directory.';
+
+    for (const b of businesses) {
+      const t = b.tags;
+      const latitude = b.lat ?? b.center?.lat;
+      const longitude = b.lon ?? b.center?.lon;
+      const name = escapeHTML(t.name);
+      const type = escapeHTML(
+        t.shop || t.amenity || t.craft || t.office ||
+        'Local Business'
+      ).replaceAll('_',' ');
+
+      const address = [
+        t['addr:housenumber'],
+        t['addr:street'],
+        t['addr:city']
+      ].filter(Boolean).join(' ');
+
+      const mapURL = latitude && longitude
+        ? 'https://www.google.com/maps/search/?api=1&query=' +
+          encodeURIComponent(latitude + ',' + longitude)
+        : 'https://www.google.com/maps/search/?api=1&query=' +
+          encodeURIComponent(t.name + ' ' + city + ' Ontario');
+
+      const card = document.createElement('article');
+      card.className = 'card';
+
+      const website = t.website || t['contact:website'];
+      let websiteLink = '';
+      if (website) {
+        try {
+          const u = new URL(website);
+          if (['https:','http:'].includes(u.protocol)) {
+            websiteLink =
+              '<p><a target="_blank" rel="noopener noreferrer" href="' +
+              escapeHTML(u.href) + '">Visit Website</a></p>';
+          }
+        } catch(e) {}
+      }
+
+      card.innerHTML =
+        '<h3>' + name + '</h3>' +
+        '<p>' + type + '</p>' +
+        (address ? '<p>' + escapeHTML(address) + '</p>' : '') +
+        '<p><a target="_blank" rel="noopener noreferrer" href="' +
+        mapURL + '">View on Google Maps</a></p>' +
+        websiteLink;
+
+      results.appendChild(card);
+    }
+  } catch(error) {
+    status.textContent =
+      error.message.includes('Ontario city')
+      ? error.message
+      : 'Business search is temporarily unavailable. Please try again.';
+  } finally {
+    $('searchBtn').disabled = false;
+  }
+}
+
+$('searchBtn').addEventListener('click',searchBusinesses);
+
+$('city').addEventListener('keydown',e => {
+  if(e.key === 'Enter') searchBusinesses();
+});
+
+document.querySelectorAll('.category').forEach(card => {
+  card.addEventListener('click',() => {
+    $('category').value = card.dataset.cat;
+    $('directory').scrollIntoView({behavior:'smooth'});
+    searchBusinesses();
+  });
+});
+</script>
 </body>
 </html>
