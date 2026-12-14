@@ -189,7 +189,7 @@ footer a {color:white}
   <p id="status" role="status" aria-live="polite">
     Enter a city and press Search Businesses.
   </p>
-  <div id="results" class="grid"></div>
+  <div id="results" class="grid"></div><p style="text-align:center;font-size:12px">Directory data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
 </section>
 
 <section id="categories">
@@ -324,23 +324,31 @@ async function searchBusinesses() {
     const bounds = [south,west,north,east].join(',');
 
     const clauses = filters[category].map(f =>
-      `nwr${f}(around:20000,${lat},${lon});`
+      `nwr${f}["name"](around:20000,${lat},${lon});`
     ).join('');
 
     const query =
       '[out:json][timeout:25];(' + clauses +
       ');out center 500;';
 
-    const data = await getJSON(
-      'https://overpass.kumi.systems/api/interpreter',
-      {
-        method:'POST',
-        headers:{
-          'Content-Type':'application/x-www-form-urlencoded'
-        },
-        body:new URLSearchParams({data:query})
+    let data;
+    const cacheKey = 'far-osm-v2:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
+    let cached;
+    try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (_) {}
+    if (cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
+    if (!data) {
+      for (const endpoint of ['https://overpass.private.coffee/api/interpreter','https://ovp.dresel.systems/api-na/interpreter']) {
+        try {
+          const response = await getJSON(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(35000)});
+          if (!Array.isArray(response.elements) || response.remark) throw Error('Incomplete search');
+          data=response;
+          try { localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data})); } catch (_) {}
+          break;
+        } catch (err) { console.warn('Directory provider unavailable',err); }
       }
-    );
+      if (!data && cached && Array.isArray(cached.data?.elements) && Date.now()-cached.time<86400000) data=cached.data;
+      if (!data) throw Error('Business directory providers unavailable');
+    }
 
     const distance = b => { const a = Number(b.lat ?? b.center?.lat), o = Number(b.lon ?? b.center?.lon); const rad = Math.PI/180; const h = Math.sin((a-lat)*rad/2)**2 + Math.cos(lat*rad)*Math.cos(a*rad)*Math.sin((o-lon)*rad/2)**2; return 6371*2*Math.asin(Math.sqrt(Math.min(1,h))); }; 
     const seen = new Set();
