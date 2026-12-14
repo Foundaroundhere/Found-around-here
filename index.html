@@ -129,13 +129,14 @@ footer a {color:white}
 <section id="account"><h2>My Account</h2><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Find local services, deals and message verified businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account</h3><p>Free registration and verification. CAD 15.99/month to advertise and receive messages.</p><button type="button" id="businessChoice">Create business account</button></div></div><p id="authMode">Already registered? Log in below.</p><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><p><button type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><form id="profileForm" hidden><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
   <h2>Find Local Businesses</h2>
   <p class="subtitle">
-    Choose an Ontario city and discover businesses around you.
+    Search by company name, Ontario city or business category.
   </p>
 
   <div class="search-box">
     <div class="controls">
+      <input id="companyName" maxlength="100" placeholder="Company name (optional)" aria-label="Company name">
       <input id="city" list="cities"
-        placeholder="Enter Ontario city or town"
+        placeholder="Ontario city (optional for name search)"
         value="Toronto">
       <datalist id="cities">
         <option value="Toronto">
@@ -280,14 +281,16 @@ async function getJSON(url, options = {}) {
 }
 
 async function searchBusinesses() {
+  if ($('searchBtn').disabled) return;
   const city = $('city').value.trim();
+  const company = $('companyName').value.trim();
   const category = $('category').value;
   const results = $('results');
   const status = $('status');
   results.innerHTML = '';
 
-  if (!city) {
-    status.textContent = 'Please enter an Ontario city.';
+  if (!city && !company) {
+    status.textContent = 'Please enter a company name or Ontario city.';
     return;
   }
 
@@ -296,7 +299,7 @@ async function searchBusinesses() {
 
   try {
     status.textContent = 'Looking up Ontario city…';
-    const geo = await getJSON(
+    const geo = city ? await getJSON(
       'https://nominatim.openstreetmap.org/search?' +
       new URLSearchParams({
         q: (savedLocation && savedLocation.city.toLowerCase() === city.toLowerCase() ? savedLocation.postal_code + ', ' : '') + city + ', Ontario, Canada',
@@ -304,28 +307,20 @@ async function searchBusinesses() {
         limit: '1',
         addressdetails: '1'
       })
-    );
+    ) : [];
 
-    if (!geo.length ||
+    if (city && (!geo.length ||
         geo[0].address?.country_code !== 'ca' ||
-        geo[0].address?.state !== 'Ontario') {
+        geo[0].address?.state !== 'Ontario')) {
       throw Error('Ontario city not found. Try another city or town.');
     }
 
-    const place = geo[0];
-    const bbox = place.boundingbox.map(Number);
-    const lat = Number(place.lat);
-    const lon = Number(place.lon);
-
-    // Limit large municipalities to a practical search area.
-    const south = Math.max(bbox[0], lat - 0.09);
-    const north = Math.min(bbox[1], lat + 0.09);
-    const west = Math.max(bbox[2], lon - 0.12);
-    const east = Math.min(bbox[3], lon + 0.12);
-    const bounds = [south,west,north,east].join(',');
-
-    const clauses = filters[category].map(f =>
-      `nwr${f}["name"](around:20000,${lat},${lon});`
+    const lat = Number(geo[0]?.lat);
+    const lon = Number(geo[0]?.lon);
+    const literalName = company.replace(/[.*+?^$${}()|[\]\\]/g, '\\$&');
+    const nameFilter = company ? '["name"~' + JSON.stringify(literalName) + ',i]' : '["name"]';
+    const clauses = (company && category === 'all' ? [''] : filters[category]).map(f =>
+      'nwr' + f + nameFilter + '(around:20000,' + lat + ',' + lon + ');'
     ).join('');
 
     const query =
@@ -335,10 +330,15 @@ async function searchBusinesses() {
     status.textContent = 'City found. Loading business directory…';
     let data;
     let providerError = '';
-    const cacheKey = 'far-osm-v4:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
+    const cacheKey = 'far-osm-v5:' + company.toLowerCase() + ':' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
     let cached;
     try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (_) {}
     if (cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
+    if (!city) {
+      if (category !== 'all') { status.textContent = 'Choose All Businesses for an Ontario-wide name search, or enter a city.'; return; }
+      const matches = await getJSON('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q:company+', Ontario, Canada',format:'jsonv2',limit:'30',addressdetails:'1',namedetails:'1',extratags:'1',countrycodes:'ca'}));
+      data={elements:matches.filter(p=>p.address?.state==='Ontario' && (p.name || p.namedetails?.name || '').toLowerCase().includes(company.toLowerCase()) && !['boundary','place','highway'].includes(p.category)).map(p=>({lat:p.lat,lon:p.lon,tags:{name:p.name || p.namedetails?.name,[p.category]:p.type,'addr:street':p.address?.road,'addr:housenumber':p.address?.house_number,'addr:city':p.address?.city || p.address?.town || p.address?.village,website:p.extratags?.website}}))};
+    }
     if (!data) {
       for (const endpoint of ['https://overpass.private.coffee/api/interpreter','https://ovp.dresel.systems/api-na/interpreter']) {
         try {
@@ -356,7 +356,7 @@ async function searchBusinesses() {
     const distance = b => { const a = Number(b.lat ?? b.center?.lat), o = Number(b.lon ?? b.center?.lon); const rad = Math.PI/180; const h = Math.sin((a-lat)*rad/2)**2 + Math.cos(lat*rad)*Math.cos(a*rad)*Math.sin((o-lon)*rad/2)**2; return 6371*2*Math.asin(Math.sqrt(Math.min(1,h))); }; 
     const seen = new Set();
     const businesses = (data.elements || [])
-      .filter(x => x.tags && x.tags.name && distance(x) <= 20)
+      .filter(x => x.tags && x.tags.name && (!city || distance(x) <= 20))
       .sort((a,b)=>distance(a)-distance(b))
       .filter(x => {
         const key = x.tags.name.toLowerCase() + ':' + (x.lat ?? x.center?.lat) + ':' + (x.lon ?? x.center?.lon);
@@ -368,13 +368,13 @@ async function searchBusinesses() {
 
     if (!businesses.length) {
       status.textContent =
-        'No listings found in this search. Try another category.';
+        'No listings found. Try a shorter company name, another city or category.';
       return;
     }
 
     status.textContent =
       'Showing ' + businesses.length +
-      ' available listings near ' + city +
+      ' available listings ' + (city ? 'near ' + city : 'in Ontario') +
       '. This is not a complete business directory.';
 
     for (const b of businesses) {
@@ -417,7 +417,7 @@ async function searchBusinesses() {
 
       card.innerHTML =
         '<h3>' + name + '</h3>' +
-        '<p>' + type + ' · ' + distance(b).toFixed(1) + ' km</p>' +
+        '<p>' + type + (city ? ' · ' + distance(b).toFixed(1) + ' km' : '') + '</p>' +
         (address ? '<p>' + escapeHTML(address) + '</p>' : '') +
         '<p><a target="_blank" rel="noopener noreferrer" href="' +
         mapURL + '">View on Google Maps</a></p>' +
@@ -437,6 +437,7 @@ async function searchBusinesses() {
 
 $('searchBtn').addEventListener('click',searchBusinesses);
 
+$('companyName').addEventListener('keydown',e => { if(e.key === 'Enter') searchBusinesses(); });
 $('city').addEventListener('keydown',e => {
   if(e.key === 'Enter') searchBusinesses();
 });
