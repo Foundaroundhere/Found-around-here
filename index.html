@@ -256,7 +256,7 @@ let savedLocation = null;
 const filters = {
   all: [
     '["shop"]','["amenity"~"restaurant|cafe|fast_food"]',
-    '["craft"]','["office"]'
+    '["craft"]','["office"]','["amenity"~"bank|pharmacy|clinic|dentist|doctors|fuel|car_wash|veterinary|pub|bar"]','["tourism"~"hotel|motel|guest_house"]','["leisure"~"fitness_centre|sports_centre"]'
   ],
   restaurants: ['["amenity"~"restaurant|cafe|fast_food"]'],
   shopping: ['["shop"]'],
@@ -329,20 +329,20 @@ async function searchBusinesses() {
     ).join('');
 
     const query =
-      '[out:json][timeout:25];(' + clauses +
-      ');out center 500;';
+      '[out:json][timeout:30];(' + clauses +
+      ');out center;';
 
     status.textContent = 'City found. Loading business directory…';
     let data;
     let providerError = '';
-    const cacheKey = 'far-osm-v2:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
+    const cacheKey = 'far-osm-v3:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
     let cached;
     try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (_) {}
     if (cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
     if (!data) {
       for (const endpoint of ['https://overpass.private.coffee/api/interpreter','https://ovp.dresel.systems/api-na/interpreter']) {
         try {
-          const response = await getJSON(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(35000)});
+          const response = await getJSON(endpoint,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({data:query}),signal:AbortSignal.timeout(45000)});
           if (!Array.isArray(response.elements) || response.remark) throw Error('Incomplete search');
           data=response;
           try { localStorage.setItem(cacheKey,JSON.stringify({time:Date.now(),data})); } catch (_) {}
