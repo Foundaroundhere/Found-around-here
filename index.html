@@ -231,10 +231,9 @@ footer a {color:white}
   <p class="subtitle">
     Found Around Here is building a community that
     connects Ontario residents with local businesses.
-    Business registration and promotional listings are
-    coming soon.
+    Register your established Ontario business below. Promotional listings will be available after verification.
   </p>
-  <div style="text-align:center">
+  <div class="search-box"><h3>Business owner portal</h3><p id="bizStatus" role="status" aria-live="polite">Sign in to register your business.</p><a id="bizLogin" class="btn" href="#account">Log in or create an account</a><form id="bizForm" hidden><div class="controls"><input name="business_name" placeholder="Registered business name" required maxlength="200"><select name="category" required><option value="">Choose category</option><option>Restaurants & Cafes</option><option>Shopping & Retail</option><option>Construction & Trades</option><option>Beauty & Wellness</option><option>Automotive</option><option>Home Services</option><option>Professional Services</option><option>Other</option></select><input name="contact_name" placeholder="Owner or representative name" required maxlength="150"><input name="contact_email" type="email" placeholder="Business email" required maxlength="254"><input name="phone" type="tel" placeholder="Business phone" required maxlength="40"><input name="street_address" placeholder="Business street address" required maxlength="250"><input name="city" placeholder="Ontario city" required maxlength="100"><input name="postal_code" placeholder="Postal code" required pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"><input name="website" type="url" placeholder="Website (optional)" maxlength="500"></div><p><label>Business description<br><textarea name="description" rows="4" maxlength="2000" style="width:100%;padding:12px;border:1px solid #bbb;border-radius:8px"></textarea></label></p><p><label><input type="checkbox" name="established_attestation" required style="min-width:0"> I represent an established business operating in Ontario and am authorized to submit its information.</label></p><p>Applications are private until reviewed. Registration does not guarantee approval or publication.</p><button type="submit">Submit business application</button></form><div id="bizSummary" hidden></div></div><div style="text-align:center">
     <a class="btn" href="mailto:hello@foundaroundhere.ca?subject=Business%20Listing%20Inquiry">
       Contact Us About a Listing
     </a>
@@ -460,6 +459,28 @@ $('reset').onclick=async()=>{if(!$('email').reportValidity())return;const {error
 $('recoveryForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$('newPassword').value});if(error){msg(error.message);return;}recovery=false;$('recoveryForm').hidden=true;$('newPassword').value='';const {data}=await db.auth.getSession();await loadProfile(data.session);msg('Password updated.');};
 $('profileForm').onsubmit=async e=>{e.preventDefault();const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){msg('Please log in again.');return;}const postal=$('postal').value.toUpperCase().replace(/\s/g,'');const profile={user_id:user.id,display_name:$('displayName').value.trim(),address_line1:$('street').value.trim(),city:$('profileCity').value.trim(),postal_code:postal.slice(0,3)+' '+postal.slice(3),search_radius_km:20};const {error}=await db.from('customer_profiles').upsert(profile);if(error){msg(error.message);return;}savedLocation=profile;$('city').value=profile.city;msg('Profile saved. Your next search uses your saved location.');};
 $('logout').onclick=async()=>{const {error}=await db.auth.signOut();msg(error?error.message:'Logged out.');};
+let bizGeneration=0;
+async function loadBusiness(session){
+ const generation=++bizGeneration;
+ $('bizLogin').hidden=!!session; $('bizForm').hidden=true; $('bizSummary').hidden=true; $('bizSummary').textContent=''; $('bizForm').reset();
+ if(!session){$('bizStatus').textContent='Sign in to register your business.';return;}
+ $('bizStatus').textContent='Loading business account…';
+ const {data,error}=await db.from('business_owner_profiles').select('business_name,category,city,verification_status').eq('owner_id',session.user.id).maybeSingle();
+ if(generation!==bizGeneration)return;
+ if(error){$('bizStatus').textContent='Unable to load business account. Please reload.';return;}
+ if(data){$('bizStatus').textContent='Application status: '+data.verification_status; $('bizSummary').hidden=false; $('bizSummary').textContent=data.business_name+' • '+data.category+' • '+data.city+', Ontario. Contact us to request changes to your application.';}
+ else {$('bizStatus').textContent='Register your established Ontario business.';$('bizForm').hidden=false;}
+}
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++bizGeneration;$('bizForm').hidden=true;return;}setTimeout(()=>loadBusiness(session),0);});
+$('bizForm').onsubmit=async e=>{
+ e.preventDefault();const form=e.currentTarget;const button=form.querySelector('button');button.disabled=true;
+ try{
+ const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user)throw Error('Please sign in again.');
+ const fields=Object.fromEntries(new FormData(form));fields.established_attestation=fields.established_attestation==='on';fields.owner_id=user.id;fields.postal_code=fields.postal_code.toUpperCase().replace(/\s/g,'');fields.postal_code=fields.postal_code.slice(0,3)+' '+fields.postal_code.slice(3);
+ const {error}=await db.from('business_owner_profiles').insert(fields);if(error)throw error;
+ await loadBusiness({user});$('bizStatus').textContent='Application submitted. Verification pending.';
+ }catch(error){$('bizStatus').textContent=error.message||'Unable to submit application.';}finally{button.disabled=false;}
+};
 } else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 </body>
