@@ -260,7 +260,7 @@ const filters = {
   ],
   restaurants: ['["amenity"~"restaurant|cafe|fast_food"]'],
   shopping: ['["shop"]'],
-  construction: ['["craft"~"builder|carpenter|electrician|plumber|painter|roofer"]'],
+  construction: ['["craft"~"^(builder|carpenter|electrician|plumber|painter|roofer|construction|concrete|concreter|paving|paver|landscaper|gardener|excavator|excavation|mason|stonemason|hvac|heating|handyman|tiler|floorer|plasterer|welder|fence_maker|insulation|general_contractor|metal_construction|glaziery)$"]','["office"~"^(construction_company|construction|contractor|architect|engineer|surveyor)$"]','["shop"~"^(trade|building_materials|flooring|tiles|doors|windows)$"]','["name"~"construction|contracting|contractor|landscaping|excavation|paving|concrete|roofing|plumbing|electrical|renovation|masonry|earthworks|heating and cooling",i]["office"]','["name"~"construction|contracting|contractor|landscaping|excavation|paving|concrete|roofing|plumbing|electrical|renovation|masonry|earthworks|heating and cooling",i]["craft"]'],
   beauty: ['["shop"~"hairdresser|beauty|massage|cosmetics"]'],
   automotive: ['["shop"~"car|car_repair|tyres|car_parts"]'],
   home: ['["craft"~"gardener|cleaning|plumber|electrician"]'],
@@ -335,7 +335,7 @@ async function searchBusinesses() {
     status.textContent = 'City found. Loading business directory…';
     let data;
     let providerError = '';
-    const cacheKey = 'far-osm-v3:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
+    const cacheKey = 'far-osm-v4:' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
     let cached;
     try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (_) {}
     if (cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
