@@ -103,6 +103,39 @@ footer {
   padding:35px 20px;
 }
 footer a {color:white}
+/* Refined responsive layout */
+body{line-height:1.55}
+header{padding:20px 5%;gap:22px}
+nav{gap:8px 14px;align-items:center}
+nav a{padding:8px 10px;border-radius:8px;font-size:14px}
+nav a:hover{background:#ffffff18}
+.hero{padding:64px 20px}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:28px auto 0;max-width:760px}
+button,.btn{font:inherit;font-size:15px;font-weight:600;line-height:1.3;min-height:46px;padding:12px 20px;border:1px solid transparent;border-radius:10px;text-align:center;transition:background .15s,box-shadow .15s;white-space:normal}
+button:focus-visible,.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button+button,button+.btn,.btn+button,.btn+.btn{margin-left:10px}
+.controls{gap:16px;align-items:center}
+.controls>button,.hero-actions>.btn{margin:0}
+.controls>input,.controls>select{min-width:0;flex:1 1 190px}
+input,select,textarea{font:inherit;border:1px solid #cbd2c5;border-radius:10px;padding:12px 14px;max-width:100%}
+input[type=checkbox]{min-width:0;accent-color:var(--green)}
+section{padding:42px 6%}
+h2{margin:0 0 16px;letter-spacing:-.5px}
+.search-box{padding:28px;border:1px solid #e1e5d9;box-shadow:0 4px 16px #173e3009}
+.grid{gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{padding:22px;border:1px solid #e1e5d9;box-shadow:0 3px 12px #173e3008}
+.card button,.card .btn{margin:8px 10px 4px 0}
+.card a:not(.btn){display:inline-block;margin:8px 12px 8px 0}
+#accountChoices .card{display:flex;flex-direction:column;align-items:flex-start}
+#accountChoices .card button{margin-top:auto}
+#reset,#logout,#cancelListing,#marketSaved,#marketGrid,#marketSwipe,#swipePrev,#swipeNext,#listingHelp{background:white;color:var(--green);border:1px solid #aebca9}
+#reset:hover,#logout:hover,#cancelListing:hover,#marketSaved:hover,#marketGrid:hover,#marketSwipe:hover,#swipePrev:hover,#swipeNext:hover,#listingHelp:hover{background:#e9efdc}
+#termsConsent{margin:18px 0}
+#swipeControls{gap:12px;flex-wrap:wrap}
+#swipeControls button{margin:0}
+[hidden]{display:none!important}
+@media(max-width:600px){header{padding:16px;gap:12px}nav{gap:4px 6px}nav a{font-size:13px;padding:7px 8px}.hero{padding:42px 18px}.hero-actions{flex-direction:column;gap:12px;max-width:340px}section{padding:32px 16px}h2{font-size:25px}.search-box{padding:18px;margin:18px auto}.controls{gap:12px}.controls>input,.controls>select,.controls>button{flex:1 1 100%;width:100%}.card{padding:18px}.grid{gap:14px}form button,.search-box>button{margin:6px 8px 6px 0}button+button,button+.btn,.btn+button,.btn+.btn{margin-left:0}#accountChoices .card button{width:100%;margin-right:0}}
 </style>
 </head>
 <body>
@@ -122,8 +155,7 @@ footer a {color:white}
   <h1>Discover What's Around Here</h1>
   <p>Find local businesses, trusted services and hidden gems across Ontario.</p>
   <p>Support Local • Buy Local • Grow Together</p>
-  <a class="btn" href="#directory">Find Services</a> <a class="btn" href="#marketplace">Browse Marketplace</a>
-  <a class="btn" href="#business">List Your Business</a>
+  <div class="hero-actions"><a class="btn" href="#directory">Find Services</a><a class="btn" href="#marketplace">Browse Marketplace</a><a class="btn" href="#business">List Your Business</a></div>
 </section>
 
 <section id="account"><h2>My Account</h2><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Find local services, deals and message verified businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account</h3><p>Free registration and verification. CAD 15.99/month to advertise and receive messages.</p><button type="button" id="businessChoice">Create business account</button></div></div><p id="authMode">Already registered? Log in below.</p><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><div id="termsConsent" hidden><label><input type="checkbox" id="acceptTerms" style="min-width:0"> I have read and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use and Community Standards</a>, including reporting and potential legal action for unlawful content.</label></div><p><button type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><form id="profileForm" hidden><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
