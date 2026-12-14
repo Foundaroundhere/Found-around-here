@@ -113,7 +113,7 @@ footer a {color:white}
     <a href="#home">Home</a>
     <a href="#directory">Find Services</a>
     <a href="#categories">Categories</a>
-    <a href="#business">List Your Business</a><a href="#marketplace">Marketplace</a><a href="#account">My Account</a><a id="adminNav" href="#verification" hidden>Admin</a>
+    <a href="#business">List Your Business</a><a href="#marketplace">Marketplace</a><a href="#deals">Local Deals</a><a href="#account">My Account</a><a id="adminNav" href="#verification" hidden>Admin</a>
   </nav>
 </header>
 
@@ -239,7 +239,7 @@ footer a {color:white}
     </a>
   </div>
 </section>
-<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Local Marketplace</h2><div class="search-box"><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><p id="marketStatus" role="status"></p><div id="marketResults" class="grid"></div></div><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><p>Two free listing slots. Paid listings are not available yet. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm"><div class="controls"><input name="title" placeholder="Listing title" required minlength="3" maxlength="150"><select name="kind"><option value="service">Service</option><option value="product">Product</option></select><input name="price_cad" type="number" min="0" max="9999999999" step=".01" placeholder="Price CAD (blank = request quote)"></div><p><textarea name="description" required minlength="5" maxlength="3000" rows="4" style="width:100%" placeholder="Description"></textarea></p><button>Publish listing</button><button type="button" id="cancelListing" hidden>Cancel edit</button></form><div id="sellerResults"></div></div></section></main>
+<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Local Marketplace</h2><div class="search-box"><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><p id="marketStatus" role="status"></p><div id="marketResults" class="grid"></div></div><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><p>Two free listing slots. Paid listings are not available yet. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm"><div class="controls"><input name="title" placeholder="Listing title" required minlength="3" maxlength="150"><select name="kind"><option value="service">Service</option><option value="product">Product</option></select><input name="price_cad" type="number" min="0" max="9999999999" step=".01" placeholder="Price CAD (blank = request quote)"></div><p><textarea name="description" required minlength="5" maxlength="3000" rows="4" style="width:100%" placeholder="Description"></textarea></p><fieldset style="border:1px solid #bbb;border-radius:8px;margin:12px 0;padding:12px"><legend>Optional exclusive offer</legend><p>Enter all four fields to offer a discount, or leave them all blank. Dates use your device's local time. Use a genuine regular price above.</p><div class="controls"><label>Sale price (CAD)<input name="deal_price" type="number" min="0" max="9999999999" step=".01"></label><label>Starts<input name="deal_start" type="datetime-local"></label><label>Expires<input name="deal_end" type="datetime-local"></label><label>Promo code<input name="deal_code" maxlength="30" pattern="[A-Za-z0-9-]{3,30}" placeholder="LOCAL20"></label></div></fieldset><button>Publish listing</button><button type="button" id="cancelListing" hidden>Cancel edit</button></form><div id="sellerResults"></div></div></section><section id="deals"><h2>Exclusive Local Deals</h2><p class="subtitle">Discover special offers from approved local businesses. Redeem directly with the seller.</p><div class="search-box"><div class="controls"><input id="dealCity" placeholder="Ontario city (optional)"><button id="dealSearch">Find deals</button></div><p id="dealStatus" role="status"></p><div id="dealResults" class="grid"></div></div></section></main>
 
 <footer>
   <h3>FOUND Around Here</h3>
@@ -537,18 +537,35 @@ async function loadSeller(session){
  $('sellerPanel').hidden=false;if(err){$('sellerStatus').textContent=err.message;return;}
  seller=b;sellerRows=rows;$('sellerStatus').textContent=rows.length+' of 2 free slots used. Edit or hide an existing listing to manage your slots.';
  for(const row of rows){const card=listingCard(row);const p=document.createElement('p');p.textContent=row.active?'Published':'Hidden';card.append(p);
- const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editing=row.id;for(const key of ['title','kind','description','price_cad'])$('listingForm').elements[key].value=row[key]??'';$('listingForm').querySelector('button').textContent='Save changes';$('cancelListing').hidden=false;};card.append(edit);
- const toggle=document.createElement('button');toggle.textContent=row.active?'Hide':'Publish again';toggle.onclick=async()=>{const {error}=await db.from('marketplace_listings').update({active:!row.active}).eq('id',row.id).eq('owner_id',seller.owner_id);if(error){$('sellerStatus').textContent=error.message;return;}await loadSeller(session);await browseMarket();};card.append(toggle);$('sellerResults').append(card);}
+ const edit=document.createElement('button');edit.textContent='Edit';edit.onclick=()=>{editing=row.id;for(const key of ['title','kind','description','price_cad','deal_price','deal_code'])$('listingForm').elements[key].value=row[key]??'';for(const key of ['deal_start','deal_end']){const d=row[key]?new Date(row[key]):null;$('listingForm').elements[key].value=d?new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16):'';}$('listingForm').querySelector('button').textContent='Save changes';$('cancelListing').hidden=false;};card.append(edit);
+ const toggle=document.createElement('button');toggle.textContent=row.active?'Hide':'Publish again';toggle.onclick=async()=>{const {error}=await db.from('marketplace_listings').update({active:!row.active}).eq('id',row.id).eq('owner_id',seller.owner_id);if(error){$('sellerStatus').textContent=error.message;return;}await loadSeller(session);await browseMarket();await browseDeals();};card.append(toggle);$('sellerResults').append(card);}
 }
 $('cancelListing').onclick=resetListing;
 $('listingForm').onsubmit=async e=>{e.preventDefault();if(!seller)return;const form=e.currentTarget;const button=form.querySelector('button');button.disabled=true;
  try{const fields=Object.fromEntries(new FormData(form));fields.price_cad=fields.price_cad===''?null:Number(fields.price_cad);
+ const dealFields=['deal_price','deal_start','deal_end','deal_code'];const any=dealFields.some(k=>fields[k]!=='');
+ if(any){if(dealFields.some(k=>!fields[k]))throw Error('Complete all four offer fields.');fields.deal_price=Number(fields.deal_price);if(fields.price_cad===null||fields.deal_price>=fields.price_cad)throw Error('Sale price must be below the regular price.');fields.deal_start=new Date(fields.deal_start).toISOString();fields.deal_end=new Date(fields.deal_end).toISOString();if(fields.deal_end<=fields.deal_start)throw Error('Expiry must be after start.');fields.deal_code=fields.deal_code.toUpperCase();}else{for(const k of dealFields)fields[k]=null;}
  let result;if(editing){result=await db.from('marketplace_listings').update(fields).eq('id',editing).eq('owner_id',seller.owner_id);}else{const slot=[1,2].find(n=>!sellerRows.some(r=>r.free_slot===n));if(!slot)throw Error('Both free slots are used. Edit an existing listing.');result=await db.from('marketplace_listings').insert({...fields,owner_id:seller.owner_id,free_slot:slot,business_name:seller.business_name,city:seller.city,contact_email:seller.contact_email});}
- if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();
+ if(result.error)throw result.error;const {data}=await db.auth.getSession();await loadSeller(data.session);await browseMarket();await browseDeals();
  }catch(error){$('sellerStatus').textContent=error.message;}finally{button.disabled=false;}};
 $('marketSearch').onclick=browseMarket;
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++sellerGeneration;seller=null;$('sellerPanel').hidden=true;return;}setTimeout(()=>loadSeller(session),0);});
 browseMarket();
+let dealGeneration=0;
+async function browseDeals(){
+ const generation=++dealGeneration;$('dealResults').replaceChildren();$('dealStatus').textContent='Loading offers…';
+ let q=db.from('active_local_deals').select('*').order('deal_end').limit(100);
+ const city=$('dealCity').value.trim();if(city)q=q.ilike('city',city.replace(/[%_]/g,''));
+ const {data,error}=await q;if(generation!==dealGeneration)return;if(error){$('dealStatus').textContent=error.message;return;}
+ $('dealStatus').textContent=data.length?data.length+' active offers':'No active offers yet.';
+ for(const row of data){const card=listingCard(row);const savings=Math.floor(100*(Number(row.price_cad)-Number(row.deal_price))/Number(row.price_cad));const p=document.createElement('p');p.style.fontWeight='bold';p.textContent='Offer: '+Number(row.deal_price).toLocaleString('en-CA',{style:'currency',currency:'CAD'})+' • Save '+savings+'%';card.append(p);
+ const expiry=document.createElement('p');expiry.textContent='Expires '+new Date(row.deal_end).toLocaleString('en-CA',{timeZone:'America/Toronto'})+' ET';card.append(expiry);
+ const code=document.createElement('p');code.textContent='Promo code: '+row.deal_code;card.append(code);
+ const a=document.createElement('a');a.textContent='Contact business to redeem';a.href='mailto:'+encodeURIComponent(row.contact_email);card.append(a);$('dealResults').append(card);}
+}
+$('dealSearch').onclick=browseDeals;
+browseDeals();
+setInterval(()=>{if(!document.hidden)browseDeals();},60000);
 } else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 </body>
