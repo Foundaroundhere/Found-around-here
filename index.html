@@ -144,14 +144,51 @@ body[data-view="businesses"] #business{display:none}body[data-view="account"] #d
 body[data-view="businesses"] #categories{padding-top:30px}body[data-view="marketplace"] #marketplace{padding-top:28px}body[data-view="account"] #account{padding-top:28px}
 #categories .category{cursor:pointer}#categories .category:focus-visible{outline:3px solid var(--olive)}
 @media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}header nav a[data-tab]{font-size:12px;padding:9px 4px}header .brand{font-size:19px}}
+
+/* Accessible slide-out navigation */
+.site-header{display:flex;flex-wrap:nowrap;justify-content:space-between;gap:12px;align-items:center;padding:12px 5%}
+.site-header .brand{flex:1;font-size:clamp(16px,3.5vw,23px)}
+.menu-icon-button{font-size:27px;min-width:52px;min-height:52px;padding:6px 12px;background:transparent;border:1px solid #ffffff75}
+.account-shortcut{color:white;text-decoration:none;font-weight:700;border:1px solid #ffffff75;border-radius:10px;padding:13px}
+.menu-backdrop{position:fixed;inset:0;background:#0008;z-index:29}
+.site-drawer{position:fixed;top:0;left:0;bottom:0;width:min(86vw,360px);background:var(--cream);color:var(--green);z-index:30;overflow-y:auto;padding:18px;box-shadow:8px 0 30px #0003;transform:translateX(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.site-drawer.is-open{transform:translateX(0);visibility:visible}
+.drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.drawer-heading button{min-width:48px;background:transparent;color:var(--green);border:1px solid #aebca9}
+.site-drawer nav{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+.site-drawer nav a{display:block!important;background:white;color:var(--green)!important;border:1px solid #d9dfd1;border-radius:12px;padding:15px!important;font-size:17px!important;text-align:left!important;white-space:normal}
+.site-drawer nav a[aria-current="page"]{background:#e3ead7}
+.site-drawer details{margin:18px 0;background:white;border-radius:12px;padding:14px}
+.site-drawer summary{cursor:pointer;font-weight:700;font-size:17px}
+.site-drawer details button{display:block;width:100%;margin:10px 0 0}
+.drawer-location{display:grid;gap:9px;margin:16px 0}
+.drawer-location input{width:100%}
+#drawerSell{width:100%;margin:8px 0}
+body.drawer-open{overflow:hidden}
+@media(max-width:600px){.site-header{padding:10px 12px}.site-header .brand{font-size:17px}.account-shortcut{padding:12px 8px;font-size:13px}}
 </style>
 </head>
 <body>
 
-<header>
-  <a class="brand" href="#home" style="color:inherit;text-decoration:none">📍 FOUND Around Here</a>
-  <nav aria-label="Main navigation"><a href="#marketplace" data-tab="marketplace">Marketplace</a><a href="#businesses" data-tab="businesses">Find Businesses</a><a href="#account" data-tab="account">My Account</a></nav>
+<header class="site-header">
+  <button type="button" id="menuOpen" class="menu-icon-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteDrawer">☰</button>
+  <a class="brand" href="#marketplace" style="color:inherit;text-decoration:none">📍 FOUND Around Here</a>
+  <a href="#account" class="account-shortcut" aria-label="My Account">Account</a>
 </header>
+<div id="menuBackdrop" class="menu-backdrop" hidden></div>
+<aside id="siteDrawer" class="site-drawer" aria-label="Site navigation" aria-hidden="true" inert>
+  <div class="drawer-heading"><strong>Explore Found Around Here</strong><button type="button" id="menuClose" aria-label="Close navigation menu">✕</button></div>
+  <nav aria-label="Main navigation">
+    <a href="#marketplace" data-tab="marketplace">🛍️ Marketplace</a>
+    <a href="#businesses" data-tab="businesses">🏪 Find Businesses</a>
+    <a href="#account" data-tab="account">👤 My Account</a>
+    <a href="#myPosts">📦 My Listings</a>
+    <a href="#messages">💬 Messages</a>
+  </nav>
+  <details><summary>Browse Categories</summary><button type="button" id="drawerMarketCategories">Marketplace categories</button><button type="button" id="drawerBusinessCategories">Business categories</button></details>
+  <div class="drawer-location"><label for="drawerCity">Choose a city</label><input id="drawerCity" list="cities" placeholder="Ontario city"><button type="button" id="drawerSetCity">Search this city</button></div>
+  <button type="button" id="drawerSell">+ Sell an Item</button>
+</aside>
 
 <main>
 <section class="hero" id="home">
@@ -684,7 +721,7 @@ $('msgForm').onsubmit=async e=>{e.preventDefault();const t=msgTargets.find(x=>x.
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++msgGen;msgUser=null;$('msgPanel').hidden=true;return;}setTimeout(()=>loadMessages(session),0);});
 } else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
-<script>document.getElementById('addressNav').addEventListener('click',function(e){if(document.getElementById('profileForm').hidden){e.preventDefault();document.getElementById('account').scrollIntoView({behavior:'smooth'});document.getElementById('accountStatus').textContent='Sign in to change your address and search location.';}else{document.getElementById('street').focus({preventScroll:true});}});</script><script>
+<script>document.getElementById('addressNav')?.addEventListener('click',function(e){if(document.getElementById('profileForm').hidden){e.preventDefault();document.getElementById('account').scrollIntoView({behavior:'smooth'});document.getElementById('accountStatus').textContent='Sign in to change your address and search location.';}else{document.getElementById('street').focus({preventScroll:true});}});</script><script>
 // The marketplace is the homepage; the business directory and account are separate tabs.
 (function(){
  const views={marketplace:'marketplace',businesses:'businesses',account:'account'};
@@ -699,6 +736,20 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++ms
  window.addEventListener('hashchange',navigate);
  document.querySelectorAll('.category').forEach(card=>{card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Search '+card.querySelector('h3').textContent);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});});
  navigate();
+})();
+</script>
+<script>
+(function(){
+ const drawer=document.getElementById('siteDrawer'),backdrop=document.getElementById('menuBackdrop'),openBtn=document.getElementById('menuOpen'),closeBtn=document.getElementById('menuClose');
+ let priorFocus=null;
+ function setOpen(isOpen){if(isOpen)priorFocus=document.activeElement;drawer.classList.toggle('is-open',isOpen);drawer.inert=!isOpen;drawer.setAttribute('aria-hidden',String(!isOpen));openBtn.setAttribute('aria-expanded',String(isOpen));backdrop.hidden=!isOpen;document.body.classList.toggle('drawer-open',isOpen);if(isOpen)closeBtn.focus();else if(priorFocus&&document.contains(priorFocus))priorFocus.focus();}
+ openBtn.addEventListener('click',()=>setOpen(true));closeBtn.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));
+ drawer.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('is-open'))setOpen(false);if(e.key==='Tab'&&drawer.classList.contains('is-open')){const focusable=[...drawer.querySelectorAll('a,button,input,summary')].filter(x=>x.getClientRects().length);const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+ document.getElementById('drawerMarketCategories').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>document.getElementById('marketCategory')?.focus(),80)};
+ document.getElementById('drawerBusinessCategories').onclick=()=>{setOpen(false);location.hash='categories'};
+ document.getElementById('drawerSetCity').onclick=()=>{const city=document.getElementById('drawerCity').value.trim();if(!city)return;const input=document.getElementById('city');if(input)input.value=city;setOpen(false);location.hash='directory';setTimeout(()=>document.getElementById('searchBtn')?.click(),80)};
+ document.getElementById('drawerSell').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>document.getElementById('marketSell')?.click(),80)};
 })();
 </script>
 </body>
