@@ -139,7 +139,7 @@ h2{margin:0 0 16px;letter-spacing:-.5px}
 header nav{gap:10px;justify-content:flex-end}header nav a{border:1px solid #ffffff30;padding:10px 13px;white-space:nowrap}#address,#myPosts{scroll-margin-top:20px}#myPosts{max-width:950px;margin:28px auto}#myPostsHint{color:var(--green)}@media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}header nav a{text-align:center;white-space:normal;padding:10px 6px}}
 /* Simple three-tab layout */
 header{position:sticky;top:0;z-index:10}header nav a[data-tab]{font-weight:700}header nav a[aria-current="page"]{background:var(--cream);color:var(--green)}
-body[data-view="marketplace"] main>section:not(#marketplace),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="account"] main>section:not(#account):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
+body[data-view="marketplace"] main>section:not(#marketplace),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
 body[data-view="businesses"] #business{display:none}body[data-view="account"] #deals{display:none}body[data-view="account"] #verification[hidden]{display:none!important}
 body[data-view="businesses"] #categories{padding-top:30px}body[data-view="marketplace"] #marketplace{padding-top:28px}body[data-view="account"] #account{padding-top:28px}
 #categories .category{cursor:pointer}#categories .category:focus-visible{outline:3px solid var(--olive)}
@@ -180,7 +180,8 @@ body.drawer-open{overflow:hidden}
   <div class="drawer-heading"><strong>Explore Found Around Here</strong><button type="button" id="menuClose" aria-label="Close navigation menu">✕</button></div>
   <nav aria-label="Main navigation">
     <a href="#marketplace" data-tab="marketplace">🛍️ Marketplace</a>
-    <a href="#businesses" data-tab="businesses">🏪 Find Businesses</a>
+    <a href="#businesses" data-tab="businesses">🏪 Business Marketplace</a>
+    <a href="#jobs" data-tab="jobs">💼 Local Jobs</a>
     <a href="#account" data-tab="account">👤 My Account</a>
     <a href="#myPosts">📦 My Listings</a>
     <a href="#messages">💬 Messages</a>
@@ -198,8 +199,9 @@ body.drawer-open{overflow:hidden}
   <div class="hero-actions"><a class="btn" href="#directory">Find Services</a><a class="btn" href="#marketplace">Browse Marketplace</a><a class="btn" href="#business">List Your Business</a></div>
 </section>
 
+<section id="jobs"><h2>Local Jobs</h2><p class="subtitle">Discover employment opportunities with Ontario businesses.</p><div class="search-box"><h3>Jobs are coming soon</h3><p>Approved business accounts will be able to post job openings for free. Job seekers will be able to browse without an account and sign in to apply privately with a resume.</p><p>Applications and resume uploads are not yet active. We will not collect resumes until private application storage and access controls are ready.</p><a class="btn" href="#account">My Account</a></div></section>
 <section id="account"><h2>My Account</h2><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Find local services, deals and message verified businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account</h3><p>Free registration and verification. CAD 15.99/month to advertise and receive messages.</p><button type="button" id="businessChoice">Create business account</button></div></div><p id="authMode">Already registered? Log in below.</p><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><div id="termsConsent" hidden><label><input type="checkbox" id="acceptTerms" style="min-width:0"> I have read and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use and Community Standards</a>, including reporting and potential legal action for unlawful content.</label></div><p><button type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><div id="address"><form id="profileForm" hidden><h3>My address &amp; search location</h3><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form></div><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
-  <h2>Search Nearby Businesses</h2>
+  <h2>Find Local Businesses &amp; Services</h2>
   <p class="subtitle">
     Search by company name, Ontario city or business category.
   </p>
@@ -266,7 +268,7 @@ body.drawer-open{overflow:hidden}
 </section>
 
 <section id="categories">
-  <h2>Find Businesses by Category</h2>
+  <h2>Browse Business Services by Category</h2>
   <div class="grid">
     <div class="card category" data-cat="restaurants">
       <div class="emoji">🍽️</div>
@@ -724,13 +726,13 @@ db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){++ms
 <script>document.getElementById('addressNav')?.addEventListener('click',function(e){if(document.getElementById('profileForm').hidden){e.preventDefault();document.getElementById('account').scrollIntoView({behavior:'smooth'});document.getElementById('accountStatus').textContent='Sign in to change your address and search location.';}else{document.getElementById('street').focus({preventScroll:true});}});</script><script>
 // The marketplace is the homepage; the business directory and account are separate tabs.
 (function(){
- const views={marketplace:'marketplace',businesses:'businesses',account:'account'};
+ const views={marketplace:'marketplace',businesses:'businesses',jobs:'jobs',account:'account'};
  const businessIds=new Set(['categories','directory','business']);
  const accountIds=new Set(['account','messages','myPosts','deals','address','verification','terms']);
  const businessSection=document.getElementById('categories');
  const directory=document.getElementById('directory');
  if(businessSection&&directory&&directory.parentElement===businessSection.parentElement){directory.parentElement.insertBefore(businessSection,directory);}
- function viewForHash(){const id=decodeURIComponent(location.hash.slice(1));return businessIds.has(id)?'businesses':accountIds.has(id)?'account':'marketplace';}
+ function viewForHash(){const id=decodeURIComponent(location.hash.slice(1));return id==='jobs'?'jobs':businessIds.has(id)?'businesses':accountIds.has(id)?'account':'marketplace';}
  function showView(view){document.body.dataset.view=views[view]||'marketplace';document.querySelectorAll('nav a[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
  function navigate(){showView(viewForHash());const id=decodeURIComponent(location.hash.slice(1));if(id&&document.getElementById(id)&&id!=='marketplace'&&id!=='categories'&&id!=='account')requestAnimationFrame(()=>document.getElementById(id).scrollIntoView({block:'start'}));else window.scrollTo(0,0);}
  window.addEventListener('hashchange',navigate);
