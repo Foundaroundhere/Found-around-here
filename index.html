@@ -143,8 +143,8 @@ h2{margin:0 0 16px;letter-spacing:-.5px}
 header nav{gap:10px;justify-content:flex-end}header nav a{border:1px solid #ffffff30;padding:10px 13px;white-space:nowrap}#address,#myPosts{scroll-margin-top:20px}#myPosts{max-width:950px;margin:28px auto}#myPostsHint{color:var(--green)}@media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}header nav a{text-align:center;white-space:normal;padding:10px 6px}}
 /* Simple three-tab layout */
 header{position:sticky;top:0;z-index:10}header nav a[data-tab]{font-weight:700}header nav a[aria-current="page"]{background:var(--cream);color:var(--green)}
-body[data-view="marketplace"] main>section:not(#marketplace),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="parks"] main>section:not(#parks),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#business):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
-body[data-view="businesses"] #business{display:none}body[data-view="account"] #deals{display:none}body[data-view="account"] #verification[hidden]{display:none!important}
+body[data-view="marketplace"] main>section:not(#home):not(#marketplace):not(#deals),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="parks"] main>section:not(#parks),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#business):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
+body[data-view="businesses"] #business{display:none}body[data-view="account"] #deals{display:block}body[data-view="account"] #verification[hidden]{display:none!important}
 body[data-view="businesses"] #categories{padding-top:30px}body[data-view="marketplace"] #marketplace{padding-top:28px}body[data-view="account"] #account{padding-top:28px}
 #categories .category{cursor:pointer}#categories .category:focus-visible{outline:3px solid var(--olive)}
 @media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}header nav a[data-tab]{font-size:12px;padding:9px 4px}header .brand{font-size:19px}}
@@ -210,6 +210,30 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 #parkStatus,#status{font-weight:600}
 #moreParks,#moreBusinesses{display:block;margin:20px auto}#moreParks[hidden],#moreBusinesses[hidden]{display:none!important}
 #parkGrid .parkType{font-size:14px;font-weight:700;color:#286248}
+/* Discovery homepage */
+.discovery{padding:38px 6%;text-align:left;background:linear-gradient(145deg,#e5edda,#faf7ed)}
+.discovery-inner{max-width:1120px;margin:auto}
+.discovery .eyebrow{font-size:12px;font-weight:800;letter-spacing:2px;margin:0 0 12px;color:#415f50}
+.discovery h1{max-width:760px;font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-1.5px}
+.discovery .discovery-lead{font-size:clamp(15px,2vw,19px);max-width:680px;margin:15px 0 24px}
+.discovery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.discover-tile{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border:1px solid #ced8c6;border-radius:18px;background:white;color:#173e30;text-decoration:none;min-width:0}
+.discover-tile:hover{border-color:#71854a;box-shadow:0 4px 15px #173e3014}
+.discover-tile strong{font-size:21px;line-height:1.25}.discover-tile span:not(.tile-icon){font-size:15px;line-height:1.4}
+.discover-tile .tile-icon{font-size:28px}.discover-tile .tile-action{margin-top:auto;font-weight:700;padding-top:8px}
+.discover-primary{background:#173e30;color:white;border-color:#173e30}.discover-primary:hover{background:#234d3d}
+.discovery .discover-heading{text-align:left;font-size:21px;margin:26px 0 5px}.discovery .discover-note{font-size:14px;margin:0 0 12px}
+.discover-chips,.discover-more{display:flex;flex-wrap:wrap;gap:8px}
+.discover-chip{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #cbd5c1;border-radius:24px;background:#fff;color:#173e30;font-size:14px;text-decoration:none}
+.discover-all{font-weight:bold;border-color:#173e30}
+.discover-more{margin-top:22px;gap:12px 20px}.discover-more a{font-size:14px;font-weight:700;color:#173e30}
+#marketplace,#deals{scroll-margin-top:86px}
+#results .card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;border-radius:16px}
+#results .card h3{font-size:21px;line-height:1.25;margin:0}
+#results .card p{margin:3px 0;font-size:15px}
+#results .card p:nth-child(2){font-weight:700;color:#48634d;background:#eef3e7;padding:5px 10px;border-radius:8px}
+#results .card a{margin:0!important;text-decoration:none;border-bottom:1px solid #71854a}
+@media(max-width:680px){.discovery{padding:28px 16px}.discovery-grid{grid-template-columns:1fr;gap:10px}.discover-tile{padding:15px;display:grid;grid-template-columns:36px 1fr;gap:5px 9px}.discover-tile .tile-icon{grid-row:span 3}.discover-tile strong{font-size:19px}.discover-tile span:not(.tile-icon){grid-column:2;font-size:14px}.discover-tile .tile-action{padding-top:4px}.discover-more{gap:12px}}
 </style>
 </head>
 <body class="guest">
@@ -223,7 +247,8 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <aside id="siteDrawer" class="site-drawer" aria-label="Site navigation" aria-hidden="true" inert>
   <div class="drawer-heading"><strong>Explore Found Around Here</strong><button type="button" id="menuClose" aria-label="Close navigation menu">✕</button></div>
   <nav aria-label="Main navigation">
-    <a href="#marketplace" data-tab="marketplace">🛍️ Marketplace</a>
+    <a href="#marketplace" data-tab="marketplace">🏠 Discover &amp; Marketplace</a>
+    <a href="#deals">🏷️ Local Deals</a>
     <a href="#directory" data-tab="businesses">🏪 Find businesses</a>
     <a href="#parks" data-tab="parks">🌲 Parks &amp; Hiking</a>
     <a href="#jobs" data-tab="jobs">💼 Local Jobs</a>
@@ -237,11 +262,29 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 </aside>
 
 <main>
-<section class="hero" id="home">
-  <h1>Discover What's Around Here</h1>
-  <p>Find local businesses, trusted services and hidden gems across Ontario.</p>
-  <p>Support Local • Buy Local • Grow Together</p>
-  <div class="hero-actions"><a class="btn" href="#directory">Find Services</a><a class="btn" href="#marketplace">Browse Marketplace</a><a class="btn" href="#business">List Your Business</a></div>
+<section class="hero discovery" id="home" aria-labelledby="discoverTitle">
+  <div class="discovery-inner">
+    <p class="eyebrow">ONTARIO · SUPPORT LOCAL</p>
+    <h1 id="discoverTitle">Find something great around here.</h1>
+    <p class="discovery-lead">Discover nearby businesses, local offers and marketplace finds in your community.</p>
+    <div class="discovery-grid">
+      <a class="discover-tile discover-primary" href="#directory"><span class="tile-icon" aria-hidden="true">📍</span><strong>Nearby businesses</strong><span>Find shops, trades and services by city, name or category.</span><span class="tile-action">Find businesses →</span></a>
+      <a class="discover-tile" href="#deals"><span class="tile-icon" aria-hidden="true">🏷️</span><strong>Local deals</strong><span>Explore active offers from approved businesses.</span><span class="tile-action">Explore offers →</span></a>
+      <a class="discover-tile" href="#marketplace"><span class="tile-icon" aria-hidden="true">🛍️</span><strong>Marketplace</strong><span>Buy and sell products and discover local services.</span><span class="tile-action">Browse listings →</span></a>
+    </div>
+    <h2 class="discover-heading">Browse by category</h2>
+    <p class="discover-note">Open business categories to filter results around your city.</p>
+    <div class="discover-chips" aria-label="Business categories">
+      <span class="discover-chip">🍽️ Food &amp; cafés</span>
+      <span class="discover-chip">🔨 Trades</span>
+      <span class="discover-chip">🏡 Home services</span>
+      <span class="discover-chip">🛍️ Shops</span>
+      <span class="discover-chip">💇 Beauty</span>
+      <span class="discover-chip">🚗 Automotive</span>
+      <a class="discover-chip discover-all" href="#categories">All categories →</a>
+    </div>
+    <div class="discover-more"><a href="#parks">🌲 Parks &amp; hiking</a><a href="#jobs">💼 Local jobs</a><a href="#business">Own a business? Register free →</a></div>
+  </div>
 </section>
 
 <section id="parks">
