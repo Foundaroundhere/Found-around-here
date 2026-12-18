@@ -1,0 +1,54 @@
+<!doctype html><html lang="en-CA"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Local marketplace · Found Around Here</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f7ec;color:#173e31;font:16px/1.45 system-ui}main{max-width:1060px;margin:auto;padding:clamp(14px,3vw,38px)}h1,h2,p{margin:0 0 14px}h1{font: bold clamp(28px,5vw,48px)/1.07 Georgia;letter-spacing:-1px}a{color:#155541}header,footer,form,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}header{margin-bottom:20px}footer{margin-top:16px;font-size:14px}b,small{font-size:12px;letter-spacing:1.2px;text-transform:uppercase}b:before{content:'◆';margin-right:8px;color:#829545}button,input,select,textarea{font:inherit;padding:11px 15px;border-radius:10px;border:1px solid #bac9b9;background:white;color:inherit;max-width:100%;min-width:0}input{flex:1 1 160px}button{background:#164b38;color:white;cursor:pointer;border-color:transparent}button:hover{background:#28694e}button:disabled{opacity:.5}textarea,pre{width:100%;font:14px/1.6 monospace;white-space:pre-wrap;overflow-wrap:anywhere}iframe{border:1px solid #cad3bd;width:100%;border-radius:18px;margin:14px 0}section{background:white;border:1px solid #d8dece;border-radius:18px;padding:clamp(14px,3vw,28px);margin-top:20px}#grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}article{display:flex;flex-direction:column;border-radius:14px;background:white;border:1px solid #d8dece;overflow:hidden;overflow-wrap:anywhere}article div{padding:13px;flex:1}article a,article strong{display:block;text-decoration:none;font-weight:700;font-size:18px;line-height:1.25;margin:5px 0}article a:hover{text-decoration:underline}article span{font-size:14px;color:#486257}article em{font:600 16px system-ui;padding:0 13px 14px}img,figure{margin:0;width:100%;height:140px;object-fit:cover}figure{display:grid;place-items:center;font:italic bold 48px Georgia;color:#234f39;background:#dfe8cf}article:nth-child(3n+2) figure{background:#f4dfbc}article:nth-child(3n) figure{background:#ccdfdc}#notice{background:#ffedbc;padding:9px 12px;border-radius:8px;margin-bottom:15px}#status{margin:12px 0}body.compact main{padding:12px}body.compact h1{font-size:25px}body.compact figure,body.compact img{height:86px}body.compact article div{padding:9px}body.compact article a,body.compact article strong{font-size:16px}body.compact #grid{gap:8px}
+@media(max-width:650px){#grid{grid-template-columns:repeat(2,minmax(0,1fr))}form>*{flex:1 1 125px}article div{padding:9px}article a,article strong{font-size:16px}}@media(max-width:300px){#grid{grid-template-columns:1fr}}
+</style>
+<main><header><b>Found Around Here</b><a href="https://foundaroundhere.ca/#marketplace" target="_blank" rel="noopener">Visit marketplace ↗</a></header>
+<div id="kit" hidden><h1>Bring local listings to your audience</h1><p>Choose a format and an Ontario city. Leave the city blank for the whole province.</p>
+<section><form id="config"><select id="format" aria-label="Format"><option value="widget">Six-listing widget</option><option value="market">Full marketplace</option></select><input id="town" aria-label="Ontario city" placeholder="All Ontario" maxlength="80"><button>Update preview</button></form>
+<p style="margin-top:14px"><label><input id="sample" type=checkbox checked> Preview with sample listings</label></p>
+<iframe title="Local listings preview" id="preview" height="720"></iframe>
+<h2>Embed live listings</h2><p>The code below always uses live data. Adjust the height to fit your page.</p><textarea id="snippet" readonly rows="5" aria-label="Embed code"></textarea><div class="row"><button id="copy">Copy code</button><a id="open" target="_blank" rel="noopener">Open live view ↗</a></div></section>
+<section><h2>App integration</h2><p>Use this read-only request for published listings, newest first. It uses the site's public key. An empty array means no matching listings.</p><pre id="api"></pre><p>Optional parameters include town (exact city, case insensitive), keyword (title, description or business), category (product, service or deal), page_size (1–50, default 6) and start_at (zero-based offset).</p><p>Each result includes id, title, kind, business_name, city, price_cad, deal_price, deal_end, photo_url and listing_url. Prices are in CAD. A missing price means request a quote. Open listing_url for details. Refresh before displaying an offer and respect deal_end.</p></section></div>
+<div id="feed" hidden><div id="notice" hidden>Sample listings for demonstration only. These offers are fictional.</div><h1 id="heading"></h1>
+<form id="filters"><input id="keyword" placeholder="Search listings" aria-label="Search listings" maxlength="100"><input id="city" placeholder="Ontario city" aria-label="Ontario city" maxlength="80"><select id="category" aria-label="Type"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option><option value="deal">Local deals</option></select><button>Search</button></form>
+<p role="status" id="status"></p><div id="grid"></div><footer><button id="more" hidden>Load more</button><a id="all" target="_blank" rel="noopener">Browse all →</a><a href="https://foundaroundhere.ca/" target="_blank" rel="noopener">Powered by Found Around Here</a></footer></div></main>
+<script>
+const el=id=>document.getElementById(id),params=new URLSearchParams(location.search),mode=params.get('view'),demo=params.get('demo')==='1',compact=mode==='widget',city=(params.get('city')||'').trim().slice(0,80);
+const base='https://foundaroundhere.ca/partners.html',api='https://wxnjqniztgynoqqsrdzb.supabase.co/rest/v1/rpc/partner_listings_v1',key='sb_publishable_z81LBSjnS-OT3Lbwb3OkMA_ZUJCEnmW';
+function link(view,town,d=false){const u=new URL(base);u.searchParams.set('view',view);if(town)u.searchParams.set('city',town);if(d)u.searchParams.set('demo','1');return u.href}
+if(!compact&&mode!=='market'){
+el('kit').hidden=false;
+function update(e){e?.preventDefault();const v=el('format').value,t=el('town').value.trim(),src=link(v,t);
+el('preview').src=link(v,t,el('sample').checked);el('open').href=src;
+el('snippet').value='<iframe title="Local marketplace" src="'+src.replaceAll('&','&amp;')+'" width="100%" height="'+(v==='widget'?780:1050)+'" style="border:0" loading="lazy"></iframe>';
+el('api').textContent="curl '"+api+"?"+new URLSearchParams({town:t,page_size:6,start_at:0})+"' -H 'apikey: "+key+"'";
+el('copy').textContent='Copy code'}
+el('config').onsubmit=update;el('sample').onchange=el('format').onchange=update;el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(el('snippet').value);el('copy').textContent='Copied'}catch{el('snippet').select();el('copy').textContent='Selected for copying'}};update()
+}else{
+el('feed').hidden=false;document.body.classList.toggle('compact',compact);el('filters').hidden=compact;el('filters').style.display=compact?'none':'flex';el('notice').hidden=!demo;el('city').value=city;
+const examples=[['Fresh sourdough','Elm Bakery',8,6],['Spring bike tune-up','Spoke Workshop',65,null,true],['Handmade stoneware','Oak Kiln',34],['Garden cleanup','Cedar Gardens',null,null,true],['Maple syrup','Ridgeline Farm',22,18],['Family portraits','Willow Studio',120,null,true]];
+function card(r){
+const a=document.createElement('article');
+function put(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n}
+const fallback=()=>{const f=document.createElement('figure');f.textContent=(r.business_name||r.title||'F').slice(0,1);a.prepend(f)};
+if(r.photo_url?.startsWith('https://wxnjqniztgynoqqsrdzb.supabase.co/storage/v1/object/public/marketplace-photos/')){const img=new Image();img.alt='';img.loading='lazy';img.onerror=()=>{img.remove();fallback()};img.src=r.photo_url;a.append(img)}else fallback();
+const d=put(a,'div','');put(d,'small',r.deal_price!=null?'Local deal':r.kind);const title=put(d,demo?'strong':'a',r.title);
+if(!demo){title.href='https://foundaroundhere.ca/?listing='+encodeURIComponent(r.id)+'#marketplace';title.target='_blank';title.rel='noopener'}
+put(d,'span',[r.business_name,r.city].filter(Boolean).join(' · '));const price=r.deal_price??r.price_cad;put(a,'em',price==null?'Request a quote':Number(price).toLocaleString('en-CA',{style:'currency',currency:'CAD'}));el('grid').append(a)}
+let seq=0,last;
+async function show(next=false){
+const token=++seq,grid=el('grid'),status=el('status'),size=compact?6:12;
+if(!next){grid.replaceChildren();last={town:el('city').value.trim(),keyword:el('keyword').value.trim(),category:el('category').value}}
+const {town,keyword,category}=last;
+el('heading').textContent=town?'Explore '+town:'Explore Ontario';el('all').href=link('market',compact?town:'',demo);el('all').hidden=!compact&&!town;
+status.textContent='Loading listings…';el('more').hidden=true;
+try{let rows;
+if(demo)rows=examples.map(([title,business_name,price_cad,deal_price,service])=>({title,business_name,price_cad,deal_price,kind:service?'service':'product',city:city||'Georgetown'})).filter(r=>(!town||r.city.toLowerCase()===town.toLowerCase())&&(!category||r.kind===category||category==='deal'&&r.deal_price!=null)&&(r.title+' '+r.business_name).toLowerCase().includes(keyword.toLowerCase()));
+else{const res=await fetch(api+'?'+new URLSearchParams({...last,page_size:compact?6:13,start_at:grid.children.length}),{headers:{apikey:key},signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error();rows=await res.json()}
+if(token!==seq)return;rows.slice(0,size).forEach(card);el('more').hidden=compact||rows.length<=size;el('more').textContent='Load more';el('more').onclick=()=>show(true);
+status.textContent=grid.children.length?'':'No matching listings yet. '+(town||keyword||category?'Try a broader search.':'Check back soon for new posts.')
+}catch{if(token!==seq)return;status.textContent='Could not load listings.';el('more').hidden=false;el('more').textContent='Retry';el('more').onclick=()=>show(next)}}
+el('filters').onsubmit=e=>{e.preventDefault();show()};show()
+}
+</script></html>
