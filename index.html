@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-QA3ph8qLP2wORQH/gdG9TveNQpGn6TamQju4zM8UNxg=' 'sha256-HYD5z7nKLnHWWzFjTwmIB5vJhi8xYpXKifxC3aa/JYc=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-v164dURVwTgINz4YrWUcmGCYtqfevfmdqEKr7TWjqMk=' 'sha256-dZ8ItFJ08UWBoJuSVu6Pmmrlc9Z3pbmjY6y+9q+PF/Y=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-bpWXC4peRB/sZ4K6eYxI/mSrBEobYeB7ve/9TZsUAVg=' 'sha256-zSmJZup+dQXi/V+S7XnroVm+0gF347271hQ3cwSshTE=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-aabD1ZhHxJ1KA5fX30Pjg+P2RQ9069ZE/VzVMdvkUR0=' 'sha256-dZ8ItFJ08UWBoJuSVu6Pmmrlc9Z3pbmjY6y+9q+PF/Y=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <!-- Refresh script SHA-256 values in the policy when editing inline scripts. -->
 <script>if(location.protocol==='http:'){location.replace('https://foundaroundhere.ca'+location.pathname+location.search+location.hash)}else if(window.self===window.top){document.documentElement.classList.add('standalone')}</script>
@@ -143,7 +143,7 @@ h2{margin:0 0 16px;letter-spacing:-.5px}
 header nav{gap:10px;justify-content:flex-end}header nav a{border:1px solid #ffffff30;padding:10px 13px;white-space:nowrap}#address,#myPosts{scroll-margin-top:20px}#myPosts{max-width:950px;margin:28px auto}#myPostsHint{color:var(--green)}@media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}header nav a{text-align:center;white-space:normal;padding:10px 6px}}
 /* Simple three-tab layout */
 header{position:sticky;top:0;z-index:10}header nav a[data-tab]{font-weight:700}header nav a[aria-current="page"]{background:var(--cream);color:var(--green)}
-body[data-view="marketplace"] main>section:not(#marketplace),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#business):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
+body[data-view="marketplace"] main>section:not(#marketplace),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="parks"] main>section:not(#parks),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#business):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
 body[data-view="businesses"] #business{display:none}body[data-view="account"] #deals{display:none}body[data-view="account"] #verification[hidden]{display:none!important}
 body[data-view="businesses"] #categories{padding-top:30px}body[data-view="marketplace"] #marketplace{padding-top:28px}body[data-view="account"] #account{padding-top:28px}
 #categories .category{cursor:pointer}#categories .category:focus-visible{outline:3px solid var(--olive)}
@@ -202,6 +202,14 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 .itemGallery{display:flex;gap:8px;overflow:auto;scroll-snap-type:x mandatory;margin-bottom:12px}
 .itemGallery a{flex:0 0 100%;scroll-snap-align:start}.itemGallery img{width:100%;height:225px;display:block;object-fit:contain;background:#f2f3ed;border-radius:12px}
 #listingForm{scroll-margin-top:85px}#listingFeedback{font-weight:600}
+#parks,#parkGrid,#results{scroll-margin-top:88px}
+#parkForm .controls{margin:12px 0}#parkForm label{font-weight:600}
+.outdoorNote{font-size:14px;line-height:1.5;color:#405f4b;max-width:850px;margin:16px auto}
+#parkGrid .card,#results .card{overflow-wrap:anywhere;min-width:0}
+#parkGrid a{display:inline-block;margin-right:12px;padding:7px 0}
+#parkStatus,#status{font-weight:600}
+#moreParks,#moreBusinesses{display:block;margin:20px auto}#moreParks[hidden],#moreBusinesses[hidden]{display:none!important}
+#parkGrid .parkType{font-size:14px;font-weight:700;color:#286248}
 </style>
 </head>
 <body class="guest">
@@ -217,6 +225,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
   <nav aria-label="Main navigation">
     <a href="#marketplace" data-tab="marketplace">🛍️ Marketplace</a>
     <a href="#directory" data-tab="businesses">🏪 Find businesses</a>
+    <a href="#parks" data-tab="parks">🌲 Parks &amp; Hiking</a>
     <a href="#jobs" data-tab="jobs">💼 Local Jobs</a>
     <a href="#account" data-tab="account">👤 My Account</a>
     <a href="#business">Business registration</a><a href="#myPosts">📦 My Listings</a>
@@ -235,6 +244,23 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
   <div class="hero-actions"><a class="btn" href="#directory">Find Services</a><a class="btn" href="#marketplace">Browse Marketplace</a><a class="btn" href="#business">List Your Business</a></div>
 </section>
 
+<section id="parks">
+<h2>Parks &amp; Hiking</h2>
+<p class="subtitle">Explore Ontario parks, trails and marked trailheads, nearest first.</p>
+<div class="search-box">
+<form id="parkForm">
+<div class="controls"><button type="button" id="gpsParks">Use my location</button><input id="parkTown" placeholder="Or enter an Ontario town" aria-label="Ontario town or city" list="cities" maxlength="100" required><button id="townParks">Search town</button></div>
+<div class="controls"><label>Search radius <select id="parkRange"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label>
+<label>Show <select id="parkType"><option value="">All places</option><option value="Park">Parks &amp; nature reserves</option><option value="Trail">Trails &amp; walking paths</option><option value="Trailhead">Marked trailheads</option></select></label>
+<input id="parkFilter" placeholder="Filter by park or trail name" aria-label="Filter by park or trail name"></div>
+</form>
+<p class="outdoorNote">Location is optional. An approximate search area goes to the map provider. Your precise location stays in this tab. Changing the radius requires a new search.</p>
+<p id="parkStatus" role="status">Choose your location or search a town to begin.</p>
+</div>
+<p class="outdoorNote">Distances are straight-line estimates to mapped features. A nearby trail segment or park boundary may have no entrance. Check access and closures before visiting.</p>
+<div id="parkGrid" class="grid"></div><button id="moreParks" hidden>Show more places</button>
+<p class="outdoorNote">Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>. Coverage varies by area.</p>
+</section>
 <section id="jobs">
 <h2>Local Jobs</h2>
 <p class="subtitle">Find work with Ontario businesses. Approved employers can post jobs for free during launch. Founding 100 businesses get at least two years of free job postings and advertising.</p>
@@ -254,7 +280,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <section id="account"><h2 id="accountTitle">My Account</h2><div id="requiredNotice" tabindex="-1" role="alert" hidden><strong>Account required</strong>Create a free account or log in to search, browse listings and message businesses. No credit card needed.</div><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Post up to 10 personal items with photos for free, find local services and message businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account — Free</h3><p>Promote products, services and deals and post jobs for free after business verification.</p><button type="button" id="businessChoice">Create business account</button></div></div><p id="authMode">Already registered? Log in below.</p><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><div id="termsConsent" hidden><label><input type="checkbox" id="acceptTerms" style="min-width:0"> I have read and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use and Community Standards</a>, including reporting and potential legal action for unlawful content.</label></div><p><button type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><div id="address"><form id="profileForm" hidden><h3>My address &amp; search location</h3><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form></div><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
   <h2>Find Local Businesses &amp; Services</h2>
   <p class="subtitle">
-    Search by company name, Ontario city or business category.
+    Search by company name, Ontario city or category. GTA searches show the nearest matches first, then expand across the region.
   </p>
 
   <div class="search-box">
@@ -318,7 +344,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
     Enter a city and press Search Businesses.
   </p>
   <a id="mapsFallback" hidden target="_blank" rel="noopener noreferrer">Search this area on Google Maps ↗</a>
-  <div id="results" class="grid"></div><p style="text-align:center;font-size:12px">Directory data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+  <div id="results" class="grid"></div><button id="moreBusinesses" type="button" hidden>Show more businesses</button><p style="text-align:center;font-size:12px">GTA directory and map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</a> · Saved GTA data from December 2026. Directory entries are not verified memberships.</p>
 </section>
 
 <section id="categories">
@@ -369,7 +395,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
   </div>
 </section>
 <section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Check for duplicate business registrations before approval. Approval automatically awards the next available Founding 100 spot. Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Marketplace</h2><p class="subtitle">Buy and sell locally across Ontario.</p>
-<div class="founding"><strong>Founding 100 • Two years free</strong>All approved businesses can advertise and post jobs for free during launch. The first 100 keep both benefits for at least two years, even if pricing changes.<br><span id="foundCount" role="status" hidden></span><a href="#business">Register your business →</a><a href="#jobs">Local jobs →</a></div><div class="bizShortcut"><a href="#directory">Find businesses &amp; services →</a><span>Search Ontario by city, category or name</span></div><div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button type="button" id="marketSell">+ Sell an Item</button></div><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select><button type="button" id="marketHome">Latest listings</button></div><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><div class="controls"><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
+<div class="founding"><strong>Founding 100 • Two years free</strong>All approved businesses can advertise and post jobs for free during launch. The first 100 keep both benefits for at least two years, even if pricing changes.<br><span id="foundCount" role="status" hidden></span><a href="#business">Register your business →</a><a href="#jobs">Local jobs →</a></div><div class="bizShortcut"><a href="#directory">Find businesses &amp; services →</a><span>Search Ontario by city, category or name</span><a href="#parks">Parks &amp; Hiking →</a></div><div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button type="button" id="marketSell">+ Sell an Item</button></div><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select><button type="button" id="marketHome">Latest listings</button></div><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><div class="controls"><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
 <fieldset id="photoBox"><legend>Item photos</legend>
 <label for="pickPhotos">Add photos</label>
 <input id="pickPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp">
@@ -411,6 +437,14 @@ function requireAccount(e){
 }
 for(const type of ['click','submit','keydown','change','auxclick'])document.addEventListener(type,requireAccount,true);
 
+let directoryClient=null;
+const gtaCentres={"toronto": [43.6532, -79.3832], "scarborough": [43.773, -79.257], "north york": [43.768, -79.413], "etobicoke": [43.644, -79.54], "east york": [43.69, -79.32], "york": [43.689, -79.478], "mississauga": [43.59, -79.644], "brampton": [43.686, -79.76], "caledon": [43.865, -79.86], "bolton": [43.879, -79.738], "caledon east": [43.872, -79.866], "southfields": [43.765, -79.823], "vaughan": [43.795, -79.526], "richmond hill": [43.873, -79.437], "markham": [43.86, -79.337], "woodbridge": [43.785, -79.592], "thornhill": [43.812, -79.423], "stouffville": [43.97, -79.246], "newmarket": [44.055, -79.46], "aurora": [44, -79.467], "king city": [43.93, -79.526], "keswick": [44.23, -79.465], "sharon": [44.1, -79.44], "sutton": [44.305, -79.36], "schomberg": [44, -79.68], "georgetown": [43.65, -79.91], "acton": [43.63, -80.04], "milton": [43.518, -79.884], "burlington": [43.352, -79.79], "oakville": [43.452, -79.69], "pickering": [43.84, -79.087], "ajax": [43.85, -79.03], "whitby": [43.88, -78.94], "oshawa": [43.899, -78.865], "bowmanville": [43.912, -78.688], "courtice": [43.91, -78.79], "newcastle": [43.918, -78.59], "uxbridge": [44.108, -79.12], "port perry": [44.104, -78.943], "beaverton": [44.43, -79.15], "cannington": [44.35, -79.04], "brooklin": [43.957, -78.96], "sunderland": [44.263, -79.066]};
+Object.assign(gtaCentres,{'gta':gtaCentres.toronto,'greater toronto area':gtaCentres.toronto,'halton hills':gtaCentres.georgetown,'king':gtaCentres['king city'],'whitchurch-stouffville':gtaCentres.stouffville,'east gwillimbury':gtaCentres.sharon,'georgina':gtaCentres.keswick,'scugog':gtaCentres['port perry'],'brock':gtaCentres.cannington,'clarington':gtaCentres.bowmanville,'maple':[43.854,-79.51],'kleinburg':[43.844,-79.628],'caledon village':[43.86,-79.995],'malton':[43.71,-79.64],'port credit':[43.55,-79.586],'unionville':[43.868,-79.31],'nobleton':[43.9,-79.65]});
+const townKey=t=>t.trim().toLowerCase().replace(/,?\s+(on|ontario)(,? canada)?$/,'');
+for(const name of Object.keys(gtaCentres)){
+ if([...$('cities').options].some(o=>o.value.toLowerCase()===name))continue;
+ const o=document.createElement('option');o.value=name==='gta'?'GTA':name.replace(/\b[a-z]/g,c=>c.toUpperCase());$('cities').append(o);
+}
 const filters = {
   all: [
     '["shop"]','["amenity"~"restaurant|cafe|fast_food"]',
@@ -445,7 +479,7 @@ async function searchBusinesses() {
   const category = $('category').value;
   const results = $('results');
   const status = $('status');
-  results.replaceChildren();
+  results.replaceChildren();$('moreBusinesses').hidden=true;$('moreBusinesses').onclick=null;
   const fallback = $('mapsFallback');
   fallback.hidden = !city;
   const topic = company || (category==='all'?'businesses':$('category').selectedOptions[0].textContent);
@@ -481,7 +515,10 @@ async function searchBusinesses() {
 
   try {
     status.textContent = 'Looking up Ontario city…';
-    const geo = city ? await getJSON(
+    const originKey=townKey(city);
+    const anchor=Object.hasOwn(gtaCentres,originKey)?gtaCentres[originKey]:null;
+    const needsPostal=savedLocation&&townKey(savedLocation.city)===originKey&&savedLocation.postal_code;
+    const geo = anchor&&!needsPostal ? [{lat:anchor[0],lon:anchor[1],address:{country_code:'ca',state:'Ontario'}}] : city ? await getJSON(
       'https://nominatim.openstreetmap.org/search?' +
       new URLSearchParams({
         q: (savedLocation && savedLocation.city.toLowerCase() === city.toLowerCase() ? savedLocation.postal_code + ', ' : '') + city + ', Ontario, Canada',
@@ -489,8 +526,9 @@ async function searchBusinesses() {
         limit: '1',
         addressdetails: '1'
       })
-    ) : [];
+    ).catch(error=>{if(!anchor)throw error;return []}) : [];
 
+    if(anchor&&!geo.length){geo.push({lat:anchor[0],lon:anchor[1],address:{country_code:'ca',state:'Ontario'},approx:true})}
     if (city && (!geo.length ||
         geo[0].address?.country_code !== 'ca' ||
         geo[0].address?.state !== 'Ontario')) {
@@ -511,10 +549,16 @@ async function searchBusinesses() {
     status.textContent = 'Looking for businesses near '+city+'…';
     let data;
     let providerError = '';
+    const inGTA=anchor||Object.values(gtaCentres).some(([a,o])=>Math.hypot((lat-a)*111,(lon-o)*80)<10);
+    if(city&&inGTA&&directoryClient){
+      status.textContent='Searching the GTA directory…';
+      const saved=await directoryClient.rpc('gta_nearby_v1',{y:lat,x:lon,term:company,kind:category});
+      if(!saved.error&&saved.data?.length)data={elements:saved.data,regional:true};
+    }
     const cacheKey = 'far-osm-v6:' + company.toLowerCase() + ':' + category + ':' + lat.toFixed(4) + ':' + lon.toFixed(4);
     let cached;
     try { cached = JSON.parse(localStorage.getItem(cacheKey)); } catch (_) {}
-    if (cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
+    if (!data && cached && Date.now()-cached.time < 3600000 && Array.isArray(cached.data?.elements)) data=cached.data;
     if (!city) {
       if (category !== 'all') { status.textContent = 'Choose All Businesses for an Ontario-wide name search, or enter a city.'; return; }
       const matches = await getJSON('https://nominatim.openstreetmap.org/search?' + new URLSearchParams({q:company+', Ontario, Canada',format:'jsonv2',limit:'30',addressdetails:'1',namedetails:'1',extratags:'1',countrycodes:'ca'}));
@@ -547,7 +591,7 @@ async function searchBusinesses() {
     if(!member)return;
     const seen = new Set();
     const businesses = (data.elements || [])
-      .filter(x => x.tags && x.tags.name && (!city || distance(x) <= 20))
+      .filter(x => x.tags && x.tags.name && (data.regional || !city || distance(x) <= 20))
       .sort((a,b)=>distance(a)-distance(b))
       .filter(x => {
         const key = x.tags.name.toLowerCase() + ':' + (x.lat ?? x.center?.lat) + ':' + (x.lon ?? x.center?.lon);
@@ -555,7 +599,7 @@ async function searchBusinesses() {
         seen.add(key);
         return true;
       })
-      .slice(0,100);
+      .slice(0,1000);
 
     if (!businesses.length) {
       status.textContent =
@@ -563,20 +607,25 @@ async function searchBusinesses() {
       return;
     }
 
-    status.textContent =
-      'Showing ' + businesses.length +
-      ' available listings ' + (city ? 'near ' + city : 'in Ontario') +
-      (data.partial?' • Partial results. Try again for more.':' • OpenStreetMap directory');
-
-    for (const b of businesses) {
+    const more=$('moreBusinesses');
+    const within=businesses.filter(item=>distance(item)<=20).length;
+    let shown=0;
+    function nextPage(){
+      if(!member)return;
+      const page=businesses.slice(shown,shown+25);
+      shown+=page.length;
+      status.textContent='Showing '+shown+' of '+businesses.length.toLocaleString('en-CA')+(data.regional?' GTA results near '+city+' • '+within.toLocaleString('en-CA')+' within 20 km'+(geo[0]?.approx?' of town centre':'')+(within<businesses.length?' • Wider GTA matches follow':''):(city?' near '+city:' in Ontario'))+(data.partial?' • Partial results':'');
+      more.hidden=shown>=businesses.length;
+      more.textContent='Show next '+Math.min(25,businesses.length-shown)+' businesses';
+      for(const b of page){
       const t = b.tags;
       const latitude = b.lat ?? b.center?.lat;
       const longitude = b.lon ?? b.center?.lon;
       const name = escapeHTML(t.name);
       const type = escapeHTML(
-        t.shop || t.amenity || t.craft || t.office ||
+        t.shop || t.amenity || t.craft || t.office || t.tourism || t.leisure ||
         'Local Business'
-      ).replaceAll('_',' ');
+      ).replaceAll('_',' ').replace(/^yes$/i,'Local business');
 
       const address = [
         t['addr:housenumber'],
@@ -615,7 +664,9 @@ async function searchBusinesses() {
         websiteLink;
 
       results.appendChild(card);
+      }
     }
+    more.onclick=nextPage;nextPage();
   } catch(error) {
     status.textContent =
       error.message.includes('Ontario city')
@@ -640,10 +691,114 @@ document.querySelectorAll('.category').forEach(card => {
     searchBusinesses();
   });
 });
+const parkQuery=(y,x,r=5)=>{let dy=(r+.9)/110,dx=(r+.9)/(110*Math.cos(y*Math.PI/180));let b=[y-dy,x-dx,y+dy,x+dx].map(v=>v.toFixed(5)).join(',');return '[out:json][timeout:22][bbox:'+b+'];area["ISO3166-2"="CA-ON"]["admin_level"="4"]->.on;('+['nwr["leisure"~"^(park|nature_reserve)$"]["name"]','nwr["boundary"="national_park"]["name"]','node["highway"="trailhead"]','way["highway"~"^(path|footway|track|bridleway|cycleway)$"]["name"]["footway"!~"^(sidewalk|crossing)$"]','relation["route"="hiking"]["name"]'].map(f=>f+'(area.on);').join('')+');out body geom('+b+');'};
+function parkMatches(elements,y,x,r){
+ const found=new Map(),kx=111.32*Math.cos(y*Math.PI/180);
+ for(const e of elements){
+  const t=e.tags||{};
+  if(['no','private','customers','military'].includes(t.access)||['no','private'].includes(t.foot)||t.disused==='yes'||t.construction||t.highway==='cycleway'&&!['yes','designated','permissive'].includes(t.foot))continue;
+  const type=t.highway==='trailhead'?'Trailhead':t.route==='hiking'||t.highway?'Trail':'Park';
+  const name=(t.name||t['name:en']||(type==='Trailhead'?'Marked trailhead':'')).trim();
+  if(!name)continue;
+  const paths=e.type==='node'?[[e]]:e.type==='way'?[e.geometry]:(e.members||[]).filter(m=>m.type==='way'&&m.role!=='inner').map(m=>m.geometry);
+  let km=Infinity,lat,lon;
+  for(const path of paths){
+   if(!path?.length)continue;
+   let last=null;
+   for(const p of path){
+    if(!p||!Number.isFinite(p.lat)||!Number.isFinite(p.lon)){last=null;continue}
+    const a=(p.lon-x)*kx,b=(p.lat-y)*111.2;
+    const dx=last?last.a-a:0,dy=last?last.b-b:0;
+    const f=Math.min(1,Math.max(0,-(a*dx+b*dy)/(dx*dx+dy*dy||1)));
+    const px=a+f*dx,py=b+f*dy,d=Math.hypot(px,py);
+    if(d<km){km=d;lat=y+py/111.2;lon=x+px/kx}
+    last={a,b};
+   }
+  }
+  if(km>r)continue;
+  const key=type+':'+name.toLowerCase()+(type==='Trailhead'?':'+e.id:'');
+  if((found.get(key)?.km??Infinity)<=km)continue;
+  const label=type==='Trail'?(t.route==='hiking'?'Hiking route':t.highway==='footway'?'Walking path':t.highway==='cycleway'?'Shared path':'Trail'):type==='Trailhead'?'Marked trailhead':t.leisure==='nature_reserve'?'Nature reserve':'Park';
+  found.set(key,{name,type,label,lat,lon,km,ref:e.type+'/'+e.id,surface:t.surface,access:t.access});
+ }
+ return [...found.values()].sort((a,b)=>a.km-b.km);
+}
+let parkList=[],parkCaption='',parkOffset=0,parkBusy=false;
+function drawParks(append=false){
+ if(!member||parkBusy||!parkCaption)return;
+ const root=$('parkGrid'),term=$('parkFilter').value.trim().toLowerCase(),type=$('parkType').value;
+ if(!append){parkOffset=0;root.replaceChildren()}
+ const rows=parkList.filter(p=>(!type||p.type===type)&&p.name.toLowerCase().includes(term));
+ const status=$('parkStatus');
+ status.textContent=parkCaption+' • '+(rows.length?rows.length+' matches, closest first':parkList.length?'No matches. Clear your filters.':'No mapped matches. Try a wider radius.');
+ function add(parent,tag,value){const el=document.createElement(tag);el.textContent=value;parent.append(el);return el}
+ for(const p of rows.slice(parkOffset,parkOffset+18)){
+  const card=add(root,'article','');card.className='card';
+  const distance=p.km<.1?'Under 100 m':p.km.toFixed(1)+' km';
+  add(card,'div',p.label+' • '+distance).className='parkType';
+  add(card,'h3',p.name);
+  if(p.surface)add(card,'p','Surface · '+p.surface.replaceAll('_',' '));
+  if(p.access&&p.access!=='yes')add(card,'p','Mapped access · '+p.access.replaceAll('_',' '));
+  for(const [text,url] of [['View on map ↗','https://www.google.com/maps/search/?api=1&query='+p.lat.toFixed(6)+','+p.lon.toFixed(6)],['View details ↗','https://www.openstreetmap.org/'+p.ref]]){
+   const a=add(card,'a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
+  }
+ }
+ parkOffset+=18;$('moreParks').hidden=parkOffset>=rows.length;
+}
+async function searchParks(gps){
+ if(!member)return promptAccount('parks');
+ if(parkBusy)return;
+ const town=$('parkTown').value.trim(),radius=Number($('parkRange').value),status=$('parkStatus');
+ if(!gps&&!town){status.textContent='Enter an Ontario town or use your location.';return}
+ parkBusy=true;parkList=[];parkCaption='';$('parkGrid').replaceChildren();$('moreParks').hidden=true;
+ const locked=['gpsParks','townParks','parkTown','parkRange'];for(const k of locked)$(k).disabled=true;
+ try{
+  let y,x,where=town;
+  if(gps){
+   status.textContent='Waiting for your location…';
+   if(!navigator.geolocation)throw Error('Location is unavailable. Search by town instead.');
+   const pos=await new Promise((resolve,reject)=>navigator.geolocation.getCurrentPosition(resolve,()=>reject(Error('Location unavailable. Allow location access or enter an Ontario town.')),{enableHighAccuracy:true,timeout:12000,maximumAge:60000}));
+   y=pos.coords.latitude;x=pos.coords.longitude;where='Your location (±'+Math.round(pos.coords.accuracy)+' m)';
+  }else{
+   status.textContent='Finding your town…';
+   const key=townKey(town);
+   if(Object.hasOwn(gtaCentres,key)){[y,x]=gtaCentres[key]}
+   else{
+    const list=await getJSON('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:key+', Ontario, Canada',countrycodes:'ca',format:'jsonv2',addressdetails:1,limit:5}));
+    const place=list.find(l=>l.address?.state==='Ontario'||l.address?.['ISO3166-2-lvl4']==='CA-ON');
+    if(!place)throw Error('No Ontario location found. Try the nearest town.');
+    y=Number(place.lat);x=Number(place.lon);where=place.name||town;
+   }
+  }
+  if(!(y>=41.6&&y<=57&&x>=-95.4&&x<=-74.2))throw Error('Choose a location in Ontario.');
+  if(!member)return;
+  status.textContent='Finding Ontario parks and trails…';
+  const query=parkQuery(Math.round(y*100)/100,Math.round(x*100)/100,radius);
+  let response;
+  for(const endpoint of ['https://ovp.dresel.systems/api-na/interpreter','https://overpass.private.coffee/api/interpreter']){
+   try{
+    const result=await getJSON(endpoint+'?'+new URLSearchParams({data:query}),{signal:AbortSignal.timeout(26000)});
+    if(Array.isArray(result.elements)&&(!result.remark||result.elements.length)){response=result;break}
+   }catch{}
+  }
+  if(!response)throw Error('Maps are temporarily unavailable. Retry with a smaller radius.');
+  if(!member)return;
+  parkList=parkMatches(response.elements,y,x,radius);
+  parkCaption=where+' • Within '+radius+' km'+(response.remark?' • Partial map data':'');
+ }catch(err){status.textContent=err.message||'Search failed. Please retry.'}
+ finally{parkBusy=false;for(const k of locked)$(k).disabled=false;drawParks()}
+}
+$('parkForm').onsubmit=e=>{e.preventDefault();searchParks(false)};
+$('gpsParks').onclick=()=>searchParks(true);
+$('parkFilter').oninput=$('parkType').onchange=()=>drawParks();
+$('moreParks').onclick=()=>drawParks(true);
+$('parkRange').onchange=()=>{parkCaption='';parkList=[];$('parkGrid').replaceChildren();$('moreParks').hidden=true;$('parkStatus').textContent='Search again to use this radius.'};
+
 </script>
 <script>
 if (window.supabase && window.self===window.top && location.protocol==='https:') {
 const db = window.supabase.createClient('https://wxnjqniztgynoqqsrdzb.supabase.co','sb_publishable_z81LBSjnS-OT3Lbwb3OkMA_ZUJCEnmW');
+directoryClient=db;
 const founderMap=new Map();
 async function founders(){
  const {data,error}=await db.from('founding_spots').select('spot');
@@ -1087,14 +1242,14 @@ db.auth.onAuthStateChange((event,session)=>{
 <script>document.getElementById('addressNav')?.addEventListener('click',function(e){if(document.getElementById('profileForm').hidden){e.preventDefault();document.getElementById('account').scrollIntoView({behavior:'smooth'});document.getElementById('accountStatus').textContent='Sign in to change your address and search location.';}else{document.getElementById('street').focus({preventScroll:true});}});</script><script>
 // The marketplace is the homepage; the business directory and account are separate tabs.
 (function(){
- const views={marketplace:'marketplace',businesses:'businesses',jobs:'jobs',account:'account'};
+ const views={parks:'parks',marketplace:'marketplace',businesses:'businesses',jobs:'jobs',account:'account'};
  const businessIds=new Set(['categories','directory','businesses']);
  const accountIds=new Set(['account','business','messages','myPosts','deals','address','verification','terms']);
  const businessSection=document.getElementById('categories');
  const directory=document.getElementById('directory');
  if(businessSection&&directory&&directory.parentElement===businessSection.parentElement){directory.parentElement.insertBefore(businessSection,directory);}
  function safeFragment(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
- function viewForHash(){const id=safeFragment();return id==='jobs'?'jobs':businessIds.has(id)?'businesses':accountIds.has(id)?'account':'marketplace';}
+ function viewForHash(){const id=safeFragment();return id==='parks'?'parks':id==='jobs'?'jobs':businessIds.has(id)?'businesses':accountIds.has(id)?'account':'marketplace';}
  function showView(view){document.body.dataset.view=views[view]||'marketplace';document.querySelectorAll('nav a[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
  function navigate(){const id=safeFragment();
  if(authReady&&!member&&!inRecovery&&id&&!['marketplace','terms','account'].includes(id)){promptAccount(id);return}
