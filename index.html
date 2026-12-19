@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-juWhyTtWgGOcANT8VPPwMIznjrIDjGgLVBBg6+GmBKw=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-vKV5VCryb4NBcw/sS9cHH8KLeZPZNLO7sGSO+H3m87U=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-R3fqZL//CZEqH7KwSmnGlPXROhGPDHURFZr9l8hYB2g=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-vKV5VCryb4NBcw/sS9cHH8KLeZPZNLO7sGSO+H3m87U=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <!-- Refresh script SHA-256 values in the policy when editing inline scripts. -->
 <script>if(location.protocol==='http:'){location.replace('https://foundaroundhere.ca'+location.pathname+location.search+location.hash)}else if(window.self===window.top){document.documentElement.classList.add('standalone')}</script>
@@ -326,6 +326,7 @@ footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline
 <main>
 <section class="hero discovery" id="home" aria-labelledby="discoverTitle">
   <div class="discovery-inner">
+    <div id="profileNotice" role="status" style="font-weight:600"></div>
     <p class="eyebrow">ONTARIO · SUPPORT LOCAL</p>
     <h1 id="discoverTitle">Explore your corner of Ontario.</h1>
     <p class="discovery-lead">Find a local business, browse deals or see what your neighbours are selling.</p>
@@ -952,7 +953,34 @@ $('authForm').onsubmit=async e=>{e.preventDefault();if(accountChoice)return $('r
 $('register').onclick=async()=>{if(!accountChoice||$('register').disabled||!$('authForm').reportValidity())return;if(!$('acceptTerms').checked){msg('You must agree to the Terms of Use before creating an account.');return;}$('register').disabled=true;try{const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect,data:{account_type:accountChoice,terms_version:'2.2',terms_accepted_at:new Date().toISOString()}}});msg(error?(/rate limit/i.test(error.message)?'Email sending limit reached. Please wait before trying again. If you already have an account, log in instead.':error.message):data.session?'Account created.':'Check your email to confirm your account.');$('password').value='';}catch{msg('Unable to create an account. Check your connection and retry.')}finally{$('register').disabled=false}};
 $('reset').onclick=async()=>{if(!$('email').reportValidity())return;const {error}=await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect});msg(error?error.message:'If the account exists, check your email for a reset link.');};
 $('recoveryForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$('newPassword').value});if(error){msg(error.message);return;}recovery=false;inRecovery=false;$('recoveryForm').hidden=true;$('newPassword').value='';const {data}=await db.auth.getSession();applyAccess(data.session);await loadProfile(data.session);msg('Password updated.');};
-$('profileForm').onsubmit=async e=>{e.preventDefault();const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){msg('Please log in again.');return;}const postal=$('postal').value.toUpperCase().replace(/\s/g,'');const profile={user_id:user.id,display_name:$('displayName').value.trim(),address_line1:$('street').value.trim(),city:$('profileCity').value.trim(),postal_code:postal.slice(0,3)+' '+postal.slice(3),search_radius_km:20};const {error}=await db.from('customer_profiles').upsert(profile);if(error){msg(error.message);return;}savedLocation=profile;$('city').value=profile.city;msg('Profile saved. Your next search uses your saved location.');};
+let profileNoticeTimer;
+$('profileForm').onsubmit=async e=>{
+ e.preventDefault();
+ const save=e.currentTarget.querySelector('button[type="submit"]');
+ if(save.disabled)return;
+ save.disabled=true;
+ msg('Saving profile…');
+ try{
+  const {data:{user},error:authError}=await db.auth.getUser();
+  if(authError||!user){msg('Please log in again.');return}
+  const postal=$('postal').value.toUpperCase().replace(/\s/g,'');
+  const profile={user_id:user.id,display_name:$('displayName').value.trim(),address_line1:$('street').value.trim(),city:$('profileCity').value.trim(),postal_code:postal.slice(0,3)+' '+postal.slice(3),search_radius_km:20};
+  const {error}=await db.from('customer_profiles').upsert(profile);
+  if(error){msg(error.message);return}
+  if(!member||user.id!==currentUid)return;
+  savedLocation=profile;
+  $('city').value=profile.city;
+  msg('Profile saved.');
+  if(document.body.dataset.view==='account'){
+   location.hash='home';
+   const notice=$('profileNotice');
+   notice.textContent='Profile saved. Your search city is now '+profile.city+'.';
+   clearTimeout(profileNoticeTimer);
+   profileNoticeTimer=setTimeout(()=>{notice.textContent=''},6000);
+  }
+ }catch{msg('Could not confirm the save. Check your connection and try again.')}
+ finally{save.disabled=false}
+};
 $('logout').onclick=async()=>{const {error}=await db.auth.signOut();msg(error?error.message:'Logged out.');};
 let bizGeneration=0;
 async function loadBusiness(session){
