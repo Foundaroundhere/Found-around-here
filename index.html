@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-R3fqZL//CZEqH7KwSmnGlPXROhGPDHURFZr9l8hYB2g=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-vKV5VCryb4NBcw/sS9cHH8KLeZPZNLO7sGSO+H3m87U=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-mYypevhdLVqCYXxvCTVe++uCW3SGwu/xp/aYYyJxs2U=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-cm9uX6KbHqrzXSfYe/4ZDQpBj0YW6aptLrdyX0ryQkQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <!-- Refresh script SHA-256 values in the policy when editing inline scripts. -->
 <script>if(location.protocol==='http:'){location.replace('https://foundaroundhere.ca'+location.pathname+location.search+location.hash)}else if(window.self===window.top){document.documentElement.classList.add('standalone')}</script>
@@ -238,6 +238,12 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 .discover-chip{display:inline-flex;align-items:center;padding:9px 13px;border:1px solid #cbd5c1;border-radius:24px;background:#fff;color:#173e30;font-size:14px;text-decoration:none}
 .discover-all{font-weight:bold;border-color:#173e30}
 .discover-more{margin-top:22px;gap:12px 20px}.discover-more a{font-size:14px;font-weight:700;color:#173e30}
+#marketFilters summary{cursor:pointer;color:var(--green);font-weight:600}
+#marketplace .marketViews{gap:6px;justify-content:center}
+#marketplace .marketViews button{font-size:14px;padding:8px 10px}
+#marketHeading{margin:12px 0 0}
+#marketStatus{margin:5px 0}
+#marketResults{margin-top:12px}
 #marketplace,#deals{scroll-margin-top:86px}
 #results .card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;border-radius:16px}
 #results .card h3{font-size:21px;line-height:1.25;margin:0}
@@ -504,8 +510,8 @@ footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline
     </a>
   </div>
 </section>
-<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Check for duplicate business registrations before approval. Approval automatically awards the next available Founding 100 spot. Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Marketplace</h2><p class="subtitle">Buy and sell locally across Ontario.</p>
-<div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button type="button" id="marketSell">+ Sell an Item</button></div><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select><button type="button" id="marketHome">Latest listings</button></div><div class="controls"><input id="marketCity" aria-label="Marketplace city" placeholder="Filter by Ontario city (optional)"><select id="marketKind" aria-label="Listing type"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><div class="controls"><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
+<section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Check for duplicate business registrations before approval. Approval automatically awards the next available Founding 100 spot. Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Marketplace</h2>
+<div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button id="marketSearch">Search</button><button type="button" id="marketSell">+ Sell an Item</button></div><details id="marketFilters"><summary>Filter by category, city or type</summary><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|hoodie|sweater|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select></div><div class="controls"><input id="marketCity" aria-label="Marketplace city" placeholder="Filter by Ontario city (optional)"><select id="marketKind" aria-label="Listing type"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button type="button" id="applyMarket">Apply filters</button></div></details><div class="controls marketViews"><button type="button" id="marketHome">Latest</button><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
 <fieldset id="photoBox"><legend>Item photos</legend>
 <label for="pickPhotos">Add photos</label>
 <input id="pickPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp">
@@ -1052,6 +1058,7 @@ function listingCard(row){
 }
 let marketRows=[], marketMode='grid', marketIndex=0, marketGeneration=0, savedMarketIds=new Set();
 try { savedMarketIds=new Set(JSON.parse(localStorage.getItem('far-market-saved')||'[]')); } catch (_) {}
+function marketCount(rows){return rows.length?rows.length+(rows.length===1?' listing':' listings'):'No matching listings yet.';}
 function renderMarket(){
  const root=$('marketResults');root.replaceChildren();
  const rows=marketMode==='saved'?marketRows.filter(r=>savedMarketIds.has(String(r.id))):marketRows;
@@ -1061,7 +1068,7 @@ function renderMarket(){
  $('swipeControls').style.display=swipe?'flex':'none';
  root.style.gridTemplateColumns=swipe?'minmax(0,1fr)':'';
  marketIndex=Math.max(0,Math.min(marketIndex,rows.length-1));
- $('marketStatus').textContent=rows.length?(swipe?'Item '+(marketIndex+1)+' of '+rows.length:rows.length+' listings'):'No matching listings yet.';
+ $('marketStatus').textContent=(swipe&&rows.length?'Item '+(marketIndex+1)+' of '+rows.length:marketCount(rows))+marketWarning;
  $('marketSaved').textContent='Saved items ('+savedMarketIds.size+')';
  $('swipePrev').disabled=marketIndex<=0;
  $('swipeNext').disabled=marketIndex>=rows.length-1;
@@ -1080,11 +1087,17 @@ function moveMarket(delta){marketIndex=Math.max(0,Math.min(marketIndex+delta,mar
 function saveMarketCurrent(){const row=marketRows[marketIndex];if(!row)return;savedMarketIds.add(String(row.id));persistMarketSaved();moveMarket(1);}
 for(const [id,mode] of [['marketGrid','grid'],['marketSwipe','swipe'],['marketSaved','saved']])$(id).onclick=()=>{marketMode=mode;marketIndex=0;renderMarket();};
 $('swipePrev').onclick=()=>moveMarket(-1);$('swipeNext').onclick=()=>moveMarket(1);$('swipeSave').onclick=saveMarketCurrent;
-async function browseMarket(selectedId){
+let latestFeed=false,marketBusy=false,marketWarning='';
+function marketUnfiltered(){
+ return ['marketKeyword','marketCity','marketKind','marketCategory'].every(id=>!$(id).value.trim());
+}
+async function browseMarket(selectedId,quiet=false){
  if(!member)return;
  if(typeof selectedId!=='string'||!/^([\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12})$/i.test(selectedId))selectedId=null;
  const generation=++marketGeneration;
- $('marketResults').replaceChildren();$('marketStatus').textContent='Loading listings…';
+ latestFeed=!selectedId&&marketUnfiltered();
+ marketBusy=true;
+ if(!quiet){marketRows=[];marketWarning='';$('marketResults').replaceChildren();$('marketStatus').textContent='Loading listings…';}
  const city=$('marketCity').value.trim(),kind=$('marketKind').value;
  function feed(personal){
  let q=db.from(personal?'personal_items':'marketplace_listings').select('id,owner_id,title,kind,description,price_cad,city,contact_email,photo_paths,created_at'+(personal?'':',business_name')).eq('active',true).order('created_at',{ascending:false}).limit(100);
@@ -1096,8 +1109,14 @@ async function browseMarket(selectedId){
  }
  const [commercial,personal]=await Promise.all([feed(false),feed(true)]);
  if(generation!==marketGeneration||!member)return;
- if(commercial.error&&personal.error){$('marketStatus').textContent='Could not load listings. Please retry.';return;}
+ marketBusy=false;
+ if(quiet&&(!marketUnfiltered()||marketMode!=='grid'))return;
+ if(commercial.error&&personal.error){$('marketStatus').textContent='Could not refresh listings. Tap Latest to retry.';return;}
+ const warning=commercial.error?' Business listings unavailable.':personal.error?' Customer listings unavailable.':'';
  const data=[...(commercial.data||[]),...(personal.data||[]).map(personalRow)].sort((x,y)=>Date.parse(y.created_at)-Date.parse(x.created_at)).slice(0,100);
+ if(quiet&&warning&&marketRows.length){$('marketStatus').textContent='Could not refresh all listings. Tap Latest to retry.';return;}
+ if(quiet&&JSON.stringify(data)===JSON.stringify(marketRows)&&!warning&&!marketWarning&&$('marketStatus').textContent===marketCount(data))return;
+ marketWarning=warning;
  const keyword=$('marketKeyword').value.trim().toLowerCase(), cat=$('marketCategory').value;
  const patterns=Array.from($('marketCategory').options).map(o=>o.value).filter(v=>v&&!v.startsWith('@'));
  marketRows=(data||[]).filter(row=>{const hay=(row.title+' '+row.description).toLowerCase();if(keyword&&!hay.includes(keyword))return false;if(cat==='@service')return row.kind==='service';if(cat==='@other')return row.kind==='product'&&!patterns.some(p=>new RegExp(p,'i').test(hay));return !cat||(row.kind==='product'&&new RegExp(cat,'i').test(hay));});marketIndex=0;$('marketHeading').textContent=keyword||cat||city||$('marketKind').value?'Search results':'Recently posted';renderMarket();
@@ -1236,7 +1255,9 @@ $('listingForm').onsubmit=async e=>{e.preventDefault();if(!seller||working)retur
  if(removed.length)try{cleanupFailed=!!(await bucket.remove(removed)).error}catch{cleanupFailed=true}
  await loadSeller((await db.auth.getSession()).data.session,mode);
  $('sellerStatus').textContent='Published with '+paths.length+' photos. '+(cleanupFailed?'Some removed photos may still be accessible by link. ':'')+$('sellerStatus').textContent;
- await browseMarket();await browseDeals();
+ if(!old?.active&&!cleanupFailed&&location.hash==='#myPosts')location.hash='marketplace';
+ else await browseMarket();
+ await browseDeals();
  }catch(error){
  if(!attempted&&uploads.length)try{await bucket.remove(uploads)}catch{}
  if(error.message?.startsWith('Duplicate listing.')){
@@ -1248,10 +1269,31 @@ $('listingForm').onsubmit=async e=>{e.preventDefault();if(!seller||working)retur
  $('listingFeedback').textContent=attached?'Published. Refresh to see your changes.':(error.message||'Upload failed.')+(editing?' Your changes were not confirmed. Retry or reload to check My Listings.':'');
  }finally{working=false;button.disabled=false;$('pickPhotos').disabled=false}};
 
-$('marketSearch').onclick=browseMarket;
+function searchMarket(){marketMode='grid';browseMarket();}
+$('applyMarket').onclick=$('marketSearch').onclick=searchMarket;
 $('marketCategory').onchange=()=>{marketMode='grid';browseMarket();};
-$('marketKeyword').addEventListener('keydown',e=>{if(e.key==='Enter')browseMarket();});
-$('marketHome').onclick=()=>{for(const id of ['marketKeyword','marketCity','marketKind','marketCategory'])$(id).value='';marketMode='grid';browseMarket();};
+$('marketKeyword').addEventListener('keydown',e=>{if(e.key==='Enter')searchMarket();});
+function showLatest(){
+ if(!member)return;
+ for(const id of ['marketKeyword','marketCity','marketKind','marketCategory'])$(id).value='';
+ $('marketFilters').open=false;
+ if(new URLSearchParams(location.search).has('listing')){
+   const url=new URL(location.href);url.searchParams.delete('listing');url.hash='marketplace';history.replaceState(null,'',url);
+ }
+ searchMarket();
+}
+$('marketHome').onclick=showLatest;
+let restoringListing=false;
+window.addEventListener('hashchange',()=>{
+ if(location.hash==='#marketplace'&&!restoringListing)showLatest();
+ restoringListing=false;
+});
+document.querySelectorAll('a[href="#marketplace"]').forEach(a=>a.addEventListener('click',()=>{if(location.hash==='#marketplace')showLatest();}));
+function refreshLatest(){
+ if(member&&!document.hidden&&document.body.dataset.view==='marketplace'&&latestFeed&&!marketBusy&&marketMode==='grid'&&marketUnfiltered()&&!$('marketFilters').open)browseMarket(null,true);
+}
+document.addEventListener('visibilitychange',refreshLatest);
+setInterval(refreshLatest,30000);
 $('marketSell').onclick=()=>{location.hash='myPosts';$('myPosts').scrollIntoView({block:'start'})};
 db.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY'){++sellerGeneration;seller=null;clearPicked();$('sellerPanel').hidden=true;return;}
@@ -1367,7 +1409,7 @@ function applyAccess(session){
      loadFounders(currentUid);
      browseMarket(new URLSearchParams(location.search).get('listing'));browseDeals();
    }
-   if(resuming){const dest=resuming;resuming='';location.hash=dest;}
+   if(resuming){restoringListing=resuming==='marketplace'&&new URLSearchParams(location.search).has('listing');const dest=resuming;resuming='';location.hash=dest;}
  }else{
    resetJobs();++marketGeneration;++dealGeneration;marketRows=[];founderMap.clear();$('founderInfo').hidden=true;
    for(const id of ['marketResults','dealResults','results'])$(id).replaceChildren();
@@ -1425,7 +1467,7 @@ db.auth.onAuthStateChange((event,session)=>{
  openBtn.addEventListener('click',()=>setOpen(true));closeBtn.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));
  drawer.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('is-open'))setOpen(false);if(e.key==='Tab'&&drawer.classList.contains('is-open')){const focusable=[...drawer.querySelectorAll('a,button,input,summary')].filter(x=>x.getClientRects().length);const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
- document.getElementById('drawerMarketCategories').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>document.getElementById('marketCategory')?.focus(),80)};
+ document.getElementById('drawerMarketCategories').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>{document.getElementById('marketFilters').open=true;document.getElementById('marketCategory')?.focus()},80)};
  document.getElementById('drawerBusinessCategories').onclick=()=>{setOpen(false);location.hash='categories'};
  document.getElementById('drawerSetCity').onclick=()=>{const city=document.getElementById('drawerCity').value.trim();if(!city)return;const input=document.getElementById('city');if(input)input.value=city;setOpen(false);location.hash='directory';setTimeout(()=>document.getElementById('searchBtn')?.click(),80)};
  document.getElementById('drawerSell').onclick=()=>{setOpen(false);location.hash='myPosts'};
