@@ -300,7 +300,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <p class="subtitle">Explore Ontario parks, trails and marked trailheads, nearest first.</p>
 <div class="search-box">
 <form id="parkForm">
-<div class="controls"><button type="button" id="gpsParks">Use my location</button><input id="parkTown" placeholder="Or enter an Ontario town" aria-label="Ontario town or city" list="cities" maxlength="100" required><button id="townParks">Search town</button></div>
+<div class="controls"><button type="button" id="gpsParks">Use my location</button><input id="parkTown" placeholder="City or area (e.g. Etobicoke, Mississauga)" aria-label="Ontario town or city" list="cities" maxlength="100" required><button id="townParks">Search town</button></div>
 <div class="controls"><label>Search radius <select id="parkRange"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label>
 <label>Show <select id="parkType"><option value="">All places</option><option value="Park">Parks &amp; nature reserves</option><option value="Trail">Trails &amp; walking paths</option><option value="Trailhead">Marked trailheads</option></select></label>
 <input id="parkFilter" placeholder="Filter by park or trail name" aria-label="Filter by park or trail name"></div>
@@ -343,6 +343,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
       <datalist id="cities">
         <option value="Toronto">
         <option value="Mississauga">
+        <option value="Etobicoke">
         <option value="Brampton">
         <option value="Vaughan">
         <option value="Markham">
