@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-bpWXC4peRB/sZ4K6eYxI/mSrBEobYeB7ve/9TZsUAVg=' 'sha256-zSmJZup+dQXi/V+S7XnroVm+0gF347271hQ3cwSshTE=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-aabD1ZhHxJ1KA5fX30Pjg+P2RQ9069ZE/VzVMdvkUR0=' 'sha256-dZ8ItFJ08UWBoJuSVu6Pmmrlc9Z3pbmjY6y+9q+PF/Y=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-juWhyTtWgGOcANT8VPPwMIznjrIDjGgLVBBg6+GmBKw=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-vKV5VCryb4NBcw/sS9cHH8KLeZPZNLO7sGSO+H3m87U=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <!-- Refresh script SHA-256 values in the policy when editing inline scripts. -->
 <script>if(location.protocol==='http:'){location.replace('https://foundaroundhere.ca'+location.pathname+location.search+location.hash)}else if(window.self===window.top){document.documentElement.classList.add('standalone')}</script>
@@ -149,11 +149,14 @@ h2{margin:0 0 16px;letter-spacing:-.5px}
 [hidden]{display:none!important}
 @media(max-width:600px){header{padding:16px;gap:12px}nav{gap:4px 6px}nav a{font-size:13px;padding:7px 8px}.hero{padding:42px 18px}.hero-actions{flex-direction:column;gap:12px;max-width:340px}section{padding:32px 16px}h2{font-size:25px}.search-box{padding:18px;margin:18px auto}.controls{gap:12px}.controls>input,.controls>select,.controls>button{flex:1 1 100%;width:100%}.card{padding:18px}.grid{gap:14px}form button,.search-box>button{margin:6px 8px 6px 0}button+button,button+.btn,.btn+button,.btn+.btn{margin-left:0}#accountChoices .card button{width:100%;margin-right:0}}
 header nav{gap:10px;justify-content:flex-end}header nav a{border:1px solid #ffffff30;padding:10px 13px;white-space:nowrap}#address,#myPosts{scroll-margin-top:20px}#myPosts{max-width:950px;margin:28px auto}#myPostsHint{color:var(--green)}@media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px}header nav a{text-align:center;white-space:normal;padding:10px 6px}}
-/* Simple three-tab layout */
-header{position:sticky;top:0;z-index:10}header nav a[data-tab]{font-weight:700}header nav a[aria-current="page"]{background:var(--cream);color:var(--green)}
-body[data-view="marketplace"] main>section:not(#home):not(#marketplace):not(#deals),body[data-view="businesses"] main>section:not(#categories):not(#directory):not(#business),body[data-view="parks"] main>section:not(#parks),body[data-view="jobs"] main>section:not(#jobs),body[data-view="account"] main>section:not(#account):not(#business):not(#messages):not(#myPosts):not(#deals):not(#verification):not(#terms){display:none!important}
-body[data-view="businesses"] #business{display:none}body[data-view="account"] #deals{display:block}body[data-view="account"] #verification[hidden]{display:none!important}
-body[data-view="businesses"] #categories{padding-top:30px}body[data-view="marketplace"] #marketplace{padding-top:28px}body[data-view="account"] #account{padding-top:28px}
+header{position:sticky;top:0;z-index:10}
+main>section{display:none;scroll-margin-top:88px}
+body[data-view="home"] #home,body[data-view="marketplace"] #marketplace,
+body[data-view="businesses"] :is(#categories,#directory),
+body[data-view="account"] :is(#account,#business,#verification),
+body[data-view="parks"] #parks,body[data-view="jobs"] #jobs,
+body[data-view="terms"] #terms,body[data-view="deals"] #deals,
+body[data-view="messages"] #messages,body[data-view="myPosts"] #myPosts{display:block}
 #categories .category{cursor:pointer}#categories .category:focus-visible{outline:3px solid var(--olive)}
 @media(max-width:600px){header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}header nav a[data-tab]{font-size:12px;padding:9px 4px}header .brand{font-size:19px}}
 
@@ -242,27 +245,78 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 #results .card p:nth-child(2){font-weight:700;color:#48634d;background:#eef3e7;padding:5px 10px;border-radius:8px}
 #results .card a{margin:0!important;text-decoration:none;border-bottom:1px solid #71854a}
 @media(max-width:680px){.discovery{padding:28px 16px}.discovery-grid{grid-template-columns:1fr;gap:10px}.discover-tile{padding:15px;display:grid;grid-template-columns:36px 1fr;gap:5px 9px}.discover-tile .tile-icon{grid-row:span 3}.discover-tile strong{font-size:19px}.discover-tile span:not(.tile-icon){grid-column:2;font-size:14px}.discover-tile .tile-action{padding-top:4px}.discover-more{gap:12px}}
+/* Launch layout */
+body{font-family:system-ui,-apple-system,sans-serif}
+main{min-height:calc(100svh - 260px)}
+.site-header .brand{letter-spacing:-.5px;line-height:1.2}
+.site-header a:hover,.menu-icon-button:hover{background:#ffffff14}
+a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #95af60;outline-offset:3px}
+.discovery{padding:clamp(28px,5vw,70px) 6%;background:linear-gradient(150deg,#e4eedb,#faf7ed 68%)}
+.discovery h1{max-width:850px;letter-spacing:-.04em}
+.discovery-grid{gap:18px}
+.discover-tile{box-shadow:0 4px 12px #173e3008}
+.discover-chip:hover,.discover-chip:focus-visible{background:#e5edda;border-color:#567549}
+.discover-more a,#parkMapLink,#mapsFallback{color:var(--green);text-underline-offset:4px}
+.discover-more a{padding:8px 0}
+.discovery .guestActions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-size:15px;margin:22px 0}
+body:not(.guest) .guestActions,body.guest .memberLinks{display:none}
+.discovery .founding{max-width:none;text-align:left;margin:30px 0 0;background:#fff9;border:1px solid #d7dfce;font-size:15px}
+.founding a{margin-left:0}
+#requiredNotice,.memberLinks{margin:12px auto;max-width:950px;justify-content:center}
+#account .search-box{max-width:820px}
+#authForm .controls,#profileForm .controls{align-items:stretch}
+#accountChoices{border-top:1px solid #dbe4d7;padding-top:22px}
+#accountChoices h3{margin-bottom:0}
+#accountStatus:not(:empty),#listingFeedback:not(:empty){background:#eef4e8;padding:12px 16px;border-radius:10px;overflow-wrap:anywhere}
+#terms,#messages{max-width:980px;margin:auto;overflow-wrap:anywhere}
+#messages select,#messages textarea{max-width:100%;min-width:0}
+#messages textarea{display:block;width:100%;margin:16px 0}
+#msgHistory{max-height:45vh;overflow:auto}
+#marketplace .controls,#listingForm .controls,#bizForm .controls{margin:14px 0}
+#marketResults .card,#sellerResults .card,#dealResults .card{border-radius:16px}
+#marketResults .card h3,#sellerResults .card h3{margin:12px 0 4px}
+#marketResults .card a:not(.btn){text-underline-offset:4px}
+#marketResults .card p,#sellerResults .card p{margin:8px 0}
+#myPosts{padding-inline:16px}
+#listingOffer,#photoBox,.controls>label{min-width:0;max-width:100%}
+#parkForm label select{display:block;min-width:0;width:100%}
+footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline-block;padding:5px}
+@media(max-width:680px){
+ .discovery{padding:30px 16px}.discovery-grid{gap:10px}
+ .discovery h1{font-size:34px}.discovery .discovery-lead{font-size:16px;line-height:1.5}
+ .discovery .guestActions .btn,#parkForm label,#marketplace label,#listingOffer label{width:100%}
+ #accountChoices{grid-template-columns:1fr}
+ #authForm button,#profileForm button,#listingForm .controls input,#listingForm .controls select{width:100%;margin:5px 0}
+ #authForm .controls>input,#profileForm .controls>input{flex:1 1 100%}
+ #listingForm fieldset{margin-inline:0;padding:10px}
+ #listingForm input,#listingForm select,#listingForm textarea{min-width:0}
+ #marketplace .controls{gap:9px}
+ .site-header .brand{font-size:clamp(14px,4vw,18px)}
+ .site-header{gap:9px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-drawer{transition:none}}
 </style>
 </head>
-<body class="guest">
+<body class="guest" data-view="home">
 
 <header class="site-header">
   <button type="button" id="menuOpen" class="menu-icon-button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="siteDrawer">☰</button>
-  <a class="brand" href="#marketplace" style="color:inherit;text-decoration:none">📍 FOUND Around Here</a>
+  <a class="brand" href="#home" style="color:inherit;text-decoration:none">📍 FOUND Around Here</a>
   <a href="#account" class="account-shortcut" aria-label="My Account">Account</a>
 </header>
 <div id="menuBackdrop" class="menu-backdrop" hidden></div>
 <aside id="siteDrawer" class="site-drawer" aria-label="Site navigation" aria-hidden="true" inert>
   <div class="drawer-heading"><strong>Explore Found Around Here</strong><button type="button" id="menuClose" aria-label="Close navigation menu">✕</button></div>
   <nav aria-label="Main navigation">
-    <a href="#marketplace" data-tab="marketplace">🏠 Discover &amp; Marketplace</a>
-    <a href="#deals">🏷️ Local Deals</a>
+    <a href="#home" data-tab="home">🏠 Discover</a>
+    <a href="#marketplace" data-tab="marketplace">🛍️ Marketplace</a>
+    <a href="#deals" data-tab="deals">🏷️ Local Deals</a>
     <a href="#directory" data-tab="businesses">🏪 Find businesses</a>
     <a href="#parks" data-tab="parks">🌲 Parks &amp; Hiking</a>
     <a href="#jobs" data-tab="jobs">💼 Local Jobs</a>
     <a href="#account" data-tab="account">👤 My Account</a>
-    <a href="#business">Business registration</a><a href="#myPosts">📦 My Listings</a>
-    <a href="#messages">💬 Messages</a>
+    <a href="#business">Business registration</a><a href="#myPosts" data-tab="myPosts">📦 My Listings</a>
+    <a href="#messages" data-tab="messages">💬 Messages</a>
   </nav>
   <details><summary>Browse Categories</summary><button type="button" id="drawerMarketCategories">Marketplace categories</button><button type="button" id="drawerBusinessCategories">Business categories</button></details>
   <div class="drawer-location"><label for="drawerCity">Choose a city</label><input id="drawerCity" list="cities" placeholder="Ontario city"><button type="button" id="drawerSetCity">Search this city</button></div>
@@ -273,25 +327,27 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <section class="hero discovery" id="home" aria-labelledby="discoverTitle">
   <div class="discovery-inner">
     <p class="eyebrow">ONTARIO · SUPPORT LOCAL</p>
-    <h1 id="discoverTitle">Find something great around here.</h1>
-    <p class="discovery-lead">Discover nearby businesses, local offers and marketplace finds in your community.</p>
+    <h1 id="discoverTitle">Explore your corner of Ontario.</h1>
+    <p class="discovery-lead">Find a local business, browse deals or see what your neighbours are selling.</p>
     <div class="discovery-grid">
       <a class="discover-tile discover-primary" href="#directory"><span class="tile-icon" aria-hidden="true">📍</span><strong>Nearby businesses</strong><span>Find shops, trades and services by city, name or category.</span><span class="tile-action">Find businesses →</span></a>
       <a class="discover-tile" href="#deals"><span class="tile-icon" aria-hidden="true">🏷️</span><strong>Local deals</strong><span>Explore active offers from approved businesses.</span><span class="tile-action">Explore offers →</span></a>
       <a class="discover-tile" href="#marketplace"><span class="tile-icon" aria-hidden="true">🛍️</span><strong>Marketplace</strong><span>Buy and sell products and discover local services.</span><span class="tile-action">Browse listings →</span></a>
     </div>
     <h2 class="discover-heading">Browse by category</h2>
-    <p class="discover-note">Open business categories to filter results around your city.</p>
+    <p class="discover-note">Choose a category, then search your city.</p>
     <div class="discover-chips" aria-label="Business categories">
-      <span class="discover-chip">🍽️ Food &amp; cafés</span>
-      <span class="discover-chip">🔨 Trades</span>
-      <span class="discover-chip">🏡 Home services</span>
-      <span class="discover-chip">🛍️ Shops</span>
-      <span class="discover-chip">💇 Beauty</span>
-      <span class="discover-chip">🚗 Automotive</span>
+      <a href="#directory" class="discover-chip" data-category="restaurants">🍽️ Food &amp; cafés</a>
+      <a href="#directory" class="discover-chip" data-category="construction">🔨 Trades</a>
+      <a href="#directory" class="discover-chip" data-category="home">🏡 Home services</a>
+      <a href="#directory" class="discover-chip" data-category="shopping">🛍️ Shops</a>
+      <a href="#directory" class="discover-chip" data-category="beauty">💇 Beauty</a>
+      <a href="#directory" class="discover-chip" data-category="automotive">🚗 Automotive</a>
       <a class="discover-chip discover-all" href="#categories">All categories →</a>
     </div>
     <div class="discover-more"><a href="#parks">🌲 Parks &amp; hiking</a><a href="#jobs">💼 Local jobs</a><a href="#business">Own a business? Register free →</a></div>
+    <p class="guestActions"><a class="btn" href="#account">Log in or join free</a> A free account unlocks searches, listings and messages.</p>
+    <div class="founding"><strong>Founding 100 • Two years free</strong>All approved businesses can advertise and post jobs for free during launch. The first 100 keep both benefits for at least two years, even if pricing changes.<br><span id="foundCount" role="status" hidden></span><a href="#business">Register your business →</a></div>
   </div>
 </section>
 
@@ -300,13 +356,13 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <p class="subtitle">Explore Ontario parks, trails and marked trailheads, nearest first.</p>
 <div class="search-box">
 <form id="parkForm">
-<div class="controls"><button type="button" id="gpsParks">Use my location</button><input id="parkTown" placeholder="City or area (e.g. Etobicoke, Mississauga)" aria-label="Ontario town or city" list="cities" maxlength="100" required><button id="townParks">Search town</button></div>
+<div class="controls"><button type="button" id="gpsParks">Use my location</button><input id="parkTown" placeholder="City or area, e.g. Etobicoke" aria-label="Ontario town or city" list="cities" maxlength="100" required><button id="townParks">Find parks</button></div>
 <div class="controls"><label>Search radius <select id="parkRange"><option value="2">2 km</option><option value="5" selected>5 km</option><option value="10">10 km</option><option value="20">20 km</option></select></label>
 <label>Show <select id="parkType"><option value="">All places</option><option value="Park">Parks &amp; nature reserves</option><option value="Trail">Trails &amp; walking paths</option><option value="Trailhead">Marked trailheads</option></select></label>
 <input id="parkFilter" placeholder="Filter by park or trail name" aria-label="Filter by park or trail name"></div>
 </form>
 <p class="outdoorNote">Location is optional. An approximate search area goes to the map provider. Your precise location stays in this tab. Changing the radius requires a new search.</p>
-<p id="parkStatus" role="status">Choose your location or search a town to begin.</p>
+<a id="parkMapLink" target="_blank" rel="noopener noreferrer" hidden>Explore this area on Google Maps ↗</a><p id="parkStatus" role="status">Choose your location or search a town to begin.</p>
 </div>
 <p class="outdoorNote">Distances are straight-line estimates to mapped features. A nearby trail segment or park boundary may have no entrance. Check access and closures before visiting.</p>
 <div id="parkGrid" class="grid"></div><button id="moreParks" hidden>Show more places</button>
@@ -328,7 +384,8 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <p id="jobFeedback" role="status"></p><p id="jobCount" role="status"></p>
 </div><div id="jobCards" class="grid"></div>
 </section>
-<section id="account"><h2 id="accountTitle">My Account</h2><div id="requiredNotice" tabindex="-1" role="alert" hidden><strong>Account required</strong>Create a free account or log in to search, browse listings and message businesses. No credit card needed.</div><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Post up to 10 personal items with photos for free, find local services and message businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account — Free</h3><p>Promote products, services and deals and post jobs for free after business verification.</p><button type="button" id="businessChoice">Create business account</button></div></div><p id="authMode">Already registered? Log in below.</p><div class="controls"><input id="email" type="email" placeholder="Email address" required autocomplete="email"><input id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><div id="termsConsent" hidden><label><input type="checkbox" id="acceptTerms" style="min-width:0"> I have read and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use and Community Standards</a>, including reporting and potential legal action for unlawful content.</label></div><p><button type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="reset">Forgot password?</button></p></form><div id="address"><form id="profileForm" hidden><h3>My address &amp; search location</h3><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form></div><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
+<section id="account"><h2 id="accountTitle">My Account</h2>
+<div class="memberLinks discover-chips"><a class="discover-chip" href="#myPosts">My listings</a><a class="discover-chip" href="#messages">Messages</a><a class="discover-chip" href="#business">Business registration</a></div><div id="requiredNotice" tabindex="-1" role="alert" hidden><strong>Account required</strong>Create a free account or log in to search, browse listings and message businesses. No credit card needed.</div><div class="search-box"><p id="accountStatus" role="status" aria-live="polite"></p><form id="authForm"><div id="loginArea"><p id="authMode">Log in with your email and password.</p></div><div class="controls"><input aria-label="Email address" id="email" type="email" placeholder="Email address" required autocomplete="email"><input aria-label="Password" id="password" type="password" placeholder="Password (8+ characters)" minlength="8" required autocomplete="current-password"></div><div id="termsConsent" hidden><label><input type="checkbox" id="acceptTerms" style="min-width:0"> I have read and agree to the <a href="#terms" target="_blank" rel="noopener">Terms of Use and Community Standards</a>, including reporting and potential legal action for unlawful content.</label></div><p><button id="loginButton" type="submit">Log in</button> <button type="button" id="register" hidden>Create account</button> <button type="button" id="backLogin" hidden>Back to login</button> <button type="button" id="reset">Forgot password?</button></p><div id="accountChoices" class="grid"><div class="card"><h3>Customer account — Free</h3><p>Post up to 10 personal items with photos for free, find local services and message businesses.</p><button type="button" id="customerChoice">Create customer account</button></div><div class="card"><h3>Business account — Free</h3><p>Promote products, services and deals and post jobs for free after business verification.</p><button type="button" id="businessChoice">Create business account</button></div></div></form><div id="address"><form id="profileForm" hidden><h3>My address &amp; search location</h3><div class="controls"><input id="displayName" placeholder="Your name" autocomplete="name"><input id="street" placeholder="Street address (optional)" autocomplete="street-address"><input id="profileCity" placeholder="Ontario city" required autocomplete="address-level2"><input id="postal" placeholder="Postal code" required autocomplete="postal-code" pattern="[A-Za-z][0-9][A-Za-z] ?[0-9][A-Za-z][0-9]"></div><p>Your address is private. Nearby searches use your postal code and city, not your street address. Default radius: 20 km.</p><button type="submit">Save profile</button> <button type="button" id="logout">Log out</button></form></div><form id="recoveryForm" hidden><input id="newPassword" type="password" minlength="8" required placeholder="New password" autocomplete="new-password"><button>Update password</button></form></div></section><section id="directory">
   <h2>Find Local Businesses &amp; Services</h2>
   <p class="subtitle">
     Search by company name, Ontario city or category. GTA searches show the nearest matches first, then expand across the region.
@@ -337,7 +394,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
   <div class="search-box">
     <div class="controls">
       <input id="companyName" maxlength="100" placeholder="Company name (optional)" aria-label="Company name">
-      <input id="city" list="cities"
+      <input id="city" aria-label="Ontario city" list="cities"
         placeholder="Ontario city (optional for name search)"
         value="Toronto">
       <datalist id="cities">
@@ -378,7 +435,7 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
         <option value="Orangeville">
       </datalist>
 
-      <select id="category">
+      <select id="category" aria-label="Business category">
         <option value="all">All Businesses</option>
         <option value="restaurants">Restaurants & Cafes</option>
         <option value="shopping">Shopping & Retail</option>
@@ -447,18 +504,18 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
   </div>
 </section>
 <section id="verification" hidden><h2>Business Verification</h2><div class="search-box"><p>Check for duplicate business registrations before approval. Approval automatically awards the next available Founding 100 spot. Review the business identity and Ontario operations independently before approval. Approval does not automatically publish a directory listing.</p><button id="reviewRefresh">Refresh applications</button><p id="reviewStatus" role="status"></p><div id="reviewList"></div></div></section><section id="marketplace"><h2>Marketplace</h2><p class="subtitle">Buy and sell locally across Ontario.</p>
-<div class="founding"><strong>Founding 100 • Two years free</strong>All approved businesses can advertise and post jobs for free during launch. The first 100 keep both benefits for at least two years, even if pricing changes.<br><span id="foundCount" role="status" hidden></span><a href="#business">Register your business →</a><a href="#jobs">Local jobs →</a></div><div class="bizShortcut"><a href="#directory">Find businesses &amp; services →</a><span>Search Ontario by city, category or name</span><a href="#parks">Parks &amp; Hiking →</a></div><div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button type="button" id="marketSell">+ Sell an Item</button></div><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select><button type="button" id="marketHome">Latest listings</button></div><div class="controls"><input id="marketCity" placeholder="Filter by Ontario city (optional)"><select id="marketKind"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><div class="controls"><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
+<div class="search-box"><div class="controls"><input id="marketKeyword" placeholder="Search marketplace" aria-label="Search marketplace"><button type="button" id="marketSell">+ Sell an Item</button></div><div class="controls"><label for="marketCategory">Categories</label><select id="marketCategory"><option value="">All categories</option><option value="furniture|sofa|couch|table|chair|dresser|bed|cabinet">Furniture</option><option value="electronics|phone|computer|laptop|tv|tablet|camera">Electronics</option><option value="tool|drill|saw|equipment|compressor|welder">Tools & equipment</option><option value="vehicle|car|truck|motorcycle|tire|wheel|automotive">Vehicles & automotive</option><option value="garden|patio|lawn|home|decor|appliance">Home & garden</option><option value="clothing|shirt|shoe|jacket|dress|bag|watch">Clothing & accessories</option><option value="baby|child|kids|toy|stroller|crib">Baby & kids</option><option value="sport|bike|bicycle|camping|fitness|golf">Sports & outdoors</option><option value="lumber|wood|brick|concrete|tile|building material">Building materials</option><option value="book|game|music|movie|collectible">Books & entertainment</option><option value="@service">Business services</option><option value="@other">Other</option></select><button type="button" id="marketHome">Latest listings</button></div><div class="controls"><input id="marketCity" aria-label="Marketplace city" placeholder="Filter by Ontario city (optional)"><select id="marketKind" aria-label="Listing type"><option value="">All listings</option><option value="service">Services</option><option value="product">Products</option></select><button id="marketSearch">Find listings</button></div><h3 id="marketHeading">Recently posted</h3><p id="marketStatus" role="status"></p><div class="controls"><button type="button" id="marketGrid">Grid view</button><button type="button" id="marketSwipe">Swipe view</button><button type="button" id="marketSaved">Saved items</button></div><p id="swipeHint" hidden>Swipe up to save · Right for next · Left for previous. Or use the buttons.</p><div id="marketResults" class="grid"></div><div id="swipeControls" class="controls" hidden style="display:none"><button type="button" id="swipePrev">← Previous</button><button type="button" id="swipeSave">↑ Save item</button><button type="button" id="swipeNext">Next →</button></div></div></section><section id="myPosts"><h3>My Posts</h3><p id="myPostsHint">Sign in to sell an item and add photos.</p><div id="sellerPanel" class="search-box" hidden><h3>Manage your listings</h3><select id="sellAs" aria-label="Sell as" hidden><option value="business">Business listings</option><option value="personal">Personal items</option></select><p id="sellerNote">Advertising and job postings are free during launch. Your business contact email will appear publicly on active listings.</p><p id="sellerStatus" role="status"></p><form id="listingForm">
 <fieldset id="photoBox"><legend>Item photos</legend>
 <label for="pickPhotos">Add photos</label>
 <input id="pickPhotos" type="file" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="photoHelp">
 <p id="photoHelp">Choose up to 5 JPEG, PNG or WebP photos, up to 15 MB each. The first photo is the cover. Photos are public to anyone with the photo link. Avoid private information.</p>
 <div id="previews"></div><p id="photoFeedback" role="status"></p></fieldset>
-<div id="personalFields" hidden><label>Ontario city<input id="itemCity" maxlength="90" minlength="2" list="cities"></label><label>Contact email shown to signed-in buyers<input id="itemEmail" type="email" maxlength="254" autocomplete="off"></label></div><p><button type="button" id="listingHelp" aria-expanded="false" aria-controls="listingExample">Help / Example</button></p><div id="listingExample" hidden><strong>Example listing</strong><p>Title: Concrete Sidewalk Installation</p><p>Type: Service</p><p>Description: Professional concrete sidewalk and driveway installation across the GTA.</p><p>Pricing: Request a quote, or enter a fixed price in CAD.</p><p>Optional discount: enter sale price, start and expiry dates, and a promo code (3–30 letters, numbers or hyphens).</p></div><div class="controls"><input name="title" placeholder="Listing title (min. 5 characters)" required minlength="5" maxlength="150" aria-describedby="titleCount"><small id="titleCount">0 characters · minimum 5, maximum 150</small><select name="kind" required><option value="">Choose listing type</option><option value="service">Service</option><option value="product">Product</option></select><select name="pricing_mode" required><option value="">Choose pricing</option><option value="fixed">Set a price</option><option value="quote">Request a quote</option></select><input name="price_cad" type="number" min="0" max="9999999999" step=".01" placeholder="Price CAD (required for set price)"></div><p><textarea name="description" required minlength="20" maxlength="3000" aria-describedby="descriptionCount" rows="4" style="width:100%" placeholder="Description (min. 20 characters)"></textarea><small style="display:block">Use a unique description for each item. To update or relist an item, edit its original listing below.</small><small id="descriptionCount">0 characters · minimum 20, maximum 3000</small></p><fieldset id="listingOffer" style="border:1px solid #bbb;border-radius:8px;margin:12px 0;padding:12px"><legend>Optional exclusive offer</legend><p>Enter all four fields to offer a discount, or leave them all blank. Dates use your device's local time. Use a genuine regular price above.</p><div class="controls"><label>Sale price (CAD)<input name="deal_price" type="number" min="0" max="9999999999" step=".01"></label><label>Starts<input name="deal_start" type="datetime-local"></label><label>Expires<input name="deal_end" type="datetime-local"></label><label>Promo code<input name="deal_code" maxlength="30" pattern="[A-Za-z0-9-]{3,30}" placeholder="LOCAL20 (3–30 characters)"></label></div></fieldset><button type="submit" id="publishItem">Publish listing</button><p role="status" id="listingFeedback"></p><button type="button" id="cancelListing" hidden>Cancel edit</button></form><div id="sellerResults"></div></div></section><section id="deals"><h2>Exclusive Local Deals</h2><p class="subtitle">Discover special offers from approved local businesses. Redeem directly with the seller.</p><div class="search-box"><div class="controls"><input id="dealCity" placeholder="Ontario city (optional)"><button id="dealSearch">Find deals</button></div><p id="dealStatus" role="status"></p><div id="dealResults" class="grid"></div></div></section><section id="messages"><h2>Private Messages</h2><p>Message verified businesses for free.</p><div class="search-box"><p id="msgStatus">Sign in to message businesses.</p><div id="msgPanel" hidden><select id="msgTarget"></select><button id="msgRefresh">Refresh</button><div id="msgHistory"></div><form id="msgForm"><textarea id="msgBody" required maxlength="2000" placeholder="Your message"></textarea><button>Send</button></form></div></div></section><section id="terms"><h2>Terms of Use &amp; Community Standards</h2><p>Version 2.2 — December 17, 2026</p><h3>1. Agreement and eligibility</h3><p>These terms govern Found Around Here’s website, marketplace, directory, listings and messaging. By registering you agree to these terms and the community and listing rules below. You must be at least 18 to register, and authorized to act for any business you represent. Provide accurate information, protect your credentials and promptly report unauthorized access. Do not impersonate others or evade account restrictions.</p><h3>2. Marketplace and business accounts</h3><p>Found Around Here connects local buyers and sellers. Personal accounts are for personal item sales; commercial advertising and service listings require an eligible business account. Businesses must maintain applicable licences, insurance and qualifications and accurately describe their identity. Verification is not an endorsement or guarantee. These rules apply to every member.</p><h3>3. Listing standards</h3><p>List only goods you are entitled to sell and services you are qualified to provide. Use accurate descriptions, genuine representative photographs, clear Canadian-dollar pricing, appropriate categories and truthful locations. Disclose material defects and relevant conditions. Do not post duplicates, misleading discounts, bait-and-switch offers, unrelated keywords, fake reviews or spam. Comply with applicable Canadian, provincial and municipal laws.</p><h3>4. Prohibited goods and services</h3><p>Do not advertise weapons or ammunition, explosives, controlled drugs, cannabis, tobacco or vaping products, alcohol, prescription medicines, stolen or counterfeit goods, recalled or unsafe products, personal data, fraudulent documents, sexual services, gambling services, human remains or body parts, or illegally traded wildlife. We may restrict additional categories for safety or legal reasons. Do not offer services involving exploitation, discrimination or unlawful conduct.</p><h3>5. Images, messages and community conduct</h3><p>All content, including photographs, profile images, listings, links and private messages, must be suitable for a general audience. Nudity, pornography, sexual exploitation, child sexual abuse material, non-consensual intimate imagery, graphic violence, threats, hate speech, harassment, doxxing and unlawful discriminatory content are prohibited. Do not share another person's private information or images without necessary permission. Do not solicit unsolicited marketing, phishing, advance-fee scams or fraudulent payments.</p><h3>6. Reporting, enforcement and legal action</h3><p>Report suspected violations to <a href="mailto:hello@foundaroundhere.ca">hello@foundaroundhere.ca</a> with the listing link and a brief explanation. Do not download or redistribute suspected illegal sexual imagery. We may investigate, restrict visibility, remove content, issue warnings, suspend or terminate accounts and prevent re-registration. Serious violations may warrant immediate action without prior notice. We may preserve relevant evidence and disclose information to competent authorities when required or permitted by law, and pursue available legal remedies where appropriate. Not every policy violation is a criminal offence. Users may request reconsideration through the same contact address. We do not guarantee advance screening or detection of every violation.</p><h3>7. Transactions and safety</h3><p>Unless expressly stated otherwise, transactions are between buyers and sellers; Found Around Here is not the seller, escrow agent or guarantor. Users are responsible for checking goods, credentials, payment arrangements, delivery, warranties and applicable taxes. Meet safely, avoid suspicious payment requests and report suspected fraud. Contact emergency services for immediate danger.</p><h3>8. Free launch and Founding 100</h3><p>Accounts, searches and messaging are free. Approved businesses can advertise and post jobs for free during launch. The first 100 approved businesses receive at least two years of free advertising and job postings from enrolment, one spot per business. Suspension or loss of verification restricts access and does not restart the two years. There is no automatic charge when the offer ends. Any future paid plan requires separate consent.</p><h3>9. Content ownership and intellectual property</h3><p>You retain ownership of your content and grant Found Around Here a non-exclusive, royalty-free licence to host, reproduce, display and format it as needed to operate the service while it is posted, with reasonable retention for backups and lawful obligations. You confirm that you have the necessary rights. Report infringement with identification of the protected work, listing location and your contact details. Do not copy platform branding or other users’ content without permission.</p><h3>10. Platform security and availability</h3><p>Do not scrape personal information, send malware, interfere with systems, bypass access controls or use unauthorized automation. Features may change or be unavailable. To the extent permitted by law, the platform is provided without guarantees of uninterrupted availability, listing accuracy or transaction outcomes. Nothing excludes liability or consumer rights that cannot lawfully be excluded.</p><h3>11. Privacy and legal rights</h3><p>Account and listing information is used to operate the service, facilitate communication, maintain security and respond to lawful requests. Public listings may be visible to others. Do not include sensitive personal information in listings. Contact us for privacy questions or access and correction requests. These terms are subject to Ontario law and applicable Canadian federal law, without limiting mandatory consumer rights or access to competent courts.</p><h3>12. Changes and contact</h3><p>We may revise these terms and will provide notice of material changes as required by law. Changes do not remove rights already accrued. Questions, reports and appeals: <a href="mailto:hello@foundaroundhere.ca">hello@foundaroundhere.ca</a>.</p></section></main>
+<div id="personalFields" hidden><label>Ontario city<input id="itemCity" maxlength="90" minlength="2" list="cities"></label><label>Contact email shown to signed-in buyers<input id="itemEmail" type="email" maxlength="254" autocomplete="off"></label></div><p><button type="button" id="listingHelp" aria-expanded="false" aria-controls="listingExample">Help / Example</button></p><div id="listingExample" hidden><strong>Example listing</strong><p>Title: Concrete Sidewalk Installation</p><p>Type: Service</p><p>Description: Professional concrete sidewalk and driveway installation across the GTA.</p><p>Pricing: Request a quote, or enter a fixed price in CAD.</p><p>Optional discount: enter sale price, start and expiry dates, and a promo code (3–30 letters, numbers or hyphens).</p></div><div class="controls"><input name="title" placeholder="Listing title (min. 5 characters)" required minlength="5" maxlength="150" aria-describedby="titleCount"><small id="titleCount">0 characters · minimum 5, maximum 150</small><select name="kind" required><option value="">Choose listing type</option><option value="service">Service</option><option value="product">Product</option></select><select name="pricing_mode" required><option value="">Choose pricing</option><option value="fixed">Set a price</option><option value="quote">Request a quote</option></select><input name="price_cad" type="number" min="0" max="9999999999" step=".01" placeholder="Price CAD (required for set price)"></div><p><textarea name="description" required minlength="20" maxlength="3000" aria-describedby="descriptionCount" rows="4" style="width:100%" placeholder="Description (min. 20 characters)"></textarea><small style="display:block">Use a unique description for each item. To update or relist an item, edit its original listing below.</small><small id="descriptionCount">0 characters · minimum 20, maximum 3000</small></p><fieldset id="listingOffer" style="border:1px solid #bbb;border-radius:8px;margin:12px 0;padding:12px"><legend>Optional exclusive offer</legend><p>Enter all four fields to offer a discount, or leave them all blank. Dates use your device's local time. Use a genuine regular price above.</p><div class="controls"><label>Sale price (CAD)<input name="deal_price" type="number" min="0" max="9999999999" step=".01"></label><label>Starts<input name="deal_start" type="datetime-local"></label><label>Expires<input name="deal_end" type="datetime-local"></label><label>Promo code<input name="deal_code" maxlength="30" pattern="[A-Za-z0-9-]{3,30}" placeholder="LOCAL20 (3–30 characters)"></label></div></fieldset><button type="submit" id="publishItem">Publish listing</button><p role="status" id="listingFeedback"></p><button type="button" id="cancelListing" hidden>Cancel edit</button></form><div id="sellerResults"></div></div></section><section id="deals"><h2>Exclusive Local Deals</h2><p class="subtitle">Discover special offers from approved local businesses. Redeem directly with the seller.</p><div class="search-box"><div class="controls"><input id="dealCity" aria-label="Deals city" placeholder="Ontario city (optional)"><button id="dealSearch">Find deals</button></div><p id="dealStatus" role="status"></p><div id="dealResults" class="grid"></div></div></section><section id="messages"><h2>Private Messages</h2><p>Message verified businesses for free.</p><div class="search-box"><p id="msgStatus">Sign in to message businesses.</p><div id="msgPanel" hidden><select id="msgTarget" aria-label="Conversation"></select><button id="msgRefresh">Refresh</button><div id="msgHistory"></div><form id="msgForm"><textarea id="msgBody" aria-label="Message" required maxlength="2000" placeholder="Your message"></textarea><button>Send</button></form></div></div></section><section id="terms"><h2>Terms of Use &amp; Community Standards</h2><p>Version 2.2 — December 17, 2026</p><h3>1. Agreement and eligibility</h3><p>These terms govern Found Around Here’s website, marketplace, directory, listings and messaging. By registering you agree to these terms and the community and listing rules below. You must be at least 18 to register, and authorized to act for any business you represent. Provide accurate information, protect your credentials and promptly report unauthorized access. Do not impersonate others or evade account restrictions.</p><h3>2. Marketplace and business accounts</h3><p>Found Around Here connects local buyers and sellers. Personal accounts are for personal item sales; commercial advertising and service listings require an eligible business account. Businesses must maintain applicable licences, insurance and qualifications and accurately describe their identity. Verification is not an endorsement or guarantee. These rules apply to every member.</p><h3>3. Listing standards</h3><p>List only goods you are entitled to sell and services you are qualified to provide. Use accurate descriptions, genuine representative photographs, clear Canadian-dollar pricing, appropriate categories and truthful locations. Disclose material defects and relevant conditions. Do not post duplicates, misleading discounts, bait-and-switch offers, unrelated keywords, fake reviews or spam. Comply with applicable Canadian, provincial and municipal laws.</p><h3>4. Prohibited goods and services</h3><p>Do not advertise weapons or ammunition, explosives, controlled drugs, cannabis, tobacco or vaping products, alcohol, prescription medicines, stolen or counterfeit goods, recalled or unsafe products, personal data, fraudulent documents, sexual services, gambling services, human remains or body parts, or illegally traded wildlife. We may restrict additional categories for safety or legal reasons. Do not offer services involving exploitation, discrimination or unlawful conduct.</p><h3>5. Images, messages and community conduct</h3><p>All content, including photographs, profile images, listings, links and private messages, must be suitable for a general audience. Nudity, pornography, sexual exploitation, child sexual abuse material, non-consensual intimate imagery, graphic violence, threats, hate speech, harassment, doxxing and unlawful discriminatory content are prohibited. Do not share another person's private information or images without necessary permission. Do not solicit unsolicited marketing, phishing, advance-fee scams or fraudulent payments.</p><h3>6. Reporting, enforcement and legal action</h3><p>Report suspected violations to <a href="mailto:hello@foundaroundhere.ca">hello@foundaroundhere.ca</a> with the listing link and a brief explanation. Do not download or redistribute suspected illegal sexual imagery. We may investigate, restrict visibility, remove content, issue warnings, suspend or terminate accounts and prevent re-registration. Serious violations may warrant immediate action without prior notice. We may preserve relevant evidence and disclose information to competent authorities when required or permitted by law, and pursue available legal remedies where appropriate. Not every policy violation is a criminal offence. Users may request reconsideration through the same contact address. We do not guarantee advance screening or detection of every violation.</p><h3>7. Transactions and safety</h3><p>Unless expressly stated otherwise, transactions are between buyers and sellers; Found Around Here is not the seller, escrow agent or guarantor. Users are responsible for checking goods, credentials, payment arrangements, delivery, warranties and applicable taxes. Meet safely, avoid suspicious payment requests and report suspected fraud. Contact emergency services for immediate danger.</p><h3>8. Free launch and Founding 100</h3><p>Accounts, searches and messaging are free. Approved businesses can advertise and post jobs for free during launch. The first 100 approved businesses receive at least two years of free advertising and job postings from enrolment, one spot per business. Suspension or loss of verification restricts access and does not restart the two years. There is no automatic charge when the offer ends. Any future paid plan requires separate consent.</p><h3>9. Content ownership and intellectual property</h3><p>You retain ownership of your content and grant Found Around Here a non-exclusive, royalty-free licence to host, reproduce, display and format it as needed to operate the service while it is posted, with reasonable retention for backups and lawful obligations. You confirm that you have the necessary rights. Report infringement with identification of the protected work, listing location and your contact details. Do not copy platform branding or other users’ content without permission.</p><h3>10. Platform security and availability</h3><p>Do not scrape personal information, send malware, interfere with systems, bypass access controls or use unauthorized automation. Features may change or be unavailable. To the extent permitted by law, the platform is provided without guarantees of uninterrupted availability, listing accuracy or transaction outcomes. Nothing excludes liability or consumer rights that cannot lawfully be excluded.</p><h3>11. Privacy and legal rights</h3><p>Account and listing information is used to operate the service, facilitate communication, maintain security and respond to lawful requests. Public listings may be visible to others. Do not include sensitive personal information in listings. Contact us for privacy questions or access and correction requests. These terms are subject to Ontario law and applicable Canadian federal law, without limiting mandatory consumer rights or access to competent courts.</p><h3>12. Changes and contact</h3><p>We may revise these terms and will provide notice of material changes as required by law. Changes do not remove rights already accrued. Questions, reports and appeals: <a href="mailto:hello@foundaroundhere.ca">hello@foundaroundhere.ca</a>.</p></section></main>
 
 <footer>
   <h3>FOUND Around Here</h3>
   <p>Support Local • Buy Local</p>
-  <p>Made for Ontario communities 🇨🇦</p>
+  <p><a href="#home">Home</a> · <a href="/partners.html">Partner with us</a> · <a href="mailto:hello@foundaroundhere.ca">Contact</a></p>
   <p><a href="#terms" style="color:inherit">Terms of Use &amp; Community Standards</a></p><p>© 2026 Found Around Here</p>
 </footer>
 
@@ -466,29 +523,21 @@ body.guest main>section:is(#business,#messages,#myPosts,#verification,#address,#
 <script>
 const $ = id => document.getElementById(id);
 
-let savedLocation = null;
+let savedLocation = null,accountChoice=null;
 let member=false,authReady=false,resuming='',inRecovery=false;
 function promptAccount(next='marketplace'){
  if(member||inRecovery)return;
  if(!['account','terms',''].includes(next))resuming=next;
  $('requiredNotice').hidden=false;
- $('accountTitle').textContent='Create a free account';
+ $('accountTitle').textContent=accountChoice?'Create a free account':'Log in or join free';
  if(location.hash!=='#account')location.hash='account';
  document.body.dataset.view='account';
  requestAnimationFrame(()=>{if(!member){$('requiredNotice').focus({preventScroll:true});$('account').scrollIntoView({block:'start'})}});
 }
-function requireAccount(e){
- if(member||e.target.closest('#authForm,#recoveryForm,#terms,#requiredNotice,a[href="#terms"]'))return;
- if(e.type==='keydown'&&!['Enter',' '].includes(e.key))return;
- const control=e.target.closest('button,a,summary,select,[role="button"],[role="link"],form,input,textarea');
- if(!control||e.type==='keydown'&&e.key===' '&&control.matches('input,textarea'))return;
- if(e.type==='click'&&control.matches('input,textarea')&&control.type!=='button')return;
- e.preventDefault();e.stopImmediatePropagation();
- const dest=control.getAttribute('href')||'';
- promptAccount(dest.startsWith('#')?dest.slice(1):control.closest('#directory,#categories')?'directory':control.id==='marketSell'?'myPosts':'marketplace');
-}
-for(const type of ['click','submit','keydown','change','auxclick'])document.addEventListener(type,requireAccount,true);
-
+// Public navigation stays available. Protected destinations resume after login.
+document.querySelectorAll('[data-category]').forEach(link=>{
+ link.addEventListener('click',()=>{$('category').value=link.dataset.category;$('companyName').value=''});
+});
 let directoryClient=null;
 const gtaCentres={"toronto": [43.6532, -79.3832], "scarborough": [43.773, -79.257], "north york": [43.768, -79.413], "etobicoke": [43.644, -79.54], "east york": [43.69, -79.32], "york": [43.689, -79.478], "mississauga": [43.59, -79.644], "brampton": [43.686, -79.76], "caledon": [43.865, -79.86], "bolton": [43.879, -79.738], "caledon east": [43.872, -79.866], "southfields": [43.765, -79.823], "vaughan": [43.795, -79.526], "richmond hill": [43.873, -79.437], "markham": [43.86, -79.337], "woodbridge": [43.785, -79.592], "thornhill": [43.812, -79.423], "stouffville": [43.97, -79.246], "newmarket": [44.055, -79.46], "aurora": [44, -79.467], "king city": [43.93, -79.526], "keswick": [44.23, -79.465], "sharon": [44.1, -79.44], "sutton": [44.305, -79.36], "schomberg": [44, -79.68], "georgetown": [43.65, -79.91], "acton": [43.63, -80.04], "milton": [43.518, -79.884], "burlington": [43.352, -79.79], "oakville": [43.452, -79.69], "pickering": [43.84, -79.087], "ajax": [43.85, -79.03], "whitby": [43.88, -78.94], "oshawa": [43.899, -78.865], "bowmanville": [43.912, -78.688], "courtice": [43.91, -78.79], "newcastle": [43.918, -78.59], "uxbridge": [44.108, -79.12], "port perry": [44.104, -78.943], "beaverton": [44.43, -79.15], "cannington": [44.35, -79.04], "brooklin": [43.957, -78.96], "sunderland": [44.263, -79.066]};
 Object.assign(gtaCentres,{'gta':gtaCentres.toronto,'greater toronto area':gtaCentres.toronto,'halton hills':gtaCentres.georgetown,'king':gtaCentres['king city'],'whitchurch-stouffville':gtaCentres.stouffville,'east gwillimbury':gtaCentres.sharon,'georgina':gtaCentres.keswick,'scugog':gtaCentres['port perry'],'brock':gtaCentres.cannington,'clarington':gtaCentres.bowmanville,'maple':[43.854,-79.51],'kleinburg':[43.844,-79.628],'caledon village':[43.86,-79.995],'malton':[43.71,-79.64],'port credit':[43.55,-79.586],'unionville':[43.868,-79.31],'nobleton':[43.9,-79.65]});
@@ -791,7 +840,7 @@ function drawParks(append=false){
   add(card,'h3',p.name);
   if(p.surface)add(card,'p','Surface · '+p.surface.replaceAll('_',' '));
   if(p.access&&p.access!=='yes')add(card,'p','Mapped access · '+p.access.replaceAll('_',' '));
-  for(const [text,url] of [['View on map ↗','https://www.google.com/maps/search/?api=1&query='+p.lat.toFixed(6)+','+p.lon.toFixed(6)],['View details ↗','https://www.openstreetmap.org/'+p.ref]]){
+  for(const [text,url] of [['View on map ↗','https://www.google.com/maps/search/?api=1&query='+p.lat.toFixed(6)+','+p.lon.toFixed(6)],...(p.type==='Trailhead'?[['Directions ↗','https://www.google.com/maps/dir/?api=1&destination='+p.lat.toFixed(6)+','+p.lon.toFixed(6)]]:[]),['View details ↗','https://www.openstreetmap.org/'+p.ref]]){
    const a=add(card,'a',text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';
   }
  }
@@ -802,7 +851,7 @@ async function searchParks(gps){
  if(parkBusy)return;
  const town=$('parkTown').value.trim(),radius=Number($('parkRange').value),status=$('parkStatus');
  if(!gps&&!town){status.textContent='Enter an Ontario town or use your location.';return}
- parkBusy=true;parkList=[];parkCaption='';$('parkGrid').replaceChildren();$('moreParks').hidden=true;
+ $('parkMapLink').hidden=true;parkBusy=true;parkList=[];parkCaption='';$('parkGrid').replaceChildren();$('moreParks').hidden=true;
  const locked=['gpsParks','townParks','parkTown','parkRange'];for(const k of locked)$(k).disabled=true;
  try{
   let y,x,where=town;
@@ -814,7 +863,8 @@ async function searchParks(gps){
   }else{
    status.textContent='Finding your town…';
    const key=townKey(town);
-   if(Object.hasOwn(gtaCentres,key)){[y,x]=gtaCentres[key]}
+   if(key==='orangeville'){[y,x]=[43.92,-80.095]}
+   else if(Object.hasOwn(gtaCentres,key)){[y,x]=gtaCentres[key]}
    else{
     const list=await getJSON('https://nominatim.openstreetmap.org/search?'+new URLSearchParams({q:key+', Ontario, Canada',countrycodes:'ca',format:'jsonv2',addressdetails:1,limit:5}));
     const place=list.find(l=>l.address?.state==='Ontario'||l.address?.['ISO3166-2-lvl4']==='CA-ON');
@@ -825,6 +875,9 @@ async function searchParks(gps){
   if(!(y>=41.6&&y<=57&&x>=-95.4&&x<=-74.2))throw Error('Choose a location in Ontario.');
   if(!member)return;
   status.textContent='Finding Ontario parks and trails…';
+  const fallback=$('parkMapLink');
+  fallback.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('parks and trails near '+y.toFixed(2)+','+x.toFixed(2));
+  fallback.hidden=false;
   const query=parkQuery(Math.round(y*100)/100,Math.round(x*100)/100,radius);
   let response;
   for(const endpoint of ['https://ovp.dresel.systems/api-na/interpreter','https://overpass.private.coffee/api/interpreter']){
@@ -833,7 +886,7 @@ async function searchParks(gps){
     if(Array.isArray(result.elements)&&(!result.remark||result.elements.length)){response=result;break}
    }catch{}
   }
-  if(!response)throw Error('Maps are temporarily unavailable. Retry with a smaller radius.');
+  if(!response)throw Error('Map data is temporarily unavailable. Try a smaller radius or open Google Maps above.');
   if(!member)return;
   parkList=parkMatches(response.elements,y,x,radius);
   parkCaption=where+' • Within '+radius+' km'+(response.remark?' • Partial map data':'');
@@ -871,20 +924,32 @@ async function loadFounders(uid){
 let currentUid=null;
 const msg = t => $('accountStatus').textContent=t;
 const redirect = location.origin + location.pathname;
-let recovery = false;let accountChoice=null;
-function chooseAccount(role){$('termsConsent').hidden=false;$('acceptTerms').checked=false;accountChoice=role;$('authMode').textContent=role==='business'?'Create your business account. After email confirmation, complete your business registration.':'Create your free customer account. After email confirmation, save your location.';$('register').hidden=false;$('register').textContent=role==='business'?'Register business account':'Register customer account';$('password').autocomplete='new-password';$('email').focus();}
-$('customerChoice').onclick=()=>{if(resuming==='business')resuming='marketplace';chooseAccount('customer')};$('businessChoice').onclick=()=>{resuming='business';chooseAccount('business')};
+let recovery = false;
+function signupMode(active){
+ $('loginButton').hidden=$('reset').hidden=$('accountChoices').hidden=active;
+ $('termsConsent').hidden=$('register').hidden=$('backLogin').hidden=!active;
+ $('accountStatus').textContent='';
+ $('password').value='';
+ $('accountTitle').textContent=active?'Create a free account':'Log in or join free';
+}
+$('backLogin').onclick=()=>{
+ if(resuming==='business')resuming='';accountChoice=null;signupMode(false);$('acceptTerms').checked=false;
+ $('authMode').textContent='Log in with your email and password.';
+ $('password').autocomplete='current-password';$('email').focus();
+};
+function chooseAccount(role){signupMode(true);$('termsConsent').hidden=false;$('acceptTerms').checked=false;accountChoice=role;$('authMode').textContent=role==='business'?'Create your business account. After email confirmation, complete your business registration.':'Create your free customer account. After email confirmation, save your location.';$('register').hidden=false;$('register').textContent=role==='business'?'Register business account':'Register customer account';$('password').autocomplete='new-password';$('email').focus();}
+$('customerChoice').onclick=()=>{if(resuming==='business')resuming='home';chooseAccount('customer')};$('businessChoice').onclick=()=>{resuming='business';chooseAccount('business')};
 async function loadProfile(session) {
  $('authForm').hidden=!!session; $('profileForm').hidden=!session || recovery;
  if (!session) {if(savedLocation)$('city').value='Toronto';savedLocation=null; $('profileForm').reset(); return;}
  const {data,error}=await db.from('customer_profiles').select('display_name,address_line1,city,postal_code').eq('user_id',session.user.id).maybeSingle();
  if(error){msg(error.message);return;}
  if(data){$('displayName').value=data.display_name||'';$('street').value=data.address_line1||'';$('profileCity').value=data.city||'';$('postal').value=data.postal_code||'';if(data.city && data.postal_code){savedLocation=data;$('city').value=data.city;}}
- msg('Signed in as '+session.user.email+(session.user.user_metadata?.account_type==='business'?'. Complete your business registration in List Your Business.':'. Save your location to personalize searches.'));
+ msg('Signed in as '+session.user.email+(session.user.user_metadata?.account_type==='business'?'. Complete your business registration under Business registration.':'. Save your location to personalize searches.'));
 }
 db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){recovery=true;$('recoveryForm').hidden=false;$('profileForm').hidden=true;$('authForm').hidden=true;return;}setTimeout(()=>{if(!recovery)loadProfile(session);},0);});
-$('authForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg(error?error.message:'Signed in.');$('password').value='';};
-$('register').onclick=async()=>{if(!$('authForm').reportValidity())return;if(!$('acceptTerms').checked){msg('You must agree to the Terms of Use before creating an account.');return;}const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect,data:{account_type:accountChoice,terms_version:'2.2',terms_accepted_at:new Date().toISOString()}}});msg(error?(/rate limit/i.test(error.message)?'Email sending limit reached. Please wait before trying again. If you already have an account, log in instead.':error.message):data.session?'Account created.':'Check your email to confirm your account.');$('password').value='';};
+$('authForm').onsubmit=async e=>{e.preventDefault();if(accountChoice)return $('register').click();const {error}=await db.auth.signInWithPassword({email:$('email').value,password:$('password').value});msg(error?error.message:'Signed in.');$('password').value='';};
+$('register').onclick=async()=>{if(!accountChoice||$('register').disabled||!$('authForm').reportValidity())return;if(!$('acceptTerms').checked){msg('You must agree to the Terms of Use before creating an account.');return;}$('register').disabled=true;try{const {data,error}=await db.auth.signUp({email:$('email').value,password:$('password').value,options:{emailRedirectTo:redirect,data:{account_type:accountChoice,terms_version:'2.2',terms_accepted_at:new Date().toISOString()}}});msg(error?(/rate limit/i.test(error.message)?'Email sending limit reached. Please wait before trying again. If you already have an account, log in instead.':error.message):data.session?'Account created.':'Check your email to confirm your account.');$('password').value='';}catch{msg('Unable to create an account. Check your connection and retry.')}finally{$('register').disabled=false}};
 $('reset').onclick=async()=>{if(!$('email').reportValidity())return;const {error}=await db.auth.resetPasswordForEmail($('email').value,{redirectTo:redirect});msg(error?error.message:'If the account exists, check your email for a reset link.');};
 $('recoveryForm').onsubmit=async e=>{e.preventDefault();const {error}=await db.auth.updateUser({password:$('newPassword').value});if(error){msg(error.message);return;}recovery=false;inRecovery=false;$('recoveryForm').hidden=true;$('newPassword').value='';const {data}=await db.auth.getSession();applyAccess(data.session);await loadProfile(data.session);msg('Password updated.');};
 $('profileForm').onsubmit=async e=>{e.preventDefault();const {data:{user},error:authError}=await db.auth.getUser();if(authError||!user){msg('Please log in again.');return;}const postal=$('postal').value.toUpperCase().replace(/\s/g,'');const profile={user_id:user.id,display_name:$('displayName').value.trim(),address_line1:$('street').value.trim(),city:$('profileCity').value.trim(),postal_code:postal.slice(0,3)+' '+postal.slice(3),search_radius_km:20};const {error}=await db.from('customer_profiles').upsert(profile);if(error){msg(error.message);return;}savedLocation=profile;$('city').value=profile.city;msg('Profile saved. Your next search uses your saved location.');};
@@ -1266,10 +1331,10 @@ function applyAccess(session){
  const prior=currentUid;
  currentUid=session?.user?.id||null;authReady=true;member=!!currentUid&&!inRecovery;
  document.body.classList.toggle('guest',!member);
- $('requiredNotice').hidden=member||inRecovery;
- $('accountTitle').textContent=inRecovery?'Reset your password':member?'My Account':'Create a free account';
+ $('requiredNotice').hidden=member||inRecovery||!resuming;
+ $('accountTitle').textContent=inRecovery?'Reset your password':member?'My Account':accountChoice?'Create a free account':'Log in or join free';
  if(member){
-   if(prior!==currentUid){resetJobs();if(location.hash==='#jobs')fetchJobs()}
+   if(prior!==currentUid){window.dispatchEvent(new Event('accountready'));resetJobs();if(location.hash==='#jobs')fetchJobs()}
    if(prior!==currentUid||!marketRows.length){
      loadFounders(currentUid);
      browseMarket(new URLSearchParams(location.search).get('listing'));browseDeals();
@@ -1281,7 +1346,7 @@ function applyAccess(session){
    $('marketStatus').textContent='Create a free account or log in to see local listings.';
    if(inRecovery)location.hash='account';
    else if(prior){history.replaceState(null,'',location.pathname+'#account');location.reload();}
-   else if(location.hash&&!['#terms','#account','#marketplace'].includes(location.hash))promptAccount(location.hash.slice(1));
+   else if(location.hash)window.dispatchEvent(new Event('accountready'));
    else if(new URLSearchParams(location.search).has('listing')&&!location.hash.includes('terms'))promptAccount('marketplace');
  }
 }
@@ -1289,23 +1354,36 @@ db.auth.onAuthStateChange((event,session)=>{
  if(event==='PASSWORD_RECOVERY')inRecovery=true;
  setTimeout(()=>applyAccess(session),0);
 });
-} else { $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
+} else { authReady=true; $('accountStatus').textContent='Account service unavailable. Please reload.'; $('authForm').hidden=true; }
 </script>
 <script>document.getElementById('addressNav')?.addEventListener('click',function(e){if(document.getElementById('profileForm').hidden){e.preventDefault();document.getElementById('account').scrollIntoView({behavior:'smooth'});document.getElementById('accountStatus').textContent='Sign in to change your address and search location.';}else{document.getElementById('street').focus({preventScroll:true});}});</script><script>
-// The marketplace is the homepage; the business directory and account are separate tabs.
 (function(){
- const views={parks:'parks',marketplace:'marketplace',businesses:'businesses',jobs:'jobs',account:'account'};
- const businessIds=new Set(['categories','directory','businesses']);
- const accountIds=new Set(['account','business','messages','myPosts','deals','address','verification','terms']);
+ const routes=new Map(Object.entries({
+   home:'home',marketplace:'marketplace',parks:'parks',jobs:'jobs',messages:'messages',
+   deals:'deals',myPosts:'myPosts',account:'account',business:'account',address:'account',
+   verification:'account',terms:'terms',directory:'businesses',categories:'businesses',businesses:'businesses'
+ }));
  const businessSection=document.getElementById('categories');
  const directory=document.getElementById('directory');
  if(businessSection&&directory&&directory.parentElement===businessSection.parentElement){directory.parentElement.insertBefore(businessSection,directory);}
  function safeFragment(){try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}}
- function viewForHash(){const id=safeFragment();return id==='parks'?'parks':id==='jobs'?'jobs':businessIds.has(id)?'businesses':accountIds.has(id)?'account':'marketplace';}
- function showView(view){document.body.dataset.view=views[view]||'marketplace';document.querySelectorAll('nav a[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
- function navigate(){const id=safeFragment();
- if(authReady&&!member&&!inRecovery&&id&&!['marketplace','terms','account'].includes(id)){promptAccount(id);return}
- showView(viewForHash());if(id&&document.getElementById(id)&&id!=='marketplace'&&id!=='categories'&&id!=='account')requestAnimationFrame(()=>document.getElementById(id).scrollIntoView({block:'start'}));else window.scrollTo(0,0);}
+ function navigate(){
+   const id=safeFragment()||(new URLSearchParams(location.search).has('listing')?'marketplace':'home'),view=routes.get(id)||'home';
+   if(!member&&!['home','terms','account'].includes(id)&&routes.has(id)){
+     if(inRecovery){document.body.dataset.view='account';return}
+     if(authReady&&!inRecovery)promptAccount(id);
+     return;
+   }
+   if(view==='home'&&!member){resuming='';$('requiredNotice').hidden=true}
+   document.body.dataset.view=view;
+   document.querySelectorAll('nav a[data-tab]').forEach(a=>{
+     if(a.dataset.tab===view)a.setAttribute('aria-current','page');
+     else a.removeAttribute('aria-current');
+   });
+   if(['directory','business','address','verification'].includes(id))requestAnimationFrame(()=>$(id).scrollIntoView({block:'start'}));
+   else window.scrollTo(0,0);
+ }
+ window.addEventListener('accountready',navigate);
  window.addEventListener('hashchange',navigate);
  document.querySelectorAll('.category').forEach(card=>{card.tabIndex=0;card.setAttribute('role','button');card.setAttribute('aria-label','Search '+card.querySelector('h3').textContent);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();card.click();}});});
  navigate();
@@ -1315,16 +1393,16 @@ db.auth.onAuthStateChange((event,session)=>{
 (function(){
  const drawer=document.getElementById('siteDrawer'),backdrop=document.getElementById('menuBackdrop'),openBtn=document.getElementById('menuOpen'),closeBtn=document.getElementById('menuClose');
  let priorFocus=null;
- function setOpen(isOpen){if(isOpen)priorFocus=document.activeElement;drawer.classList.toggle('is-open',isOpen);drawer.inert=!isOpen;drawer.setAttribute('aria-hidden',String(!isOpen));openBtn.setAttribute('aria-expanded',String(isOpen));backdrop.hidden=!isOpen;document.body.classList.toggle('drawer-open',isOpen);if(isOpen)closeBtn.focus();else if(priorFocus&&document.contains(priorFocus))priorFocus.focus();}
+ function setOpen(isOpen){if(isOpen)priorFocus=document.activeElement;drawer.classList.toggle('is-open',isOpen);drawer.inert=!isOpen;drawer.setAttribute('aria-hidden',String(!isOpen));openBtn.setAttribute('aria-expanded',String(isOpen));backdrop.hidden=!isOpen;document.body.classList.toggle('drawer-open',isOpen);document.querySelector('main').inert=isOpen;if(isOpen)closeBtn.focus();else if(priorFocus&&document.contains(priorFocus))priorFocus.focus();}
  openBtn.addEventListener('click',()=>setOpen(true));closeBtn.addEventListener('click',()=>setOpen(false));backdrop.addEventListener('click',()=>setOpen(false));
  drawer.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('is-open'))setOpen(false);if(e.key==='Tab'&&drawer.classList.contains('is-open')){const focusable=[...drawer.querySelectorAll('a,button,input,summary')].filter(x=>x.getClientRects().length);const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
  document.getElementById('drawerMarketCategories').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>document.getElementById('marketCategory')?.focus(),80)};
  document.getElementById('drawerBusinessCategories').onclick=()=>{setOpen(false);location.hash='categories'};
  document.getElementById('drawerSetCity').onclick=()=>{const city=document.getElementById('drawerCity').value.trim();if(!city)return;const input=document.getElementById('city');if(input)input.value=city;setOpen(false);location.hash='directory';setTimeout(()=>document.getElementById('searchBtn')?.click(),80)};
- document.getElementById('drawerSell').onclick=()=>{setOpen(false);location.hash='marketplace';setTimeout(()=>document.getElementById('marketSell')?.click(),80)};
+ document.getElementById('drawerSell').onclick=()=>{setOpen(false);location.hash='myPosts'};
 })();
 </script>
-<footer style="padding:22px;text-align:center"><a href="/partners.html" style="color:#205735">Add Found Around Here to your site</a></footer></body>
+</body>
 </html>
 
