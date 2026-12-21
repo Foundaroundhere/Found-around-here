@@ -3,7 +3,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-YzqugXixCOTLT6EiiloLig7V8asxdTb9lBdXDOrlEA0=' 'sha256-4sm9vjOmE2ZCyD2pCIJw1moWWCo70U0HAE1O27Tv1fo=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-cm9uX6KbHqrzXSfYe/4ZDQpBj0YW6aptLrdyX0ryQkQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; script-src 'sha256-TZKUXd2x+JU8UfDXReRoCLTsk1PzzuLkQ7aDV6JvrLA=' 'sha256-9OoKLODzm0jePh4SZblQcaA/L0Fb4lbPxzKu1cxJjI0=' 'sha256-4sm9vjOmE2ZCyD2pCIJw1moWWCo70U0HAE1O27Tv1fo=' 'sha256-/JFNB9ymeE5yymO/VlziwqPI+8WCqkVp79DZgQfsb7s=' 'sha256-tYM1WM8yZSmj0xBP3D0aLxxTHIMJEE3XKSZsbDQD4fY=' 'sha256-cm9uX6KbHqrzXSfYe/4ZDQpBj0YW6aptLrdyX0ryQkQ=' https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' https://wxnjqniztgynoqqsrdzb.supabase.co data: blob:; connect-src https://wxnjqniztgynoqqsrdzb.supabase.co https://nominatim.openstreetmap.org https://overpass.private.coffee https://ovp.dresel.systems; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin">
 <!-- Refresh script SHA-256 values in the policy when editing inline scripts. -->
 <script>if(location.protocol==='http:'){location.replace('https://foundaroundhere.ca'+location.pathname+location.search+location.hash)}else if(window.self===window.top){document.documentElement.classList.add('standalone')}</script>
@@ -400,7 +400,7 @@ footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline
 
   <div class="search-box">
     <div class="controls">
-      <input id="companyName" maxlength="100" placeholder="Company name (optional)" aria-label="Company name">
+      <input id="companyName" maxlength="100" placeholder="Name or service, e.g. flowers" aria-label="Company name or service">
       <input id="city" aria-label="Ontario city" list="cities"
         placeholder="Ontario city (optional for name search)"
         value="Toronto">
@@ -450,6 +450,11 @@ footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline
         <option value="beauty">Beauty & Wellness</option>
         <option value="automotive">Automotive</option>
         <option value="home">Home Services</option>
+        <option value="woodworking">Woodworking &amp; Cabinetry</option>
+        <option value="flowers">Flowers &amp; Florists</option>
+        <option value="design">Creative &amp; Graphic Design</option>
+        <option value="farmstands">Farm Stands &amp; Shops</option>
+        <option value="handmade">Handmade Goods &amp; Crafts</option>
         <option value="professional">Professional Services</option>
       </select>
       <button id="searchBtn">Search Businesses</button>
@@ -466,6 +471,11 @@ footer{padding:26px 12px}footer h3,footer p{margin:8px 0}footer a{display:inline
 <section id="categories">
   <h2>Browse Business Services by Category</h2>
   <div class="grid">
+    <div class="card category" data-cat="woodworking"><div class="emoji">🪵</div><h3>Woodworking &amp; Cabinetry</h3></div>
+    <div class="card category" data-cat="flowers"><div class="emoji">💐</div><h3>Flowers &amp; Florists</h3></div>
+    <div class="card category" data-cat="design"><div class="emoji">🎨</div><h3>Creative &amp; Graphic Design</h3></div>
+    <div class="card category" data-cat="farmstands"><div class="emoji">🌽</div><h3>Farm Stands &amp; Shops</h3></div>
+    <div class="card category" data-cat="handmade"><div class="emoji">🏺</div><h3>Handmade Goods &amp; Crafts</h3></div>
     <div class="card category" data-cat="restaurants">
       <div class="emoji">🍽️</div>
       <h3>Restaurants & Cafes</h3>
@@ -553,7 +563,19 @@ for(const name of Object.keys(gtaCentres)){
  if([...$('cities').options].some(o=>o.value.toLowerCase()===name))continue;
  const o=document.createElement('option');o.value=name==='gta'?'GTA':name.replace(/\b[a-z]/g,c=>c.toUpperCase());$('cities').append(o);
 }
+const localSearchTerms = {
+  woodworking: /^(?:woodworking|woodworker|woodworkers|cabinetry|cabinet makers|custom furniture)$/i,
+  flowers: /^(?:flowers|flower shop|flower shops|florist|florists|floral design)$/i,
+  design: /^(?:creative design|graphic design|graphic designer|graphic designers|design studios|web design)$/i,
+  farmstands: /^(?:farm stand|farm stands|farm shop|farm shops|farmstand|farmstands|roadside produce)$/i,
+  handmade: /^(?:handmade|handmade goods|crafts|local makers|pottery|artisan goods)$/i,
+};
 const filters = {
+  woodworking: ['["craft"~"^(carpenter|cabinet_maker|joiner|woodworker|woodworking|woodcarver|wood_turner|furniture_maker)$"]'],
+  flowers: ['["shop"~"^(florist)$"]', '["craft"~"^(florist)$"]'],
+  design: ['["office"~"^(graphic_design|graphic_designer|design|designer|web_design|advertising_agency)$"]', '["craft"~"^(graphic_designer|graphic_design|signmaker)$"]'],
+  farmstands: ['["shop"~"^(farm|farm_shop)$"]', '["amenity"~"^(vending_machine)$"]["vending"~"^(farm_produce|farm_products)$"]'],
+  handmade: ['["craft"~"^(pottery|potter|ceramics|jeweller|basket_maker|weaver|candlemaker|candle_maker|leather|soapmaker|quilter)$"]'],
   all: [
     '["shop"]','["amenity"~"restaurant|cafe|fast_food"]',
     '["craft"]','["office"]','["amenity"~"bank|pharmacy|clinic|dentist|doctors|fuel|car_wash|veterinary|pub|bar"]','["tourism"~"hotel|motel|guest_house"]','["leisure"~"fitness_centre|sports_centre"]'
@@ -583,14 +605,18 @@ async function searchBusinesses() {
   if(!member)return promptAccount('directory');
   if ($('searchBtn').disabled) return;
   const city = $('city').value.trim();
-  const company = $('companyName').value.trim();
-  const category = $('category').value;
+  const input = $('companyName').value.trim();
+  const selected = $('category').value;
+  const match = city && selected === 'all' && Object.keys(localSearchTerms)
+    .find(key => localSearchTerms[key].test(input.replace(/\s+/g,' ')));
+  const category = match || selected;
+  const company = match ? '' : input;
   const results = $('results');
   const status = $('status');
   results.replaceChildren();$('moreBusinesses').hidden=true;$('moreBusinesses').onclick=null;
   const fallback = $('mapsFallback');
   fallback.hidden = !city;
-  const topic = company || (category==='all'?'businesses':$('category').selectedOptions[0].textContent);
+  const topic = input || (category==='all'?'businesses':$('category').selectedOptions[0].textContent);
   fallback.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(topic+' near '+city+', Ontario, Canada');
   if (company) {
     const query = [company,city,'Ontario Canada'].filter(Boolean).join(' ');
@@ -658,7 +684,7 @@ async function searchBusinesses() {
     let data;
     let providerError = '';
     const inGTA=anchor||Object.values(gtaCentres).some(([a,o])=>Math.hypot((lat-a)*111,(lon-o)*80)<10);
-    if(city&&inGTA&&directoryClient){
+    if(city&&inGTA&&directoryClient&&!Object.hasOwn(localSearchTerms,category)){
       status.textContent='Searching the GTA directory…';
       const saved=await directoryClient.rpc('gta_nearby_v1',{y:lat,x:lon,term:company,kind:category});
       if(!saved.error&&saved.data?.length)data={elements:saved.data,regional:true};
@@ -794,6 +820,7 @@ $('city').addEventListener('keydown',e => {
 
 document.querySelectorAll('.category').forEach(card => {
   card.addEventListener('click',() => {
+    $('companyName').value = '';
     $('category').value = card.dataset.cat;
     $('directory').scrollIntoView({behavior:'smooth'});
     searchBusinesses();
